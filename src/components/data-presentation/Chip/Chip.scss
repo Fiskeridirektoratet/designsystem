@@ -1,0 +1,91 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-chip {
+  cursor: pointer;
+  font-family: variables.$sans-serif;
+  color: colors.$label;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background: colors.$blue-lightest;
+  font-size: 0.875rem;
+  font-style: normal;
+  line-height: 170%;
+  letter-spacing: 0.0175rem;
+  &--string-type {
+    font-weight: 500;
+  }
+  &--toggle,
+  &--display {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid colors.$blue-lighter;
+    background: colors.$white;
+    box-shadow: colors.$box-shadow-subtle;
+
+    &--search {
+      border-radius: 4px 8px 8px 4px;
+      border: 1px solid colors.$turquoise-40;
+      background: colors.$turquoise-bright;
+    }
+
+    &--done {
+      background-color: colors.$blue-lightest;
+      box-shadow: unset;
+      border: unset;
+    }
+
+    &:hover {
+      border: 1px solid colors.$blue-80;
+      background: colors.$turquoise-barely;
+    }
+
+    &:focus {
+      border: 2px solid colors.$blue-40;
+      background: colors.$white;
+      box-shadow: 0px 0px 8px 0px colors.$box-shadow-focus;
+    }
+  }
+
+  &--feedback {
+    font-size: 0.88rem;
+    line-height: 170%; /* 1.4875rem */
+    letter-spacing: 0.0175rem;
+    padding: 0.25rem 0.75rem;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.875rem;
+    background-color: colors.$yellow-light;
+    gap: 0.75rem;
+    &--done {
+      background-color: colors.$blue-lightest;
+    }
+  }
+
+  &--disable {
+    color: colors.$blue-40;
+    border: 1px solid colors.$blue-even-lighter;
+    background: colors.$white;
+  }
+
+  &--close-btn {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.063rem solid transparent;
+    border-radius: 1rem;
+    background: none;
+    padding-right: 0rem;
+  }
+
+  &--with-icon {
+    padding-left: 0.5rem;
+
+    > svg {
+      margin-right: 0.5rem;
+    }
+  }
+}

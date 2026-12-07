@@ -1,0 +1,85 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-snackbar__container {
+  display: flex;
+  flex-direction: row;
+  border: 0.06rem solid transparent;
+  max-width: 24rem;
+  border-radius: 0.6rem;
+  color: colors.$blue-dark;
+  background-color: colors.$white;
+  opacity: 0;
+  transform: translateX(2.5em);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+  box-shadow: 0px 1px 8px 0px rgba(20, 64, 107, 0.12);
+
+  &--fail {
+    border-color: colors.$red-mid;
+  }
+
+  &--success {
+    border-color: colors.$green-mid;
+  }
+
+  &.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fdir-snackbar__close-btn {
+  cursor: pointer;
+  align-self: center;
+  margin-left: auto;
+  margin-right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.063rem solid transparent;
+  border-radius: 1rem;
+  background: none;
+  padding: 0.5rem;
+}
+
+.fdir-snackbar__content {
+  padding: 0.75rem 1rem;
+  line-height: 1.5rem;
+}
+
+.fdir-snackbar__icon-wrapper {
+  overflow: hidden;
+  padding: 0.75rem 1rem;
+  border-bottom-left-radius: 0.58rem;
+  border-top-left-radius: 0.58rem;
+
+  box-sizing: border-box;
+  min-width: 3rem;
+
+  &--fail {
+    background-color: colors.$red-light;
+    border-color: colors.$red-mid;
+    color: colors.$red-mid;
+  }
+
+  &--success {
+    background-color: colors.$green-light;
+    border-color: colors.$green-mid;
+    color: colors.$green-mid;
+  }
+}
+
+.fdir-snackbar__icon-wrapper > svg {
+  margin-top: 0.28rem;
+}
+
+@media (max-width: variables.$screen-sm) {
+  .fdir-snackbar__container {
+    width: calc(100vw - 2rem);
+    max-width: calc(100vw - 2rem);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+}

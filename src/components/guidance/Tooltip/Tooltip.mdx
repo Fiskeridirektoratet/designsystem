@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import * as TooltipStories from "./Tooltip.stories.tsx";
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { HoverTooltipWrapper } from '@fiskeridirektoratet/fdir-react/guidance';
+
+<HoverTooltipWrapper tooltipText="Good job!" id="id-for-tooltip">
+  <ButtonV1
+    label="Knappetekst"
+    icon={Eco}
+    ariaProps={{ "aria-label": "helpful label", "aria-describedby": "id-for-tooltip" }}
+  />
+</HoverTooltipWrapper>
+```
+
+  <Controls of={TooltipStories.Default} />
+</details>
+
+<Canvas of={TooltipStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=23630-10158&m=dev"
+/>

@@ -1,0 +1,141 @@
+@use "../../../styles/colors";
+
+.fdir-map > div:not(.fdir-secondary-button-group--container) {
+  box-sizing: border-box;
+  border-radius: 0.25rem;
+  border: 1px solid #d0d9e1;
+  overflow: hidden;
+}
+
+.fdir-map:focus-within > div:not(.fdir-secondary-button-group--container) {
+  box-shadow: 0 1px 8px colors.$ultramar-blue;
+}
+
+.fdir-map .fdir-secondary-button-group--container,
+.fdir-map .fdir-map-home-button {
+  z-index: 1;
+  position: absolute;
+  left: 1rem;
+}
+
+.fdir-map .fdir-secondary-button-group--container {
+  width: fit-content;
+  top: 1rem;
+}
+
+.fdir-map .fdir-map-home-button {
+  top: 6.5rem;
+}
+
+.fdir-map .fdir-secondary-button-group--container .fdir-button-v1 {
+  padding: 0;
+  height: 2.5rem;
+  width: 2.5rem;
+  min-height: 2.5rem;
+}
+
+.fdir-react-aqua-culture-location-map-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+
+  .municipalityLabel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #fafafa;
+    padding: 0 1rem;
+
+    border-radius: 0 0 0.25rem 0.25rem;
+    border: 1px solid #d0d9e1;
+
+    p {
+      margin: 0.75rem 0;
+    }
+  }
+}
+
+.municipalityLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fdir-react-icon-location-map {
+  position: relative;
+  height: 100%;
+  width: 100%;
+
+  .icon-location-map-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.5rem 1rem;
+
+    &__label {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 2rem 0.5rem 0;
+
+      &__icon {
+        max-width: 1.5rem;
+        margin-right: 0.3rem;
+      }
+
+      &__title {
+        padding-bottom: 0;
+        line-height: 1rem;
+      }
+    }
+  }
+
+  .map-control-banner {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.5rem 1rem;
+  }
+
+  .map-zoom-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 2rem;
+    padding: 0 0.1rem;
+    border: 1px solid #d0d9e1;
+    border-radius: 4px;
+    background-color: rgb(255, 255, 255);
+  }
+  .map-zoom-controls:last-child {
+    margin-top: 1rem;
+  }
+
+  .button-divider {
+    width: 1rem;
+    background-color: #d0d9e1;
+    margin: 0 0.5rem;
+    border: 1px solid #d0d9e1;
+  }
+  .fdir-text-button--icon-right {
+    margin: 0.2rem 0.45rem;
+  }
+  .map-search-banner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0.5rem;
+    max-width: 250px;
+  }
+}

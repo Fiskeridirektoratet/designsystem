@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Renders without crashing 1`] = `
+<div>
+  <div
+    aria-label="Hjelpetekst"
+    class="fdir-text-box fdir-help-text-box"
+    role="group"
+  >
+    <span>
+      Lorem ipsum is cool
+    </span>
+    <br />
+  </div>
+</div>
+`;

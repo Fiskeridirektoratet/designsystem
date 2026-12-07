@@ -1,0 +1,31 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-pill {
+  border-radius: 18px;
+  font-family: variables.$sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 170%; /* 1.4875rem */
+  letter-spacing: 0.0175rem;
+  padding: 0.25rem 0.75rem;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.fdir-status-pill {
+  color: colors.$label;
+  padding: 0 0.75rem 0 0.125rem;
+}
+
+.fdir-action-pill {
+  border-radius: 1rem;
+  background-color: colors.$yellow-light;
+  gap: 0.75rem;
+  &--done {
+    background-color: colors.$blue-lightest;
+  }
+}

@@ -1,0 +1,85 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-error-cardV1 {
+  box-sizing: border-box;
+  display: flex;
+  max-width: 40rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  border-radius: 0.75rem;
+  border: 0.0625rem solid colors.$blue-20;
+  background: linear-gradient(180deg, colors.$gray-subtle 0%, colors.$white 100%);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding: 4rem 5rem 0 5rem;
+    gap: 5rem;
+  }
+
+  &__button {
+    margin-left: auto;
+  }
+
+  &__waves {
+    width: 100%;
+  }
+
+  &__text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    align-self: stretch;
+  }
+
+  &__text-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    align-self: stretch;
+  }
+
+  &__illustration {
+    width: 100%;
+    max-width: 22.5rem;
+    height: auto;
+  }
+
+  &__title {
+    align-self: stretch;
+    color: colors.$blue;
+    font-family: "IBM Plex Sans";
+    font-size: 1.375rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 2rem;
+    letter-spacing: 0.1.375rem;
+  }
+
+  &__body {
+    align-self: stretch;
+    color: colors.$blue;
+    font-family: "IBM Plex Sans";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5rem;
+  }
+
+  @media (max-width: variables.$screen-sm) {
+    gap: 24px;
+
+    &__content {
+      padding: 24px 24px 0 24px;
+      gap: 40px;
+    }
+
+    &__fdir-error-cardV1__text-image-container {
+      gap: 20px;
+    }
+  }
+}

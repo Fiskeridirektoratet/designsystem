@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import { Accordion } from "./Accordion.tsx";
+import * as AccordionStories from "./Accordion.stories";
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Accordion } from '@fiskeridirektoratet/fdir-react/data-presentation';
+
+  <Accordion
+    items={
+      [
+        {
+          header: 'This is the first element',
+          content: (<p>This is the first content</p>),
+        },
+        {
+          header: 'This is the second element',
+          content: (<p>This is the second content</p>),
+        },
+        {
+          header: 'This is the third element',
+          content: (<p>This is the third content</p>),
+        },
+      ]
+    }
+  />
+  ```
+  <Controls of={AccordionStories.Default} />
+</details>
+
+<Canvas of={AccordionStories.Default} />
+
+## Tilgjengelighet
+
+Det skjulte innholdet er heller ikke synlig for skjermlesere.
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35799-4607"
+/>

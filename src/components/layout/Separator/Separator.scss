@@ -1,0 +1,10 @@
+@use "../../../styles/colors";
+
+.fdir-separator {
+  border-bottom: 1px solid colors.$blue-20;
+  width: 100%;
+
+  &-title {
+    text-transform: uppercase;
+  }
+}

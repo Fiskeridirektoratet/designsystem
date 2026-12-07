@@ -1,0 +1,50 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-metadata {
+  display: flex;
+  padding: 0.25rem 0.75rem;
+  justify-content: space-between;
+  border-radius: 0.25rem;
+  border: 1px solid colors.$blue-20;
+  background: colors.$gray-subtle;
+  overflow: hidden;
+
+  &__label,
+  &__content {
+    color: colors.$text-label;
+    font-family: "IBM Plex Sans";
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5rem;
+  }
+
+  &__label-container {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__content {
+    color: colors.$blue-dark;
+
+    &--href {
+      color: colors.$turquoise-dark;
+      text-align: right;
+      font-family: "IBM Plex Sans";
+      font-size: 0.875rem;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.5rem;
+      text-decoration-line: underline;
+      text-decoration-style: solid;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: auto;
+      text-underline-offset: auto;
+      text-underline-position: from-font;
+      cursor: pointer;
+    }
+  }
+}

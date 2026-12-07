@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Renders with all props set 1`] = `
+<div>
+  <div
+    class="fdir-alert fdir-expandable-alert fdir-alert--danger fdir-alert--no-margin"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="fdir-alert__header fdir-expandable-alert__header"
+    >
+      <h3
+        class="fdir-typography--body fdir-alert__header-title fdir-expandable-alert__header-title"
+      >
+        Title
+      </h3>
+      <span
+        class="fdir-expandable-alert__icon"
+      >
+        <svg
+          aria-hidden="true"
+          aria-label="Chevron som peker oppover"
+          fill="none"
+          height="10"
+          role="img"
+          viewBox="0 0 16 10"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0.792893 9.29289L0.707107 9.20711C0.316582 8.81658 0.316582 8.18342 0.707106 7.79289L8 0.5L15.2929 7.79289C15.6834 8.18342 15.6834 8.81658 15.2929 9.20711L15.2071 9.29289C14.8166 9.68342 14.1834 9.68342 13.7929 9.29289L8 3.5L2.20711 9.29289C1.81658 9.68342 1.18342 9.68342 0.792893 9.29289Z"
+            fill="#14406B"
+          />
+        </svg>
+      </span>
+    </div>
+    <div
+      class="fdir-alert__content fdir-expandable-alert__content"
+    >
+      Text
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Renders without crashing 1`] = `
+<div>
+  <div
+    class="fdir-alert fdir-expandable-alert fdir-alert--info fdir-expandable-alert--not-expanded"
+    role="button"
+    tabindex="0"
+  >
+    <div
+      class="fdir-alert__header fdir-expandable-alert__header"
+    >
+      <h3
+        class="fdir-typography--body fdir-alert__header-title fdir-expandable-alert__header-title"
+      >
+        Title
+      </h3>
+      <span
+        class="fdir-expandable-alert__icon"
+      >
+        <svg
+          aria-hidden="true"
+          aria-label="Chevron som peker nedover"
+          fill="none"
+          height="10"
+          role="img"
+          viewBox="0 0 16 10"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15.2071 1.20711L15.2929 1.29289C15.6834 1.68342 15.6834 2.31658 15.2929 2.70711L8 10L0.707107 2.70711C0.316583 2.31658 0.316583 1.68342 0.707108 1.29289L0.792893 1.20711C1.18342 0.816582 1.81658 0.816583 2.20711 1.20711L8 7L13.7929 1.20711C14.1834 0.816582 14.8166 0.816583 15.2071 1.20711Z"
+            fill="#14406B"
+          />
+        </svg>
+      </span>
+    </div>
+  </div>
+</div>
+`;

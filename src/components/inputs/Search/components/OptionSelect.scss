@@ -1,0 +1,50 @@
+@use "../../../../styles/spacing";
+@use "../../../../styles/colors";
+
+.fdir-os {
+  &__header,
+  &__option {
+    padding: spacing.$spacing-xsmall spacing.$spacing-small;
+    list-style: none;
+  }
+
+  &__option {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+
+  &__header {
+    font-weight: 600;
+  }
+
+  &__option {
+    width: auto;
+    cursor: pointer;
+    border: 0.5px solid colors.$blue-even-lighter;
+    list-style: none;
+    line-height: spacing.$spacing-medium;
+    padding: spacing.$spacing-xsmall spacing.$spacing-small;
+    border-radius: 4px;
+
+    &:not(:last-child) {
+      margin-bottom: spacing.$spacing-xxsmall;
+    }
+
+    &:focus-visible {
+      outline: 2px solid colors.$focus-outline-secondary;
+      border-color: transparent;
+    }
+
+    &.fdir--selected,
+    &.fdir--selected.fdir--focused {
+      background-color: #ebfeff;
+      border: 1px solid colors.$turquoise-lighter;
+    }
+
+    &:hover {
+      background: colors.$gray-background;
+    }
+  }
+}

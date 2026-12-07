@@ -1,0 +1,55 @@
+@use "../../../styles/colors";
+@use "../../../styles/fonts";
+
+.fdir-tooltip {
+  background-color: colors.$blue-dark;
+  border-radius: 0.25rem;
+  padding: 0.375rem 1rem;
+  color: colors.$white;
+  display: inline-block;
+  z-index: 99999;
+  position: absolute;
+}
+
+.fdir-tooltip-text {
+  font-family: fonts.$font-family;
+  font-size: 0.875rem;
+  line-height: 170%;
+}
+
+.fdir-tooltip-bottom {
+  &:after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 15%;
+    border-style: solid;
+    border-color: transparent transparent colors.$blue-dark transparent;
+  }
+}
+
+.fdir-tooltip-right {
+  left: 5.9rem;
+  margin: -2.09rem 0rem;
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 45%;
+    right: 100%;
+    border-style: solid;
+    border-color: transparent colors.$blue-dark transparent transparent;
+  }
+}
+
+.fdir-tooltip-top {
+  margin: -4.5rem 0rem;
+  &:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 15%;
+    border-style: solid;
+    border-color: colors.$blue-dark transparent transparent transparent;
+  }
+}

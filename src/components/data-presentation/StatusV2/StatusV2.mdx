@@ -1,0 +1,55 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { StatusV2 } from "./StatusV2.tsx";
+import * as StatusV2Stories from "./StatusV2.stories";
+
+<Meta of={StatusV2Stories} />
+
+# StatusV2
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { StatusV2 } from '@fiskeridirektoratet/fdir-react/data-presentation';
+
+  <StatusV2 label="Lapp" content="Innhold" type="info"/>
+  ```
+  <Controls of={StatusV2Stories.Default} />
+</details>
+
+<Canvas of={StatusV2Stories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div style={{ width: "20rem" }}>
+    <StatusV2 label="Info" content="Valgfri tekst" type="info" />
+  </div>
+  <br />
+  <div style={{ width: "20rem" }}>
+    <StatusV2 label="Suksess" content="Dette er bra" type="success" />
+  </div>
+  <br />
+  <div style={{ width: "20rem" }}>
+    <StatusV2 label="Advarsel" content="Farlig?" type="aware" />
+  </div>
+  <br />
+  <div style={{ width: "20rem" }}>
+    <StatusV2 label="Feil" content="Ikke bra" type="fail" />
+  </div>
+  <br />
+  <div style={{ width: "20rem" }}>
+    <StatusV2 label="Utkast" content="Innhold" type="draft" />
+  </div>
+  <br />
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=52530-193794"
+/>

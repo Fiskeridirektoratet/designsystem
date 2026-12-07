@@ -1,0 +1,82 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as SummaryStories from "./Summary.stories.tsx";
+
+<Meta of={SummaryStories} />
+
+# Summary
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Summary, SummaryRow, SummarySubHeader } from "@fiskeridirektoratet/fdir-react/templates";
+  import { Typography } from "@fiskeridirektoratet/fdir-react/data-presentation";
+
+  <Summary
+    title="Lord of the Rings"
+    editBtnEvent={undefined}
+    isCollapsable={false}
+    editable={false}
+    rows={[
+      <SummarySubHeader
+        key="custom-stuff"
+        text="Some custom cases borrowed from the Star Wars universe"
+      />,
+      <div key="custom-component-row" className="fdir-summary_summary-row">
+        <div className="fdir-summary_summary-row_upper-content">
+          <Typography tag="h3" variant="body" className="fdir-summary_summary-row_upper-content_label">
+            Custom component with h3
+          </Typography>
+          <Typography tag="p" variant="body" className="fdir-summary_summary-row_upper-content_detail">
+            and p
+          </Typography>
+        </div>
+      </div>,
+      <SummarySubHeader key="hobbits" text="Hobbits" />,
+      <SummaryRow key="size-hobbit" label="Size" detail="Small" />,
+      <SummaryRow key="skills-hobbit" label="Skills" detail="Stealth, theft" />,
+      <SummaryRow key="feet" label="Feet" text="Comparatively large, hairy, unshod" />,
+      <SummarySubHeader key="elves" text="Elves" />,
+      <SummaryRow key="size-elves" label="Size" detail="Medium" />,
+      <SummaryRow key="skills-elves" label="Skills" detail="Yes" />,
+      <SummaryRow key="feet-elves" label="Feet" text="Dainty, shod" />,
+      <SummarySubHeader key="orx" text="Orcs" />,
+      <div
+        key="orcs-summary"
+        style={{
+          padding: "1rem",
+        }}
+      >
+        <h3>There are many orcs with different features</h3>
+        <br />
+        <Summary
+          title="Orcs"
+          isCollapsable
+          rows={[
+            <SummarySubHeader key="frodo" text="Frodo" />,
+            <SummaryRow key="orcness-frodo" label="Orcness" detail="3%" />,
+            <SummaryRow key="hair-frodo" label="Hair" detail="Curly" />,
+            <SummarySubHeader key="azog" text="Azog" />,
+            <SummaryRow key="orcness-azog" label="Orcness" detail="130%" />,
+            <SummaryRow key="hair-azog" label="Hair" detail="No" />,
+          ]}
+        />
+      </div>,
+    ]}
+  />
+  ```
+  <Controls of={SummaryStories.Default} />
+</details>
+
+<Canvas of={SummaryStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35799-4610&m=dev"
+/>
+

@@ -1,0 +1,12 @@
+#tooltip-portal {
+  position: fixed;
+  transform: translate(-5%, 6%);
+  pointer-events: none;
+  z-index: 25;
+  width: 20rem;
+  height: 20rem;
+}
+
+#tooltip-portal:has(.fdir-tooltip-right) {
+  transform: translate(-25%, 6%);
+}

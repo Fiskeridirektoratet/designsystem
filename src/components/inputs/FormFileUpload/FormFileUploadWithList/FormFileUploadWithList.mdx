@@ -1,0 +1,83 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FormFileUploadWithListStories from "./FormFileUploadWithList.stories";
+
+<Meta of={FormFileUploadWithListStories} />
+
+# FormFileUploadWithList
+
+<details>
+  <summary>Bruk og props</summary>
+
+```tsx
+import { useState } from "react";
+import { IntlProvider } from "react-intl";
+import {
+  FormFileUploadWithList,
+  type FileReference,
+} from "@fiskeridirektoratet/fdir-react/inputs";
+
+export function Example() {
+  const [files, setFiles] = useState<FileReference[]>([]);
+
+  const customUpload = async (formData: FormData) => {
+    const file = formData.get("file") as File;
+
+    return {
+      data: [
+        {
+          originalname: file.name,
+          versionId: crypto.randomUUID(),
+          size: file.size,
+        },
+      ],
+    };
+  };
+
+  const deleteFile = (file: FileReference) => {
+    const updatedFiles = files.filter(
+      (item) => item.versionId !== file.versionId,
+    );
+
+    setFiles(updatedFiles);
+    return updatedFiles;
+  };
+
+  return (
+    <IntlProvider locale="nb">
+      <FormFileUploadWithList
+        id="file-upload"
+        name="files"
+        label="Last opp filer"
+        fileUploadPath="/api/files"
+        filesData={files}
+        multiple
+        customUpload={customUpload}
+        onUploadSuccess={(file) =>
+          setFiles((currentFiles) => [...currentFiles, file])
+        }
+        deleteFile={deleteFile}
+        getFileDownloadUrl={(file) => `/files/${file.versionId}`}
+        updateState={(_, updatedFiles) => setFiles(updatedFiles)}
+        onProgressUpdate={() => {}}
+      />
+    </IntlProvider>
+  );
+}
+```
+
+  <Controls of={FormFileUploadWithListStories.Default} />
+</details>
+
+<Canvas of={FormFileUploadWithListStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  title="FormFileUploadWithList i Figma"
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35996-2660&m=dev"
+/>

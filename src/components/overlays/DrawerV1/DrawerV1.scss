@@ -1,0 +1,181 @@
+@use "../../../styles/colors";
+
+.fdir-drawerV1 {
+  position: fixed;
+  bottom: 0;
+  height: 3.75rem;
+  background: colors.$white;
+  width: calc(100% - 2px);
+  border-radius: 8px 8px 0 0;
+  border: 1px solid colors.$blue-20;
+  transition: height 0.3s ease-out;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+
+  &.expanded {
+    height: calc(100vh - 0.75rem);
+  }
+
+  &__header {
+    display: flex;
+    height: 4rem;
+    justify-content: start;
+    align-items: center;
+    border-bottom: 0.0625rem solid colors.$blue-20;
+
+    &-title {
+      color: colors.$blue;
+    }
+
+    &.expanded {
+      height: 4rem;
+    }
+
+    &-button {
+      display: flex;
+      height: 100%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 1.375rem 0.75rem 1.125rem 0.75rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      justify-content: start;
+    }
+  }
+
+  &__body {
+    padding: 1.5rem 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .fdir-drawerV1 {
+    right: -31rem;
+    height: calc(100vh - 3.5rem);
+    bottom: 0;
+    width: 35rem;
+    border-radius: 0.5rem 0 0 0;
+    border-top: 0.0625rem solid colors.$blue-20;
+    border-left: 0.0625rem solid colors.$blue-20;
+    background: colors.$white;
+    transition: right 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0.25rem 0.75rem 0 rgba(20, 64, 107, 0.16);
+
+    &.expanded {
+      right: 0;
+      height: calc(100vh - 3.5rem);
+    }
+
+    &__header {
+      display: flex;
+      padding: 1.75rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 0.0625rem solid colors.$blue-20;
+      flex-direction: column;
+      height: 1.4375rem;
+
+      &-title {
+        display: none;
+
+        &.expanded {
+          display: block;
+        }
+      }
+
+      &.expanded {
+        padding: 1.5rem 1.5rem 1.25rem 1.75rem;
+        height: 2.2rem;
+        flex-direction: row;
+      }
+    }
+
+    &__header-button {
+      padding: 0;
+      border: none;
+      background: none;
+      max-height: 1.5rem;
+      cursor: pointer;
+    }
+
+    &__header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 1.75rem;
+    }
+
+    &__margin {
+      position: fixed;
+      display: flex;
+      flex-shrink: 0;
+      width: 4rem;
+      padding: 1.25rem 0;
+      height: 100%;
+      writing-mode: vertical-lr;
+      align-items: center;
+    }
+
+    &__body {
+      display: flex;
+      padding-top: 1.5rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1;
+      padding-left: 0;
+
+      &.expanded {
+        padding-left: 0.75rem;
+      }
+
+      &.expanded#{&}--no-padding {
+        padding: 0;
+      }
+    }
+
+    &__body-content {
+      max-height: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 0;
+
+      &--no-padding {
+        padding: 0;
+      }
+
+      &::after {
+        content: "";
+        padding: 0.75rem;
+      }
+
+      &__category-padding {
+        margin-bottom: var(--drawer-padding, 1rem);
+      }
+    }
+    &--fullBleed {
+      margin-left: calc(var(--drawer-padding, 2rem) * -1);
+      margin-right: calc(var(--drawer-padding, 2rem) * -1);
+      margin-top: calc(var(--drawer-padding, 2rem) * 1);
+    }
+  }
+}
+
+.fdir-drawerV1-body-hidden {
+  display: none;
+}
+
+.fdir-drawerV1 .block-header {
+  padding: 1.25rem 1rem 1rem;
+  margin: 0;
+}

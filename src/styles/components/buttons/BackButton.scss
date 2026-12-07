@@ -1,0 +1,14 @@
+@use "../../mixins";
+@use "../../variables";
+
+.fdir-text-button {
+  &.fdir-back-button {
+    margin: 0.5rem 0 -1rem;
+
+    &--offset {
+      @include mixins.media(variables.$screen-xl) {
+        transform: translate(-2rem);
+      }
+    }
+  }
+}

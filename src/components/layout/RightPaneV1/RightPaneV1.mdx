@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import {
+  CallToActionButtonV1,
+  MetaDataGroupV1,
+  MetaDataV1,
+  RightPaneV1,
+  StatusV2,
+  ActivityLog,
+  Alert,
+  ButtonGroup,
+  ButtonV1,
+} from "@fdir-react/index";
+import * as RightPaneV1Stories from "./RightPaneV1.stories";
+
+<Meta of={RightPaneV1Stories} />
+
+# RightPaneV1
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { RightPaneV1 } from '@fiskeridirektoratet/fdir-react/layout';
+
+  <RightPaneV1
+    activityLog={<ActivityLog activities={[{date: new Date('2023-10-22T22:00:00.000Z'), id: 1, newActivity: true, onClick: () => {}, what: 'Siste aktivitet', who: 'Den som utfører'}, {date: new Date('2023-10-21T22:00:00.000Z'), id: 2, newActivity: true, onClick: () => {}, what: 'Aktivitet som er en knapp og har mye lengre tekst enn de andre aktivitetene', who: 'Den som utfører'}, {date: new Date('2023-10-20T22:00:00.000Z'), id: 3, newActivity: true, what: 'Aktivitet som har mye lengre tekst enn de andre aktivitetene', who: 'Den som utfører'}, {date: new Date('2023-10-19T22:00:00.000Z'), id: 4, what: 'Aktivitet 2', who: 'Den som utfører'}, {date: new Date('2023-10-18T22:00:00.000Z'), id: 5, what: 'Første aktivitet', who: 'Den som utfører'}]} />}
+    alerts={[
+      <Alert icon="Attention" title="Omstendigheter må fylles ut" type="warning"/>,
+      <Alert icon="Attention" title="Gjenfangst må rapporteres" type="warning"/>
+    ]}
+    buttonGroup={<ButtonGroup><ButtonV1 icon={() => {}} label="Første valg i knappelisten"/><ButtonV1 icon={() => {}} label="Siste valg i knappelisten"/><ButtonV1 icon={() => {}} label="Første valg i knappelisten" negative/></ButtonGroup>}
+    callToActionButton={<CallToActionButtonV1 disabled label="Fullfør rømmingsmeldingen"/>}
+    metaDataGroup={<MetaDataGroupV1><MetaDataV1 content="15.02.2025" label="Sist endret"/><MetaDataV1 content="Olav O. Olavsson" label="Sist endert av"/><MetaDataV1 content="data" label="Meir meta"/></MetaDataGroupV1>}
+    status={<StatusV2 content="00.00.2025" label="Søknad kommunalbehandles" type="info"/>}
+    title="Rapport-ID: AR37707989"
+  />
+  ```
+  <Controls of={RightPaneV1Stories.Default} />
+</details>
+
+<Canvas of={RightPaneV1Stories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=38799-12400"
+/>

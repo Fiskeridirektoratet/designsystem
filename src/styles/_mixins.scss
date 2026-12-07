@@ -1,0 +1,182 @@
+@use "sass:list";
+@use "colors";
+@use "functions";
+@use "spacing";
+@use "variables";
+
+@mixin media($size) {
+  @media (min-width: $size) {
+    @content;
+  }
+}
+
+@mixin max-media($size) {
+  @media (max-width: $size) {
+    @content;
+  }
+}
+
+@mixin standard-typography {
+  color: currentColor;
+  font-family: variables.$sans-serif;
+}
+
+@mixin button-typography {
+  letter-spacing: 0.02em;
+  font-weight: 600;
+
+  font-size: 1rem; // 16px
+  line-height: 150%;
+}
+
+@mixin all-background-colors {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+    }
+  }
+}
+
+@mixin all-background-and-after-colors {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+
+      &:after {
+        color: $color;
+      }
+    }
+  }
+}
+
+@mixin all-text-colors {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      color: $color;
+    }
+  }
+}
+
+@mixin all-background-and-text-colors {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+    }
+
+    &--text-#{"" + $name} {
+      color: $color;
+    }
+  }
+}
+
+@mixin all-background-colors-with-contrast {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+      color: functions.get-contrast-text-color($color);
+    }
+  }
+}
+
+@mixin all-background-and-after-colors-with-contrast {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+      color: functions.get-contrast-text-color($color);
+
+      &:after {
+        color: $color;
+      }
+    }
+  }
+}
+
+@mixin all-background-and-text-colors-with-contrast {
+  @each $current-color in colors.$colors-list {
+    $name: list.nth($current-color, 1);
+    $color: list.nth($current-color, 2);
+
+    &--#{"" + $name} {
+      background-color: $color;
+      color: functions.get-contrast-text-color($color);
+    }
+
+    &--text-#{"" + $name} {
+      color: $color;
+    }
+  }
+}
+
+@mixin typography-margins {
+  &.fdir-typography-margin-start {
+    &--none {
+      margin-block-start: 0;
+    }
+    &--xx-small {
+      margin-block-start: spacing.$spacing-xxsmall;
+    }
+    &--x-small {
+      margin-block-start: spacing.$spacing-xsmall;
+    }
+    &--small {
+      margin-block-start: spacing.$spacing-small;
+    }
+    &--medium {
+      margin-block-start: spacing.$spacing-medium;
+    }
+    &--large {
+      margin-block-start: spacing.$spacing-large;
+    }
+    &--x-large {
+      margin-block-start: spacing.$spacing-xlarge;
+    }
+    &--xx-large {
+      margin-block-start: spacing.$spacing-xxlarge;
+    }
+  }
+
+  &.fdir-typography-margin-end {
+    &--none {
+      margin-block-end: 0;
+    }
+    &--xx-small {
+      margin-block-end: spacing.$spacing-xxsmall;
+    }
+    &--x-small {
+      margin-block-end: spacing.$spacing-xsmall;
+    }
+    &--small {
+      margin-block-end: spacing.$spacing-small;
+    }
+    &--medium {
+      margin-block-end: spacing.$spacing-medium;
+    }
+    &--large {
+      margin-block-end: spacing.$spacing-large;
+    }
+    &--x-large {
+      margin-block-end: spacing.$spacing-xlarge;
+    }
+    &--xx-large {
+      margin-block-end: spacing.$spacing-xxlarge;
+    }
+  }
+}

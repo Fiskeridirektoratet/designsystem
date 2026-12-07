@@ -1,0 +1,50 @@
+name: fdir-react
+namespace: common
+
+contact:
+  wiki_url: https://fiskeridir.atlassian.net/wiki/spaces/IT/pages/582385670/Introduksjon+til+designsystemet+fdir-react
+  responsible: Frontend
+  chat_room: fdrct-build
+
+helm:
+  chart: fdir/nodejs
+  version: ^1.41.0
+
+  default:
+    service:
+      http:
+        internalPort: 80
+        externalPort: 80
+      role: frontend
+      metrics:
+        scrape: false
+
+    ingress:
+      external: true
+
+    probe:
+      path: /health
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 56Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+
+deploy:
+  test:
+    values:
+      environment:
+        - name: NODE_ENV
+          value: "test"
+        - name: APP_ENV
+          value: "test"
+  dev:
+    values:
+      environment:
+        - name: NODE_ENV
+          value: "dev"
+        - name: APP_ENV
+          value: "dev"

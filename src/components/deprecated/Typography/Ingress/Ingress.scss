@@ -1,0 +1,24 @@
+@use "../../../../styles/fonts";
+@use "../../../../styles/colors";
+@use "../../../../styles/mixins";
+@use "../../../../styles/spacing";
+@use "../../../../styles/variables";
+
+.fdir-ingress,
+.fdir-typography--ingress {
+  @include mixins.standard-typography;
+  @include mixins.typography-margins;
+
+  & {
+    font-style: normal;
+    font-weight: 500;
+
+    font-size: 1.125rem; // 18px
+    line-height: 155.556%; // 28px
+  }
+
+  @include mixins.media(variables.$typography-break) {
+    font-size: 1.25rem; // 20px
+    line-height: 160%; // 32px
+  }
+}

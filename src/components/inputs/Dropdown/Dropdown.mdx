@@ -1,0 +1,82 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { Dropdown } from "./Dropdown.tsx";
+import * as DropdownStories from "./Dropdown.stories";
+import { Fish } from "@fdir-react/components/assets/icons/base/Fish";
+
+<Meta of={DropdownStories} />
+
+# Dropdown
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Dropdown } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  <Dropdown
+    name="Dropdown"
+    onBlur={() => {}}
+    onChange={() => {}}
+    onInitCallback={() => {}}
+    options={[
+      {label: 'Verdi 1', value: 1},
+      {label: 'Verdi 2', value: 2},
+      {label: 'Verdi 3', value: 3}
+    ]}
+    selectLabel="Velg listeelement"
+    title="Velg noe"
+  />
+  ```
+  <Controls of={DropdownStories.Default} />
+</details>
+
+<Canvas of={DropdownStories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', padding: '1rem', justifyContent: 'center' }}>
+    <Dropdown
+
+      name="Dropdown"
+      onBlur={() => {}}
+      onChange={() => {}}
+      onInitCallback={() => {}}
+      options={[
+        {label: 'Verdi 1', value: 1},
+        {label: 'Verdi 2', value: 2},
+        {label: 'Verdi 3', value: 3}
+      ]}
+      selectLabel="Velg listeelement"
+      title="Velg noe"
+    />
+
+  </div>
+  <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', padding: '1rem', justifyContent: 'center' }}>
+    <Dropdown
+      name="Fiskdown"
+      onBlur={() => {}}
+      onChange={() => {}}
+      onInitCallback={() => {}}
+      icon={Fish}
+      options={[
+        {label: '🐟', value: 1},
+        {label: '🐠', value: 2},
+        {label: '🐡', value: 3}
+      ]}
+      selectLabel="Velg fisk"
+      title="Velg noe fisk"
+      helperText="Velg fisk da vel!"
+    />
+  </div>
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35984-28947"
+/>

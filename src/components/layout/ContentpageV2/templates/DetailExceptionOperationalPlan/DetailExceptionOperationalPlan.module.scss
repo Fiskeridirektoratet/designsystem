@@ -1,0 +1,23 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.header {
+  max-width: 76.5rem;
+  width: calc(100% - 2.5rem);
+  padding: 0 1.25rem;
+  margin: 0 auto;
+}
+
+.header-border {
+  border-bottom: 1px solid #d7d7d7;
+}
+
+@media (min-width: 1260px) {
+  .header {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}

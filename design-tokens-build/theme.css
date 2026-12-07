@@ -1,0 +1,1241 @@
+@charset "UTF-8";
+/*
+build: v1.20.1
+design-tokens: v1.21.0
+*/
+
+@layer ds.theme.size-mode {
+:root /* small */ {
+  --ds-size-mode-font-size--sm: 1;
+}
+}
+
+@layer ds.theme.size-mode {
+:root /* medium */ {
+  --ds-size-mode-font-size--md: 1.125;
+}
+}
+
+@layer ds.theme.size-mode {
+:root /* large */ {
+  --ds-size-mode-font-size--lg: 1.3125;
+}
+}
+
+@layer ds.theme.size-mode {
+:root, [data-size] {
+  --ds-size: var(--ds-size--md);
+  --ds-size--sm: var(--ds-size,);
+  --ds-size--md: var(--ds-size,);
+  --ds-size--lg: var(--ds-size,);
+  --ds-size-mode-font-size:
+    var(--ds-size--sm, var(--ds-size-mode-font-size--sm))
+    var(--ds-size--md, var(--ds-size-mode-font-size--md))
+    var(--ds-size--lg, var(--ds-size-mode-font-size--lg));
+}
+
+[data-size='sm'] { --ds-size: var(--ds-size--sm); }
+[data-size='md'] { --ds-size: var(--ds-size--md); }
+[data-size='lg'] { --ds-size: var(--ds-size--lg); }
+}
+
+@layer ds.theme.type-scale {
+:root, [data-size] {
+  --_ds-font-size-factor: calc(var(--ds-size-mode-font-size) / (var(--ds-size-base) / 16));
+  --ds-font-size-1: calc(0.75rem * var(--_ds-font-size-factor));
+  --ds-font-size-2: calc(0.875rem * var(--_ds-font-size-factor));
+  --ds-font-size-3: calc(1rem * var(--_ds-font-size-factor));
+  --ds-font-size-4: calc(1.125rem * var(--_ds-font-size-factor));
+  --ds-font-size-5: calc(1.3125rem * var(--_ds-font-size-factor));
+  --ds-font-size-6: calc(1.5rem * var(--_ds-font-size-factor));
+  --ds-font-size-7: calc(1.875rem * var(--_ds-font-size-factor));
+  --ds-font-size-8: calc(2.25rem * var(--_ds-font-size-factor));
+  --ds-font-size-9: calc(3rem * var(--_ds-font-size-factor));
+  --ds-font-size-10: calc(3.75rem * var(--_ds-font-size-factor));
+  --ds-heading-2xl-font-size: var(--ds-font-size-10);
+  --ds-heading-xl-font-size: var(--ds-font-size-9);
+  --ds-heading-lg-font-size: var(--ds-font-size-8);
+  --ds-heading-md-font-size: var(--ds-font-size-7);
+  --ds-heading-sm-font-size: var(--ds-font-size-6);
+  --ds-heading-xs-font-size: var(--ds-font-size-5);
+  --ds-heading-2xs-font-size: var(--ds-font-size-4);
+  --ds-body-xl-font-size: var(--ds-font-size-6);
+  --ds-body-lg-font-size: var(--ds-font-size-5);
+  --ds-body-md-font-size: var(--ds-font-size-4);
+  --ds-body-sm-font-size: var(--ds-font-size-3);
+  --ds-body-xs-font-size: var(--ds-font-size-2);
+  --ds-body-short-xl-font-size: var(--ds-font-size-6);
+  --ds-body-short-lg-font-size: var(--ds-font-size-5);
+  --ds-body-short-md-font-size: var(--ds-font-size-4);
+  --ds-body-short-sm-font-size: var(--ds-font-size-3);
+  --ds-body-short-xs-font-size: var(--ds-font-size-2);
+  --ds-body-long-xl-font-size: var(--ds-font-size-6);
+  --ds-body-long-lg-font-size: var(--ds-font-size-5);
+  --ds-body-long-md-font-size: var(--ds-font-size-4);
+  --ds-body-long-sm-font-size: var(--ds-font-size-3);
+  --ds-body-long-xs-font-size: var(--ds-font-size-2);
+
+  @supports (width: round(down, .1em, 1px)) {
+    --ds-font-size-1: round(calc(0.75rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-2: round(calc(0.875rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-3: round(calc(1rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-4: round(calc(1.125rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-5: round(calc(1.3125rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-6: round(calc(1.5rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-7: round(calc(1.875rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-8: round(calc(2.25rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-9: round(calc(3rem * var(--_ds-font-size-factor)), 1px);
+    --ds-font-size-10: round(calc(3.75rem * var(--_ds-font-size-factor)), 1px);
+  }
+}
+}
+@layer ds.theme.color-scheme.light {
+:root, [data-color-scheme="light"] {
+  --ds-color-basic-palette-1-background-default: #ffffff;
+  --ds-color-basic-palette-1-background-tinted: #f2f4f6;
+  --ds-color-basic-palette-1-surface-default: #ffffff;
+  --ds-color-basic-palette-1-surface-tinted: #e5e9ed;
+  --ds-color-basic-palette-1-surface-hover: #d4dbe1;
+  --ds-color-basic-palette-1-surface-active: #c2cbd4;
+  --ds-color-basic-palette-1-border-subtle: #b1bdc8;
+  --ds-color-basic-palette-1-border-default: #637c91;
+  --ds-color-basic-palette-1-border-strong: #43607a;
+  --ds-color-basic-palette-1-text-subtle: #43607a;
+  --ds-color-basic-palette-1-text-default: #062d4e;
+  --ds-color-basic-palette-1-base-default: #042B4D;
+  --ds-color-basic-palette-1-base-hover: #1a3d5c;
+  --ds-color-basic-palette-1-base-active: #30506c;
+  --ds-color-basic-palette-1-base-contrast-subtle: #b4c0ca;
+  --ds-color-basic-palette-1-base-contrast-default: #ffffff;
+  --ds-color-basic-palette-2-background-default: #ffffff;
+  --ds-color-basic-palette-2-background-tinted: #e7f7f7;
+  --ds-color-basic-palette-2-surface-default: #ffffff;
+  --ds-color-basic-palette-2-surface-tinted: #cfeff0;
+  --ds-color-basic-palette-2-surface-hover: #afe4e6;
+  --ds-color-basic-palette-2-surface-active: #8ad7da;
+  --ds-color-basic-palette-2-border-subtle: #66cbcf;
+  --ds-color-basic-palette-2-border-default: #0e868b;
+  --ds-color-basic-palette-2-border-strong: #0b686b;
+  --ds-color-basic-palette-2-text-subtle: #0b686b;
+  --ds-color-basic-palette-2-text-default: #053133;
+  --ds-color-basic-palette-2-base-default: #12AEB4;
+  --ds-color-basic-palette-2-base-hover: #4ec2c7;
+  --ds-color-basic-palette-2-base-active: #85d5d8;
+  --ds-color-basic-palette-2-base-contrast-subtle: #021313;
+  --ds-color-basic-palette-2-base-contrast-default: #000000;
+  --ds-color-basic-palette-3-background-default: #ffffff;
+  --ds-color-basic-palette-3-background-tinted: #f2f4f5;
+  --ds-color-basic-palette-3-surface-default: #ffffff;
+  --ds-color-basic-palette-3-surface-tinted: #e6e9eb;
+  --ds-color-basic-palette-3-surface-hover: #d6dbdf;
+  --ds-color-basic-palette-3-surface-active: #c4cbd1;
+  --ds-color-basic-palette-3-border-subtle: #b4bdc4;
+  --ds-color-basic-palette-3-border-default: #6f7a84;
+  --ds-color-basic-palette-3-border-strong: #565e66;
+  --ds-color-basic-palette-3-text-subtle: #565e66;
+  --ds-color-basic-palette-3-text-default: #282c2f;
+  --ds-color-basic-palette-3-base-default: #8997A3;
+  --ds-color-basic-palette-3-base-hover: #a0acb5;
+  --ds-color-basic-palette-3-base-active: #b9c1c8;
+  --ds-color-basic-palette-3-base-contrast-subtle: #060607;
+  --ds-color-basic-palette-3-base-contrast-default: #000000;
+  --ds-color-palette-1-background-default: #FFFFFF;
+  --ds-color-palette-1-background-tinted: #ff0000;
+  --ds-color-palette-1-surface-default: #ff0000;
+  --ds-color-palette-1-surface-tinted: #FAFAFA;
+  --ds-color-palette-1-surface-hover: #ff0000;
+  --ds-color-palette-1-surface-active: #ff0000;
+  --ds-color-palette-1-border-subtle: #E8ECF0;
+  --ds-color-palette-1-border-default: #D0D9E1;
+  --ds-color-palette-1-border-strong: #436689;
+  --ds-color-palette-1-text-subtle: #ff0000;
+  --ds-color-palette-1-text-default: #042B4D;
+  --ds-color-palette-1-base-default: #71CED2;
+  --ds-color-palette-1-base-hover: #A0DFE1;
+  --ds-color-palette-1-base-active: #ff0000;
+  --ds-color-palette-1-base-contrast-subtle: #ff0000;
+  --ds-color-palette-1-base-contrast-default: #14426B;
+  --ds-color-palette-2-background-default: #ffffff;
+  --ds-color-palette-2-background-tinted: #d4ffce;
+  --ds-color-palette-2-surface-default: #ffffff;
+  --ds-color-palette-2-surface-tinted: #9fff92;
+  --ds-color-palette-2-surface-hover: #1efc00;
+  --ds-color-palette-2-surface-active: #1cea00;
+  --ds-color-palette-2-border-subtle: #1ad900;
+  --ds-color-palette-2-border-default: #118c00;
+  --ds-color-palette-2-border-strong: #0d6d00;
+  --ds-color-palette-2-text-subtle: #0d6d00;
+  --ds-color-palette-2-text-default: #063300;
+  --ds-color-palette-2-base-default: #1eff00;
+  --ds-color-palette-2-base-hover: #1be500;
+  --ds-color-palette-2-base-active: #18cc00;
+  --ds-color-palette-2-base-contrast-subtle: #094e00;
+  --ds-color-palette-2-base-contrast-default: #000000;
+  --ds-color-neutral-background-default: #ffffff;
+  --ds-color-neutral-background-tinted: #f2f4f6;
+  --ds-color-neutral-surface-default: #ffffff;
+  --ds-color-neutral-surface-tinted: #e5e9ed;
+  --ds-color-neutral-surface-hover: #d4dbe1;
+  --ds-color-neutral-surface-active: #c2cbd4;
+  --ds-color-neutral-border-subtle: #b1bdc8;
+  --ds-color-neutral-border-default: #637c91;
+  --ds-color-neutral-border-strong: #43607a;
+  --ds-color-neutral-text-subtle: #43607a;
+  --ds-color-neutral-text-default: #062d4e;
+  --ds-color-neutral-base-default: #042B4D;
+  --ds-color-neutral-base-hover: #1a3d5c;
+  --ds-color-neutral-base-active: #30506c;
+  --ds-color-neutral-base-contrast-subtle: #b4c0ca;
+  --ds-color-neutral-base-contrast-default: #ffffff;
+  --ds-color-info-background-default: #ffffff;
+  --ds-color-info-background-tinted: #f1f3ff;
+  --ds-color-info-surface-default: #ffffff;
+  --ds-color-info-surface-tinted: #e4e7ff;
+  --ds-color-info-surface-hover: #d3d8ff;
+  --ds-color-info-surface-active: #bfc7ff;
+  --ds-color-info-border-subtle: #aeb7fb;
+  --ds-color-info-border-default: #7076a2;
+  --ds-color-info-border-strong: #575b7d;
+  --ds-color-info-text-subtle: #575b7d;
+  --ds-color-info-text-default: #282a3a;
+  --ds-color-info-base-default: #B1BAFF;
+  --ds-color-info-base-hover: #9da5e2;
+  --ds-color-info-base-active: #8990c5;
+  --ds-color-info-base-contrast-subtle: #272938;
+  --ds-color-info-base-contrast-default: #000000;
+  --ds-color-success-background-default: #ffffff;
+  --ds-color-success-background-tinted: #eef6ed;
+  --ds-color-success-surface-default: #ffffff;
+  --ds-color-success-surface-tinted: #ddeddb;
+  --ds-color-success-surface-hover: #c7e1c3;
+  --ds-color-success-surface-active: #aed4a9;
+  --ds-color-success-border-subtle: #98c891;
+  --ds-color-success-border-default: #268b17;
+  --ds-color-success-border-strong: #0e6d00;
+  --ds-color-success-text-subtle: #0e6d00;
+  --ds-color-success-text-default: #073300;
+  --ds-color-success-base-default: #118000;
+  --ds-color-success-base-hover: #0e6900;
+  --ds-color-success-base-active: #0b5400;
+  --ds-color-success-base-contrast-subtle: #f0f7ef;
+  --ds-color-success-base-contrast-default: #ffffff;
+  --ds-color-warning-background-default: #ffffff;
+  --ds-color-warning-background-tinted: #fff4c7;
+  --ds-color-warning-surface-default: #ffffff;
+  --ds-color-warning-surface-tinted: #ffe88d;
+  --ds-color-warning-surface-hover: #fcd746;
+  --ds-color-warning-surface-active: #eac841;
+  --ds-color-warning-border-subtle: #d9ba3c;
+  --ds-color-warning-border-default: #8c7727;
+  --ds-color-warning-border-strong: #6c5c1e;
+  --ds-color-warning-text-subtle: #6c5c1e;
+  --ds-color-warning-text-default: #322b0e;
+  --ds-color-warning-base-default: #FFDA47;
+  --ds-color-warning-base-hover: #e5c440;
+  --ds-color-warning-base-active: #ccae39;
+  --ds-color-warning-base-contrast-subtle: #4d4115;
+  --ds-color-warning-base-contrast-default: #000000;
+  --ds-color-danger-background-default: #ffffff;
+  --ds-color-danger-background-tinted: #fef0f0;
+  --ds-color-danger-surface-default: #ffffff;
+  --ds-color-danger-surface-tinted: #fee2e2;
+  --ds-color-danger-surface-hover: #fdcfcf;
+  --ds-color-danger-surface-active: #fcb9b9;
+  --ds-color-danger-border-subtle: #fba5a5;
+  --ds-color-danger-border-default: #aa6666;
+  --ds-color-danger-border-strong: #834f4f;
+  --ds-color-danger-text-subtle: #834f4f;
+  --ds-color-danger-text-default: #3d2525;
+  --ds-color-danger-base-default: #FA9696;
+  --ds-color-danger-base-hover: #dc8484;
+  --ds-color-danger-base-active: #be7272;
+  --ds-color-danger-base-contrast-subtle: #2d1b1b;
+  --ds-color-danger-base-contrast-default: #000000;
+  --ds-color-focus-inner: #ffffff;
+  --ds-color-focus-outer: #062d4e;
+  --ds-link-color-visited: #663299;
+
+  color-scheme: light;
+}
+ 
+@media (prefers-color-scheme: light) {
+  [data-color-scheme="auto"] {
+  --ds-color-basic-palette-1-background-default: #ffffff;
+  --ds-color-basic-palette-1-background-tinted: #f2f4f6;
+  --ds-color-basic-palette-1-surface-default: #ffffff;
+  --ds-color-basic-palette-1-surface-tinted: #e5e9ed;
+  --ds-color-basic-palette-1-surface-hover: #d4dbe1;
+  --ds-color-basic-palette-1-surface-active: #c2cbd4;
+  --ds-color-basic-palette-1-border-subtle: #b1bdc8;
+  --ds-color-basic-palette-1-border-default: #637c91;
+  --ds-color-basic-palette-1-border-strong: #43607a;
+  --ds-color-basic-palette-1-text-subtle: #43607a;
+  --ds-color-basic-palette-1-text-default: #062d4e;
+  --ds-color-basic-palette-1-base-default: #042B4D;
+  --ds-color-basic-palette-1-base-hover: #1a3d5c;
+  --ds-color-basic-palette-1-base-active: #30506c;
+  --ds-color-basic-palette-1-base-contrast-subtle: #b4c0ca;
+  --ds-color-basic-palette-1-base-contrast-default: #ffffff;
+  --ds-color-basic-palette-2-background-default: #ffffff;
+  --ds-color-basic-palette-2-background-tinted: #e7f7f7;
+  --ds-color-basic-palette-2-surface-default: #ffffff;
+  --ds-color-basic-palette-2-surface-tinted: #cfeff0;
+  --ds-color-basic-palette-2-surface-hover: #afe4e6;
+  --ds-color-basic-palette-2-surface-active: #8ad7da;
+  --ds-color-basic-palette-2-border-subtle: #66cbcf;
+  --ds-color-basic-palette-2-border-default: #0e868b;
+  --ds-color-basic-palette-2-border-strong: #0b686b;
+  --ds-color-basic-palette-2-text-subtle: #0b686b;
+  --ds-color-basic-palette-2-text-default: #053133;
+  --ds-color-basic-palette-2-base-default: #12AEB4;
+  --ds-color-basic-palette-2-base-hover: #4ec2c7;
+  --ds-color-basic-palette-2-base-active: #85d5d8;
+  --ds-color-basic-palette-2-base-contrast-subtle: #021313;
+  --ds-color-basic-palette-2-base-contrast-default: #000000;
+  --ds-color-basic-palette-3-background-default: #ffffff;
+  --ds-color-basic-palette-3-background-tinted: #f2f4f5;
+  --ds-color-basic-palette-3-surface-default: #ffffff;
+  --ds-color-basic-palette-3-surface-tinted: #e6e9eb;
+  --ds-color-basic-palette-3-surface-hover: #d6dbdf;
+  --ds-color-basic-palette-3-surface-active: #c4cbd1;
+  --ds-color-basic-palette-3-border-subtle: #b4bdc4;
+  --ds-color-basic-palette-3-border-default: #6f7a84;
+  --ds-color-basic-palette-3-border-strong: #565e66;
+  --ds-color-basic-palette-3-text-subtle: #565e66;
+  --ds-color-basic-palette-3-text-default: #282c2f;
+  --ds-color-basic-palette-3-base-default: #8997A3;
+  --ds-color-basic-palette-3-base-hover: #a0acb5;
+  --ds-color-basic-palette-3-base-active: #b9c1c8;
+  --ds-color-basic-palette-3-base-contrast-subtle: #060607;
+  --ds-color-basic-palette-3-base-contrast-default: #000000;
+  --ds-color-palette-1-background-default: #FFFFFF;
+  --ds-color-palette-1-background-tinted: #ff0000;
+  --ds-color-palette-1-surface-default: #ff0000;
+  --ds-color-palette-1-surface-tinted: #FAFAFA;
+  --ds-color-palette-1-surface-hover: #ff0000;
+  --ds-color-palette-1-surface-active: #ff0000;
+  --ds-color-palette-1-border-subtle: #E8ECF0;
+  --ds-color-palette-1-border-default: #D0D9E1;
+  --ds-color-palette-1-border-strong: #436689;
+  --ds-color-palette-1-text-subtle: #ff0000;
+  --ds-color-palette-1-text-default: #042B4D;
+  --ds-color-palette-1-base-default: #71CED2;
+  --ds-color-palette-1-base-hover: #A0DFE1;
+  --ds-color-palette-1-base-active: #ff0000;
+  --ds-color-palette-1-base-contrast-subtle: #ff0000;
+  --ds-color-palette-1-base-contrast-default: #14426B;
+  --ds-color-palette-2-background-default: #ffffff;
+  --ds-color-palette-2-background-tinted: #d4ffce;
+  --ds-color-palette-2-surface-default: #ffffff;
+  --ds-color-palette-2-surface-tinted: #9fff92;
+  --ds-color-palette-2-surface-hover: #1efc00;
+  --ds-color-palette-2-surface-active: #1cea00;
+  --ds-color-palette-2-border-subtle: #1ad900;
+  --ds-color-palette-2-border-default: #118c00;
+  --ds-color-palette-2-border-strong: #0d6d00;
+  --ds-color-palette-2-text-subtle: #0d6d00;
+  --ds-color-palette-2-text-default: #063300;
+  --ds-color-palette-2-base-default: #1eff00;
+  --ds-color-palette-2-base-hover: #1be500;
+  --ds-color-palette-2-base-active: #18cc00;
+  --ds-color-palette-2-base-contrast-subtle: #094e00;
+  --ds-color-palette-2-base-contrast-default: #000000;
+  --ds-color-neutral-background-default: #ffffff;
+  --ds-color-neutral-background-tinted: #f2f4f6;
+  --ds-color-neutral-surface-default: #ffffff;
+  --ds-color-neutral-surface-tinted: #e5e9ed;
+  --ds-color-neutral-surface-hover: #d4dbe1;
+  --ds-color-neutral-surface-active: #c2cbd4;
+  --ds-color-neutral-border-subtle: #b1bdc8;
+  --ds-color-neutral-border-default: #637c91;
+  --ds-color-neutral-border-strong: #43607a;
+  --ds-color-neutral-text-subtle: #43607a;
+  --ds-color-neutral-text-default: #062d4e;
+  --ds-color-neutral-base-default: #042B4D;
+  --ds-color-neutral-base-hover: #1a3d5c;
+  --ds-color-neutral-base-active: #30506c;
+  --ds-color-neutral-base-contrast-subtle: #b4c0ca;
+  --ds-color-neutral-base-contrast-default: #ffffff;
+  --ds-color-info-background-default: #ffffff;
+  --ds-color-info-background-tinted: #f1f3ff;
+  --ds-color-info-surface-default: #ffffff;
+  --ds-color-info-surface-tinted: #e4e7ff;
+  --ds-color-info-surface-hover: #d3d8ff;
+  --ds-color-info-surface-active: #bfc7ff;
+  --ds-color-info-border-subtle: #aeb7fb;
+  --ds-color-info-border-default: #7076a2;
+  --ds-color-info-border-strong: #575b7d;
+  --ds-color-info-text-subtle: #575b7d;
+  --ds-color-info-text-default: #282a3a;
+  --ds-color-info-base-default: #B1BAFF;
+  --ds-color-info-base-hover: #9da5e2;
+  --ds-color-info-base-active: #8990c5;
+  --ds-color-info-base-contrast-subtle: #272938;
+  --ds-color-info-base-contrast-default: #000000;
+  --ds-color-success-background-default: #ffffff;
+  --ds-color-success-background-tinted: #eef6ed;
+  --ds-color-success-surface-default: #ffffff;
+  --ds-color-success-surface-tinted: #ddeddb;
+  --ds-color-success-surface-hover: #c7e1c3;
+  --ds-color-success-surface-active: #aed4a9;
+  --ds-color-success-border-subtle: #98c891;
+  --ds-color-success-border-default: #268b17;
+  --ds-color-success-border-strong: #0e6d00;
+  --ds-color-success-text-subtle: #0e6d00;
+  --ds-color-success-text-default: #073300;
+  --ds-color-success-base-default: #118000;
+  --ds-color-success-base-hover: #0e6900;
+  --ds-color-success-base-active: #0b5400;
+  --ds-color-success-base-contrast-subtle: #f0f7ef;
+  --ds-color-success-base-contrast-default: #ffffff;
+  --ds-color-warning-background-default: #ffffff;
+  --ds-color-warning-background-tinted: #fff4c7;
+  --ds-color-warning-surface-default: #ffffff;
+  --ds-color-warning-surface-tinted: #ffe88d;
+  --ds-color-warning-surface-hover: #fcd746;
+  --ds-color-warning-surface-active: #eac841;
+  --ds-color-warning-border-subtle: #d9ba3c;
+  --ds-color-warning-border-default: #8c7727;
+  --ds-color-warning-border-strong: #6c5c1e;
+  --ds-color-warning-text-subtle: #6c5c1e;
+  --ds-color-warning-text-default: #322b0e;
+  --ds-color-warning-base-default: #FFDA47;
+  --ds-color-warning-base-hover: #e5c440;
+  --ds-color-warning-base-active: #ccae39;
+  --ds-color-warning-base-contrast-subtle: #4d4115;
+  --ds-color-warning-base-contrast-default: #000000;
+  --ds-color-danger-background-default: #ffffff;
+  --ds-color-danger-background-tinted: #fef0f0;
+  --ds-color-danger-surface-default: #ffffff;
+  --ds-color-danger-surface-tinted: #fee2e2;
+  --ds-color-danger-surface-hover: #fdcfcf;
+  --ds-color-danger-surface-active: #fcb9b9;
+  --ds-color-danger-border-subtle: #fba5a5;
+  --ds-color-danger-border-default: #aa6666;
+  --ds-color-danger-border-strong: #834f4f;
+  --ds-color-danger-text-subtle: #834f4f;
+  --ds-color-danger-text-default: #3d2525;
+  --ds-color-danger-base-default: #FA9696;
+  --ds-color-danger-base-hover: #dc8484;
+  --ds-color-danger-base-active: #be7272;
+  --ds-color-danger-base-contrast-subtle: #2d1b1b;
+  --ds-color-danger-base-contrast-default: #000000;
+  --ds-color-focus-inner: #ffffff;
+  --ds-color-focus-outer: #062d4e;
+  --ds-link-color-visited: #663299;
+
+  color-scheme: light;
+}
+
+}
+
+}
+
+@layer ds.theme.typography.secondary {
+[data-typography="secondary"] {
+  --ds-line-height-sm: 1.3;
+  --ds-line-height-md: 1.5;
+  --ds-line-height-lg: 1.7;
+  --ds-letter-spacing-1: -0.01em;
+  --ds-letter-spacing-2: -0.005em;
+  --ds-letter-spacing-3: -0.0025em;
+  --ds-letter-spacing-4: -0.0015em;
+  --ds-letter-spacing-5: 0em;
+  --ds-letter-spacing-6: 0.0015em;
+  --ds-letter-spacing-7: 0.0025em;
+  --ds-letter-spacing-8: 0.005em;
+  --ds-letter-spacing-9: 0.015em;
+  --ds-font-family: Inter;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-regular: 400;
+  --ds-heading-2xl-font-weight: 500;
+  --ds-heading-2xl-line-height: 1.3;
+  --ds-heading-2xl-letter-spacing: -0.01em;
+  --ds-heading-xl-font-weight: 500;
+  --ds-heading-xl-line-height: 1.3;
+  --ds-heading-xl-letter-spacing: -0.01em;
+  --ds-heading-lg-font-weight: 500;
+  --ds-heading-lg-line-height: 1.3;
+  --ds-heading-lg-letter-spacing: -0.005em;
+  --ds-heading-md-font-weight: 500;
+  --ds-heading-md-line-height: 1.3;
+  --ds-heading-md-letter-spacing: -0.0025em;
+  --ds-heading-sm-font-weight: 500;
+  --ds-heading-sm-line-height: 1.3;
+  --ds-heading-sm-letter-spacing: 0em;
+  --ds-heading-xs-font-weight: 500;
+  --ds-heading-xs-line-height: 1.3;
+  --ds-heading-xs-letter-spacing: 0.0015em;
+  --ds-heading-2xs-font-weight: 500;
+  --ds-heading-2xs-line-height: 1.3;
+  --ds-heading-2xs-letter-spacing: 0.0015em;
+  --ds-body-xl-font-weight: 400;
+  --ds-body-xl-line-height: 1.5;
+  --ds-body-xl-letter-spacing: 0.005em;
+  --ds-body-lg-font-weight: 400;
+  --ds-body-lg-line-height: 1.5;
+  --ds-body-lg-letter-spacing: 0.005em;
+  --ds-body-md-font-weight: 400;
+  --ds-body-md-line-height: 1.5;
+  --ds-body-md-letter-spacing: 0.005em;
+  --ds-body-sm-font-weight: 400;
+  --ds-body-sm-line-height: 1.5;
+  --ds-body-sm-letter-spacing: 0.0025em;
+  --ds-body-xs-font-weight: 400;
+  --ds-body-xs-line-height: 1.5;
+  --ds-body-xs-letter-spacing: 0.0015em;
+  --ds-body-short-xl-font-weight: 400;
+  --ds-body-short-xl-line-height: 1.3;
+  --ds-body-short-xl-letter-spacing: 0.005em;
+  --ds-body-short-lg-font-weight: 400;
+  --ds-body-short-lg-line-height: 1.3;
+  --ds-body-short-lg-letter-spacing: 0.005em;
+  --ds-body-short-md-font-weight: 400;
+  --ds-body-short-md-line-height: 1.3;
+  --ds-body-short-md-letter-spacing: 0.005em;
+  --ds-body-short-sm-font-weight: 400;
+  --ds-body-short-sm-line-height: 1.3;
+  --ds-body-short-sm-letter-spacing: 0.0025em;
+  --ds-body-short-xs-font-weight: 400;
+  --ds-body-short-xs-line-height: 1.3;
+  --ds-body-short-xs-letter-spacing: 0.0015em;
+  --ds-body-long-xl-font-weight: 400;
+  --ds-body-long-xl-line-height: 1.7;
+  --ds-body-long-xl-letter-spacing: 0.005em;
+  --ds-body-long-lg-font-weight: 400;
+  --ds-body-long-lg-line-height: 1.7;
+  --ds-body-long-lg-letter-spacing: 0.005em;
+  --ds-body-long-md-font-weight: 400;
+  --ds-body-long-md-line-height: 1.7;
+  --ds-body-long-md-letter-spacing: 0.005em;
+  --ds-body-long-sm-font-weight: 400;
+  --ds-body-long-sm-line-height: 1.7;
+  --ds-body-long-sm-letter-spacing: 0.0025em;
+  --ds-body-long-xs-font-weight: 400;
+  --ds-body-long-xs-line-height: 1.7;
+  --ds-body-long-xs-letter-spacing: 0.0015em;
+}
+}
+@layer ds.theme.size {
+:root, [data-size] {
+  --ds-size-base: 18;
+  --ds-size-step: 4;
+
+  --ds-size-0: calc(var(--ds-size-unit) * 0);
+  --ds-size-1: calc(var(--ds-size-unit) * 1);
+  --ds-size-2: calc(var(--ds-size-unit) * 2);
+  --ds-size-3: calc(var(--ds-size-unit) * 3);
+  --ds-size-4: calc(var(--ds-size-unit) * 4);
+  --ds-size-5: calc(var(--ds-size-unit) * 5);
+  --ds-size-6: calc(var(--ds-size-unit) * 6);
+  --ds-size-7: calc(var(--ds-size-unit) * 7);
+  --ds-size-8: calc(var(--ds-size-unit) * 8);
+  --ds-size-9: calc(var(--ds-size-unit) * 9);
+  --ds-size-10: calc(var(--ds-size-unit) * 10);
+  --ds-size-11: calc(var(--ds-size-unit) * 11);
+  --ds-size-12: calc(var(--ds-size-unit) * 12);
+  --ds-size-13: calc(var(--ds-size-unit) * 13);
+  --ds-size-14: calc(var(--ds-size-unit) * 14);
+  --ds-size-15: calc(var(--ds-size-unit) * 15);
+  --ds-size-18: calc(var(--ds-size-unit) * 18);
+  --ds-size-22: calc(var(--ds-size-unit) * 22);
+  --ds-size-26: calc(var(--ds-size-unit) * 26);
+  --ds-size-30: calc(var(--ds-size-unit) * 30);
+  --ds-size-unit: calc(1rem * var(--ds-size-step) / var(--ds-size-base) * var(--ds-size-mode-font-size));
+
+  @supports (width: round(down, .1em, 1px)) {
+    --ds-size-0: round(down, calc(var(--ds-size-unit) * 0), 1px);
+    --ds-size-1: round(down, calc(var(--ds-size-unit) * 1), 1px);
+    --ds-size-2: round(down, calc(var(--ds-size-unit) * 2), 1px);
+    --ds-size-3: round(down, calc(var(--ds-size-unit) * 3), 1px);
+    --ds-size-4: round(down, calc(var(--ds-size-unit) * 4), 1px);
+    --ds-size-5: round(down, calc(var(--ds-size-unit) * 5), 1px);
+    --ds-size-6: round(down, calc(var(--ds-size-unit) * 6), 1px);
+    --ds-size-7: round(down, calc(var(--ds-size-unit) * 7), 1px);
+    --ds-size-8: round(down, calc(var(--ds-size-unit) * 8), 1px);
+    --ds-size-9: round(down, calc(var(--ds-size-unit) * 9), 1px);
+    --ds-size-10: round(down, calc(var(--ds-size-unit) * 10), 1px);
+    --ds-size-11: round(down, calc(var(--ds-size-unit) * 11), 1px);
+    --ds-size-12: round(down, calc(var(--ds-size-unit) * 12), 1px);
+    --ds-size-13: round(down, calc(var(--ds-size-unit) * 13), 1px);
+    --ds-size-14: round(down, calc(var(--ds-size-unit) * 14), 1px);
+    --ds-size-15: round(down, calc(var(--ds-size-unit) * 15), 1px);
+    --ds-size-18: round(down, calc(var(--ds-size-unit) * 18), 1px);
+    --ds-size-22: round(down, calc(var(--ds-size-unit) * 22), 1px);
+    --ds-size-26: round(down, calc(var(--ds-size-unit) * 26), 1px);
+    --ds-size-30: round(down, calc(var(--ds-size-unit) * 30), 1px);
+  }
+}
+
+}
+
+@layer ds.theme.semantic {
+:root {
+  --ds-border-radius-base: 0.25rem;
+  --ds-border-radius-scale: 0.25rem;
+  --ds-border-radius-sm: min(var(--ds-border-radius-base)*0.5,var(--ds-border-radius-scale));
+  --ds-border-radius-md: min(var(--ds-border-radius-base),var(--ds-border-radius-scale)*2);
+  --ds-border-radius-lg: min(var(--ds-border-radius-base)*2,var(--ds-border-radius-scale)*5);
+  --ds-border-radius-xl: min(var(--ds-border-radius-base)*3,var(--ds-border-radius-scale)*7);
+  --ds-border-radius-default: var(--ds-border-radius-base);
+  --ds-border-radius-full: 624.9375rem;
+  --ds-border-width-default: 1px;
+  --ds-border-width-focus: 3px;
+  --ds-shadow-xs: 0 0 1px 0 rgba(0,0,0,0.16), 0 1px 2px 0 rgba(0,0,0,0.12);
+  --ds-shadow-sm: 0 0 1px 0 rgba(0,0,0,0.15), 0 1px 2px 0 rgba(0,0,0,0.12), 0 2px 4px 0 rgba(0,0,0,0.1);
+  --ds-shadow-md: 0 0 1px 0 rgba(0,0,0,0.14), 0 2px 4px 0 rgba(0,0,0,0.12), 0 4px 8px 0 rgba(0,0,0,0.12);
+  --ds-shadow-lg: 0 0 1px 0 rgba(0,0,0,0.13), 0 3px 5px 0 rgba(0,0,0,0.13), 0 6px 12px 0 rgba(0,0,0,0.14);
+  --ds-shadow-xl: 0 0 1px 0 rgba(0,0,0,0.12), 0 4px 8px 0 rgba(0,0,0,0.16), 0 12px 24px 0 rgba(0,0,0,0.16);
+  --ds-opacity-disabled: 30%;
+}
+
+}
+
+@layer ds.theme.color-scheme.dark {
+[data-color-scheme="dark"] {
+  --ds-color-basic-palette-1-background-default: #0b1926;
+  --ds-color-basic-palette-1-background-tinted: #0f2133;
+  --ds-color-basic-palette-1-surface-default: #132940;
+  --ds-color-basic-palette-1-surface-tinted: #192f47;
+  --ds-color-basic-palette-1-surface-hover: #21374e;
+  --ds-color-basic-palette-1-surface-active: #31455a;
+  --ds-color-basic-palette-1-border-subtle: #3f5265;
+  --ds-color-basic-palette-1-border-default: #758391;
+  --ds-color-basic-palette-1-border-strong: #a0a9b3;
+  --ds-color-basic-palette-1-text-subtle: #a0a9b3;
+  --ds-color-basic-palette-1-text-default: #eaecef;
+  --ds-color-basic-palette-1-base-default: #9eadba;
+  --ds-color-basic-palette-1-base-hover: #8698a9;
+  --ds-color-basic-palette-1-base-active: #6d8498;
+  --ds-color-basic-palette-1-base-contrast-subtle: #191b1d;
+  --ds-color-basic-palette-1-base-contrast-default: #000000;
+  --ds-color-basic-palette-2-background-default: #0d1a1b;
+  --ds-color-basic-palette-2-background-tinted: #122223;
+  --ds-color-basic-palette-2-surface-default: #162b2c;
+  --ds-color-basic-palette-2-surface-tinted: #1a3233;
+  --ds-color-basic-palette-2-surface-hover: #1e3a3b;
+  --ds-color-basic-palette-2-surface-active: #26484a;
+  --ds-color-basic-palette-2-border-subtle: #2d5659;
+  --ds-color-basic-palette-2-border-default: #488c8f;
+  --ds-color-basic-palette-2-border-strong: #6db3b7;
+  --ds-color-basic-palette-2-text-subtle: #6db3b7;
+  --ds-color-basic-palette-2-text-default: #e0eff0;
+  --ds-color-basic-palette-2-base-default: #0a5d60;
+  --ds-color-basic-palette-2-base-hover: #07484a;
+  --ds-color-basic-palette-2-base-active: #053537;
+  --ds-color-basic-palette-2-base-contrast-subtle: #edf3f3;
+  --ds-color-basic-palette-2-base-contrast-default: #ffffff;
+  --ds-color-basic-palette-3-background-default: #171819;
+  --ds-color-basic-palette-3-background-tinted: #1e2022;
+  --ds-color-basic-palette-3-surface-default: #26282a;
+  --ds-color-basic-palette-3-surface-tinted: #2b2e31;
+  --ds-color-basic-palette-3-surface-hover: #333639;
+  --ds-color-basic-palette-3-surface-active: #3f4348;
+  --ds-color-basic-palette-3-border-subtle: #4c5155;
+  --ds-color-basic-palette-3-border-default: #7a828a;
+  --ds-color-basic-palette-3-border-strong: #a1a9b0;
+  --ds-color-basic-palette-3-text-subtle: #a1a9b0;
+  --ds-color-basic-palette-3-text-default: #ebecee;
+  --ds-color-basic-palette-3-base-default: #535b62;
+  --ds-color-basic-palette-3-base-hover: #41484e;
+  --ds-color-basic-palette-3-base-active: #31363a;
+  --ds-color-basic-palette-3-base-contrast-subtle: #fafafa;
+  --ds-color-basic-palette-3-base-contrast-default: #ffffff;
+  --ds-color-palette-1-background-default: #12191a;
+  --ds-color-palette-1-background-tinted: #172122;
+  --ds-color-palette-1-surface-default: #1d2a2b;
+  --ds-color-palette-1-surface-tinted: #223031;
+  --ds-color-palette-1-surface-hover: #273839;
+  --ds-color-palette-1-surface-active: #314748;
+  --ds-color-palette-1-border-subtle: #3b5456;
+  --ds-color-palette-1-border-default: #5f888a;
+  --ds-color-palette-1-border-strong: #7bb1b4;
+  --ds-color-palette-1-text-subtle: #7bb1b4;
+  --ds-color-palette-1-text-default: #def0f0;
+  --ds-color-palette-1-base-default: #203a3b;
+  --ds-color-palette-1-base-hover: #2b4e4f;
+  --ds-color-palette-1-base-active: #366264;
+  --ds-color-palette-1-base-contrast-subtle: #c8cecf;
+  --ds-color-palette-1-base-contrast-default: #ffffff;
+  --ds-color-palette-2-background-default: #0d1b0c;
+  --ds-color-palette-2-background-tinted: #122410;
+  --ds-color-palette-2-surface-default: #162d14;
+  --ds-color-palette-2-surface-tinted: #1a3417;
+  --ds-color-palette-2-surface-hover: #1e3c1b;
+  --ds-color-palette-2-surface-active: #264b22;
+  --ds-color-palette-2-border-subtle: #2d5a29;
+  --ds-color-palette-2-border-default: #489142;
+  --ds-color-palette-2-border-strong: #5ebc56;
+  --ds-color-palette-2-text-subtle: #5ebc56;
+  --ds-color-palette-2-text-default: #c4fabf;
+  --ds-color-palette-2-base-default: #052600;
+  --ds-color-palette-2-base-hover: #073a00;
+  --ds-color-palette-2-base-active: #094e00;
+  --ds-color-palette-2-base-contrast-subtle: #a9b4a7;
+  --ds-color-palette-2-base-contrast-default: #ffffff;
+  --ds-color-neutral-background-default: #0b1926;
+  --ds-color-neutral-background-tinted: #0f2133;
+  --ds-color-neutral-surface-default: #132940;
+  --ds-color-neutral-surface-tinted: #192f47;
+  --ds-color-neutral-surface-hover: #21374e;
+  --ds-color-neutral-surface-active: #31455a;
+  --ds-color-neutral-border-subtle: #3f5265;
+  --ds-color-neutral-border-default: #758391;
+  --ds-color-neutral-border-strong: #a0a9b3;
+  --ds-color-neutral-text-subtle: #a0a9b3;
+  --ds-color-neutral-text-default: #eaecef;
+  --ds-color-neutral-base-default: #9eadba;
+  --ds-color-neutral-base-hover: #8698a9;
+  --ds-color-neutral-base-active: #6d8498;
+  --ds-color-neutral-base-contrast-subtle: #191b1d;
+  --ds-color-neutral-base-contrast-default: #000000;
+  --ds-color-info-background-default: #17171e;
+  --ds-color-info-background-tinted: #1e1f27;
+  --ds-color-info-surface-default: #262731;
+  --ds-color-info-surface-tinted: #2b2d39;
+  --ds-color-info-surface-hover: #333542;
+  --ds-color-info-surface-active: #404253;
+  --ds-color-info-border-subtle: #4c4f63;
+  --ds-color-info-border-default: #7b7fa1;
+  --ds-color-info-border-strong: #9fa5d0;
+  --ds-color-info-text-subtle: #9fa5d0;
+  --ds-color-info-text-default: #e9ecfa;
+  --ds-color-info-base-default: #33364a;
+  --ds-color-info-base-hover: #444762;
+  --ds-color-info-base-active: #565a7b;
+  --ds-color-info-base-contrast-subtle: #cecfd4;
+  --ds-color-info-base-contrast-default: #ffffff;
+  --ds-color-success-background-default: #0d1b0c;
+  --ds-color-success-background-tinted: #11240f;
+  --ds-color-success-surface-default: #162d13;
+  --ds-color-success-surface-tinted: #193416;
+  --ds-color-success-surface-hover: #1d3c1a;
+  --ds-color-success-surface-active: #254c20;
+  --ds-color-success-border-subtle: #2c5a26;
+  --ds-color-success-border-default: #588e52;
+  --ds-color-success-border-strong: #8db188;
+  --ds-color-success-text-subtle: #8db188;
+  --ds-color-success-text-default: #e7eee6;
+  --ds-color-success-base-default: #349325;
+  --ds-color-success-base-hover: #59a64d;
+  --ds-color-success-base-active: #7cb972;
+  --ds-color-success-base-contrast-subtle: #061004;
+  --ds-color-success-base-contrast-default: #000000;
+  --ds-color-warning-background-default: #1a180e;
+  --ds-color-warning-background-tinted: #231f13;
+  --ds-color-warning-surface-default: #2c2817;
+  --ds-color-warning-surface-tinted: #332e1b;
+  --ds-color-warning-surface-hover: #3b351f;
+  --ds-color-warning-surface-active: #4a4327;
+  --ds-color-warning-border-subtle: #58502f;
+  --ds-color-warning-border-default: #8f814c;
+  --ds-color-warning-border-strong: #b9a763;
+  --ds-color-warning-text-subtle: #b9a763;
+  --ds-color-warning-text-default: #f9ecbc;
+  --ds-color-warning-base-default: #25200a;
+  --ds-color-warning-base-hover: #393110;
+  --ds-color-warning-base-active: #4d4115;
+  --ds-color-warning-base-contrast-subtle: #b3b1a9;
+  --ds-color-warning-base-contrast-default: #ffffff;
+  --ds-color-danger-background-default: #1f1515;
+  --ds-color-danger-background-tinted: #291c1c;
+  --ds-color-danger-surface-default: #342424;
+  --ds-color-danger-surface-tinted: #3b2929;
+  --ds-color-danger-surface-hover: #453030;
+  --ds-color-danger-surface-active: #573c3c;
+  --ds-color-danger-border-subtle: #684847;
+  --ds-color-danger-border-default: #a77473;
+  --ds-color-danger-border-strong: #d99796;
+  --ds-color-danger-text-subtle: #d99796;
+  --ds-color-danger-text-default: #f9e8e8;
+  --ds-color-danger-base-default: #5c3737;
+  --ds-color-danger-base-hover: #774747;
+  --ds-color-danger-base-active: #915757;
+  --ds-color-danger-base-contrast-subtle: #e0dada;
+  --ds-color-danger-base-contrast-default: #ffffff;
+  --ds-color-focus-inner: #0b1926;
+  --ds-color-focus-outer: #eaecef;
+  --ds-link-color-visited: #b49acd;
+
+  color-scheme: dark;
+}
+ 
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme="auto"] {
+  --ds-color-basic-palette-1-background-default: #0b1926;
+  --ds-color-basic-palette-1-background-tinted: #0f2133;
+  --ds-color-basic-palette-1-surface-default: #132940;
+  --ds-color-basic-palette-1-surface-tinted: #192f47;
+  --ds-color-basic-palette-1-surface-hover: #21374e;
+  --ds-color-basic-palette-1-surface-active: #31455a;
+  --ds-color-basic-palette-1-border-subtle: #3f5265;
+  --ds-color-basic-palette-1-border-default: #758391;
+  --ds-color-basic-palette-1-border-strong: #a0a9b3;
+  --ds-color-basic-palette-1-text-subtle: #a0a9b3;
+  --ds-color-basic-palette-1-text-default: #eaecef;
+  --ds-color-basic-palette-1-base-default: #9eadba;
+  --ds-color-basic-palette-1-base-hover: #8698a9;
+  --ds-color-basic-palette-1-base-active: #6d8498;
+  --ds-color-basic-palette-1-base-contrast-subtle: #191b1d;
+  --ds-color-basic-palette-1-base-contrast-default: #000000;
+  --ds-color-basic-palette-2-background-default: #0d1a1b;
+  --ds-color-basic-palette-2-background-tinted: #122223;
+  --ds-color-basic-palette-2-surface-default: #162b2c;
+  --ds-color-basic-palette-2-surface-tinted: #1a3233;
+  --ds-color-basic-palette-2-surface-hover: #1e3a3b;
+  --ds-color-basic-palette-2-surface-active: #26484a;
+  --ds-color-basic-palette-2-border-subtle: #2d5659;
+  --ds-color-basic-palette-2-border-default: #488c8f;
+  --ds-color-basic-palette-2-border-strong: #6db3b7;
+  --ds-color-basic-palette-2-text-subtle: #6db3b7;
+  --ds-color-basic-palette-2-text-default: #e0eff0;
+  --ds-color-basic-palette-2-base-default: #0a5d60;
+  --ds-color-basic-palette-2-base-hover: #07484a;
+  --ds-color-basic-palette-2-base-active: #053537;
+  --ds-color-basic-palette-2-base-contrast-subtle: #edf3f3;
+  --ds-color-basic-palette-2-base-contrast-default: #ffffff;
+  --ds-color-basic-palette-3-background-default: #171819;
+  --ds-color-basic-palette-3-background-tinted: #1e2022;
+  --ds-color-basic-palette-3-surface-default: #26282a;
+  --ds-color-basic-palette-3-surface-tinted: #2b2e31;
+  --ds-color-basic-palette-3-surface-hover: #333639;
+  --ds-color-basic-palette-3-surface-active: #3f4348;
+  --ds-color-basic-palette-3-border-subtle: #4c5155;
+  --ds-color-basic-palette-3-border-default: #7a828a;
+  --ds-color-basic-palette-3-border-strong: #a1a9b0;
+  --ds-color-basic-palette-3-text-subtle: #a1a9b0;
+  --ds-color-basic-palette-3-text-default: #ebecee;
+  --ds-color-basic-palette-3-base-default: #535b62;
+  --ds-color-basic-palette-3-base-hover: #41484e;
+  --ds-color-basic-palette-3-base-active: #31363a;
+  --ds-color-basic-palette-3-base-contrast-subtle: #fafafa;
+  --ds-color-basic-palette-3-base-contrast-default: #ffffff;
+  --ds-color-palette-1-background-default: #12191a;
+  --ds-color-palette-1-background-tinted: #172122;
+  --ds-color-palette-1-surface-default: #1d2a2b;
+  --ds-color-palette-1-surface-tinted: #223031;
+  --ds-color-palette-1-surface-hover: #273839;
+  --ds-color-palette-1-surface-active: #314748;
+  --ds-color-palette-1-border-subtle: #3b5456;
+  --ds-color-palette-1-border-default: #5f888a;
+  --ds-color-palette-1-border-strong: #7bb1b4;
+  --ds-color-palette-1-text-subtle: #7bb1b4;
+  --ds-color-palette-1-text-default: #def0f0;
+  --ds-color-palette-1-base-default: #203a3b;
+  --ds-color-palette-1-base-hover: #2b4e4f;
+  --ds-color-palette-1-base-active: #366264;
+  --ds-color-palette-1-base-contrast-subtle: #c8cecf;
+  --ds-color-palette-1-base-contrast-default: #ffffff;
+  --ds-color-palette-2-background-default: #0d1b0c;
+  --ds-color-palette-2-background-tinted: #122410;
+  --ds-color-palette-2-surface-default: #162d14;
+  --ds-color-palette-2-surface-tinted: #1a3417;
+  --ds-color-palette-2-surface-hover: #1e3c1b;
+  --ds-color-palette-2-surface-active: #264b22;
+  --ds-color-palette-2-border-subtle: #2d5a29;
+  --ds-color-palette-2-border-default: #489142;
+  --ds-color-palette-2-border-strong: #5ebc56;
+  --ds-color-palette-2-text-subtle: #5ebc56;
+  --ds-color-palette-2-text-default: #c4fabf;
+  --ds-color-palette-2-base-default: #052600;
+  --ds-color-palette-2-base-hover: #073a00;
+  --ds-color-palette-2-base-active: #094e00;
+  --ds-color-palette-2-base-contrast-subtle: #a9b4a7;
+  --ds-color-palette-2-base-contrast-default: #ffffff;
+  --ds-color-neutral-background-default: #0b1926;
+  --ds-color-neutral-background-tinted: #0f2133;
+  --ds-color-neutral-surface-default: #132940;
+  --ds-color-neutral-surface-tinted: #192f47;
+  --ds-color-neutral-surface-hover: #21374e;
+  --ds-color-neutral-surface-active: #31455a;
+  --ds-color-neutral-border-subtle: #3f5265;
+  --ds-color-neutral-border-default: #758391;
+  --ds-color-neutral-border-strong: #a0a9b3;
+  --ds-color-neutral-text-subtle: #a0a9b3;
+  --ds-color-neutral-text-default: #eaecef;
+  --ds-color-neutral-base-default: #9eadba;
+  --ds-color-neutral-base-hover: #8698a9;
+  --ds-color-neutral-base-active: #6d8498;
+  --ds-color-neutral-base-contrast-subtle: #191b1d;
+  --ds-color-neutral-base-contrast-default: #000000;
+  --ds-color-info-background-default: #17171e;
+  --ds-color-info-background-tinted: #1e1f27;
+  --ds-color-info-surface-default: #262731;
+  --ds-color-info-surface-tinted: #2b2d39;
+  --ds-color-info-surface-hover: #333542;
+  --ds-color-info-surface-active: #404253;
+  --ds-color-info-border-subtle: #4c4f63;
+  --ds-color-info-border-default: #7b7fa1;
+  --ds-color-info-border-strong: #9fa5d0;
+  --ds-color-info-text-subtle: #9fa5d0;
+  --ds-color-info-text-default: #e9ecfa;
+  --ds-color-info-base-default: #33364a;
+  --ds-color-info-base-hover: #444762;
+  --ds-color-info-base-active: #565a7b;
+  --ds-color-info-base-contrast-subtle: #cecfd4;
+  --ds-color-info-base-contrast-default: #ffffff;
+  --ds-color-success-background-default: #0d1b0c;
+  --ds-color-success-background-tinted: #11240f;
+  --ds-color-success-surface-default: #162d13;
+  --ds-color-success-surface-tinted: #193416;
+  --ds-color-success-surface-hover: #1d3c1a;
+  --ds-color-success-surface-active: #254c20;
+  --ds-color-success-border-subtle: #2c5a26;
+  --ds-color-success-border-default: #588e52;
+  --ds-color-success-border-strong: #8db188;
+  --ds-color-success-text-subtle: #8db188;
+  --ds-color-success-text-default: #e7eee6;
+  --ds-color-success-base-default: #349325;
+  --ds-color-success-base-hover: #59a64d;
+  --ds-color-success-base-active: #7cb972;
+  --ds-color-success-base-contrast-subtle: #061004;
+  --ds-color-success-base-contrast-default: #000000;
+  --ds-color-warning-background-default: #1a180e;
+  --ds-color-warning-background-tinted: #231f13;
+  --ds-color-warning-surface-default: #2c2817;
+  --ds-color-warning-surface-tinted: #332e1b;
+  --ds-color-warning-surface-hover: #3b351f;
+  --ds-color-warning-surface-active: #4a4327;
+  --ds-color-warning-border-subtle: #58502f;
+  --ds-color-warning-border-default: #8f814c;
+  --ds-color-warning-border-strong: #b9a763;
+  --ds-color-warning-text-subtle: #b9a763;
+  --ds-color-warning-text-default: #f9ecbc;
+  --ds-color-warning-base-default: #25200a;
+  --ds-color-warning-base-hover: #393110;
+  --ds-color-warning-base-active: #4d4115;
+  --ds-color-warning-base-contrast-subtle: #b3b1a9;
+  --ds-color-warning-base-contrast-default: #ffffff;
+  --ds-color-danger-background-default: #1f1515;
+  --ds-color-danger-background-tinted: #291c1c;
+  --ds-color-danger-surface-default: #342424;
+  --ds-color-danger-surface-tinted: #3b2929;
+  --ds-color-danger-surface-hover: #453030;
+  --ds-color-danger-surface-active: #573c3c;
+  --ds-color-danger-border-subtle: #684847;
+  --ds-color-danger-border-default: #a77473;
+  --ds-color-danger-border-strong: #d99796;
+  --ds-color-danger-text-subtle: #d99796;
+  --ds-color-danger-text-default: #f9e8e8;
+  --ds-color-danger-base-default: #5c3737;
+  --ds-color-danger-base-hover: #774747;
+  --ds-color-danger-base-active: #915757;
+  --ds-color-danger-base-contrast-subtle: #e0dada;
+  --ds-color-danger-base-contrast-default: #ffffff;
+  --ds-color-focus-inner: #0b1926;
+  --ds-color-focus-outer: #eaecef;
+  --ds-link-color-visited: #b49acd;
+
+  color-scheme: dark;
+}
+
+}
+
+}
+
+@layer ds.theme.typography.primary {
+:root, [data-typography="primary"] {
+  --ds-line-height-sm: 1.3;
+  --ds-line-height-md: 1.5;
+  --ds-line-height-lg: 1.7;
+  --ds-letter-spacing-1: -0.01em;
+  --ds-letter-spacing-2: -0.005em;
+  --ds-letter-spacing-3: -0.0025em;
+  --ds-letter-spacing-4: -0.0015em;
+  --ds-letter-spacing-5: 0em;
+  --ds-letter-spacing-6: 0.0015em;
+  --ds-letter-spacing-7: 0.0025em;
+  --ds-letter-spacing-8: 0.005em;
+  --ds-letter-spacing-9: 0.015em;
+  --ds-font-family: Inter;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-regular: 400;
+  --ds-heading-2xl-font-weight: 500;
+  --ds-heading-2xl-line-height: 1.3;
+  --ds-heading-2xl-letter-spacing: -0.01em;
+  --ds-heading-xl-font-weight: 500;
+  --ds-heading-xl-line-height: 1.3;
+  --ds-heading-xl-letter-spacing: -0.01em;
+  --ds-heading-lg-font-weight: 500;
+  --ds-heading-lg-line-height: 1.3;
+  --ds-heading-lg-letter-spacing: -0.005em;
+  --ds-heading-md-font-weight: 500;
+  --ds-heading-md-line-height: 1.3;
+  --ds-heading-md-letter-spacing: -0.0025em;
+  --ds-heading-sm-font-weight: 500;
+  --ds-heading-sm-line-height: 1.3;
+  --ds-heading-sm-letter-spacing: 0em;
+  --ds-heading-xs-font-weight: 500;
+  --ds-heading-xs-line-height: 1.3;
+  --ds-heading-xs-letter-spacing: 0.0015em;
+  --ds-heading-2xs-font-weight: 500;
+  --ds-heading-2xs-line-height: 1.3;
+  --ds-heading-2xs-letter-spacing: 0.0015em;
+  --ds-body-xl-font-weight: 400;
+  --ds-body-xl-line-height: 1.5;
+  --ds-body-xl-letter-spacing: 0.005em;
+  --ds-body-lg-font-weight: 400;
+  --ds-body-lg-line-height: 1.5;
+  --ds-body-lg-letter-spacing: 0.005em;
+  --ds-body-md-font-weight: 400;
+  --ds-body-md-line-height: 1.5;
+  --ds-body-md-letter-spacing: 0.005em;
+  --ds-body-sm-font-weight: 400;
+  --ds-body-sm-line-height: 1.5;
+  --ds-body-sm-letter-spacing: 0.0025em;
+  --ds-body-xs-font-weight: 400;
+  --ds-body-xs-line-height: 1.5;
+  --ds-body-xs-letter-spacing: 0.0015em;
+  --ds-body-short-xl-font-weight: 400;
+  --ds-body-short-xl-line-height: 1.3;
+  --ds-body-short-xl-letter-spacing: 0.005em;
+  --ds-body-short-lg-font-weight: 400;
+  --ds-body-short-lg-line-height: 1.3;
+  --ds-body-short-lg-letter-spacing: 0.005em;
+  --ds-body-short-md-font-weight: 400;
+  --ds-body-short-md-line-height: 1.3;
+  --ds-body-short-md-letter-spacing: 0.005em;
+  --ds-body-short-sm-font-weight: 400;
+  --ds-body-short-sm-line-height: 1.3;
+  --ds-body-short-sm-letter-spacing: 0.0025em;
+  --ds-body-short-xs-font-weight: 400;
+  --ds-body-short-xs-line-height: 1.3;
+  --ds-body-short-xs-letter-spacing: 0.0015em;
+  --ds-body-long-xl-font-weight: 400;
+  --ds-body-long-xl-line-height: 1.7;
+  --ds-body-long-xl-letter-spacing: 0.005em;
+  --ds-body-long-lg-font-weight: 400;
+  --ds-body-long-lg-line-height: 1.7;
+  --ds-body-long-lg-letter-spacing: 0.005em;
+  --ds-body-long-md-font-weight: 400;
+  --ds-body-long-md-line-height: 1.7;
+  --ds-body-long-md-letter-spacing: 0.005em;
+  --ds-body-long-sm-font-weight: 400;
+  --ds-body-long-sm-line-height: 1.7;
+  --ds-body-long-sm-letter-spacing: 0.0025em;
+  --ds-body-long-xs-font-weight: 400;
+  --ds-body-long-xs-line-height: 1.7;
+  --ds-body-long-xs-letter-spacing: 0.0015em;
+}
+}
+@layer ds.theme.color {
+:root, [data-color-scheme], [data-color="basic-palette-1"] {
+  --ds-color-background-default: var(--ds-color-basic-palette-1-background-default);
+  --ds-color-background-tinted: var(--ds-color-basic-palette-1-background-tinted);
+  --ds-color-surface-default: var(--ds-color-basic-palette-1-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-basic-palette-1-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-basic-palette-1-surface-hover);
+  --ds-color-surface-active: var(--ds-color-basic-palette-1-surface-active);
+  --ds-color-border-subtle: var(--ds-color-basic-palette-1-border-subtle);
+  --ds-color-border-default: var(--ds-color-basic-palette-1-border-default);
+  --ds-color-border-strong: var(--ds-color-basic-palette-1-border-strong);
+  --ds-color-text-subtle: var(--ds-color-basic-palette-1-text-subtle);
+  --ds-color-text-default: var(--ds-color-basic-palette-1-text-default);
+  --ds-color-base-default: var(--ds-color-basic-palette-1-base-default);
+  --ds-color-base-hover: var(--ds-color-basic-palette-1-base-hover);
+  --ds-color-base-active: var(--ds-color-basic-palette-1-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-basic-palette-1-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-basic-palette-1-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="basic-palette-2"], [data-color-scheme][data-color="basic-palette-2"] {
+  --ds-color-background-default: var(--ds-color-basic-palette-2-background-default);
+  --ds-color-background-tinted: var(--ds-color-basic-palette-2-background-tinted);
+  --ds-color-surface-default: var(--ds-color-basic-palette-2-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-basic-palette-2-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-basic-palette-2-surface-hover);
+  --ds-color-surface-active: var(--ds-color-basic-palette-2-surface-active);
+  --ds-color-border-subtle: var(--ds-color-basic-palette-2-border-subtle);
+  --ds-color-border-default: var(--ds-color-basic-palette-2-border-default);
+  --ds-color-border-strong: var(--ds-color-basic-palette-2-border-strong);
+  --ds-color-text-subtle: var(--ds-color-basic-palette-2-text-subtle);
+  --ds-color-text-default: var(--ds-color-basic-palette-2-text-default);
+  --ds-color-base-default: var(--ds-color-basic-palette-2-base-default);
+  --ds-color-base-hover: var(--ds-color-basic-palette-2-base-hover);
+  --ds-color-base-active: var(--ds-color-basic-palette-2-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-basic-palette-2-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-basic-palette-2-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="basic-palette-3"], [data-color-scheme][data-color="basic-palette-3"] {
+  --ds-color-background-default: var(--ds-color-basic-palette-3-background-default);
+  --ds-color-background-tinted: var(--ds-color-basic-palette-3-background-tinted);
+  --ds-color-surface-default: var(--ds-color-basic-palette-3-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-basic-palette-3-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-basic-palette-3-surface-hover);
+  --ds-color-surface-active: var(--ds-color-basic-palette-3-surface-active);
+  --ds-color-border-subtle: var(--ds-color-basic-palette-3-border-subtle);
+  --ds-color-border-default: var(--ds-color-basic-palette-3-border-default);
+  --ds-color-border-strong: var(--ds-color-basic-palette-3-border-strong);
+  --ds-color-text-subtle: var(--ds-color-basic-palette-3-text-subtle);
+  --ds-color-text-default: var(--ds-color-basic-palette-3-text-default);
+  --ds-color-base-default: var(--ds-color-basic-palette-3-base-default);
+  --ds-color-base-hover: var(--ds-color-basic-palette-3-base-hover);
+  --ds-color-base-active: var(--ds-color-basic-palette-3-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-basic-palette-3-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-basic-palette-3-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="danger"], [data-color-scheme][data-color="danger"] {
+  --ds-color-background-default: var(--ds-color-danger-background-default);
+  --ds-color-background-tinted: var(--ds-color-danger-background-tinted);
+  --ds-color-surface-default: var(--ds-color-danger-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-danger-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-danger-surface-hover);
+  --ds-color-surface-active: var(--ds-color-danger-surface-active);
+  --ds-color-border-subtle: var(--ds-color-danger-border-subtle);
+  --ds-color-border-default: var(--ds-color-danger-border-default);
+  --ds-color-border-strong: var(--ds-color-danger-border-strong);
+  --ds-color-text-subtle: var(--ds-color-danger-text-subtle);
+  --ds-color-text-default: var(--ds-color-danger-text-default);
+  --ds-color-base-default: var(--ds-color-danger-base-default);
+  --ds-color-base-hover: var(--ds-color-danger-base-hover);
+  --ds-color-base-active: var(--ds-color-danger-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-danger-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-danger-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="info"], [data-color-scheme][data-color="info"] {
+  --ds-color-background-default: var(--ds-color-info-background-default);
+  --ds-color-background-tinted: var(--ds-color-info-background-tinted);
+  --ds-color-surface-default: var(--ds-color-info-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-info-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-info-surface-hover);
+  --ds-color-surface-active: var(--ds-color-info-surface-active);
+  --ds-color-border-subtle: var(--ds-color-info-border-subtle);
+  --ds-color-border-default: var(--ds-color-info-border-default);
+  --ds-color-border-strong: var(--ds-color-info-border-strong);
+  --ds-color-text-subtle: var(--ds-color-info-text-subtle);
+  --ds-color-text-default: var(--ds-color-info-text-default);
+  --ds-color-base-default: var(--ds-color-info-base-default);
+  --ds-color-base-hover: var(--ds-color-info-base-hover);
+  --ds-color-base-active: var(--ds-color-info-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-info-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-info-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="neutral"], [data-color-scheme][data-color="neutral"] {
+  --ds-color-background-default: var(--ds-color-neutral-background-default);
+  --ds-color-background-tinted: var(--ds-color-neutral-background-tinted);
+  --ds-color-surface-default: var(--ds-color-neutral-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-neutral-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-neutral-surface-hover);
+  --ds-color-surface-active: var(--ds-color-neutral-surface-active);
+  --ds-color-border-subtle: var(--ds-color-neutral-border-subtle);
+  --ds-color-border-default: var(--ds-color-neutral-border-default);
+  --ds-color-border-strong: var(--ds-color-neutral-border-strong);
+  --ds-color-text-subtle: var(--ds-color-neutral-text-subtle);
+  --ds-color-text-default: var(--ds-color-neutral-text-default);
+  --ds-color-base-default: var(--ds-color-neutral-base-default);
+  --ds-color-base-hover: var(--ds-color-neutral-base-hover);
+  --ds-color-base-active: var(--ds-color-neutral-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-neutral-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-neutral-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="palette-1"], [data-color-scheme][data-color="palette-1"] {
+  --ds-color-background-default: var(--ds-color-palette-1-background-default);
+  --ds-color-background-tinted: var(--ds-color-palette-1-background-tinted);
+  --ds-color-surface-default: var(--ds-color-palette-1-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-palette-1-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-palette-1-surface-hover);
+  --ds-color-surface-active: var(--ds-color-palette-1-surface-active);
+  --ds-color-border-subtle: var(--ds-color-palette-1-border-subtle);
+  --ds-color-border-default: var(--ds-color-palette-1-border-default);
+  --ds-color-border-strong: var(--ds-color-palette-1-border-strong);
+  --ds-color-text-subtle: var(--ds-color-palette-1-text-subtle);
+  --ds-color-text-default: var(--ds-color-palette-1-text-default);
+  --ds-color-base-default: var(--ds-color-palette-1-base-default);
+  --ds-color-base-hover: var(--ds-color-palette-1-base-hover);
+  --ds-color-base-active: var(--ds-color-palette-1-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-palette-1-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-palette-1-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="palette-2"], [data-color-scheme][data-color="palette-2"] {
+  --ds-color-background-default: var(--ds-color-palette-2-background-default);
+  --ds-color-background-tinted: var(--ds-color-palette-2-background-tinted);
+  --ds-color-surface-default: var(--ds-color-palette-2-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-palette-2-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-palette-2-surface-hover);
+  --ds-color-surface-active: var(--ds-color-palette-2-surface-active);
+  --ds-color-border-subtle: var(--ds-color-palette-2-border-subtle);
+  --ds-color-border-default: var(--ds-color-palette-2-border-default);
+  --ds-color-border-strong: var(--ds-color-palette-2-border-strong);
+  --ds-color-text-subtle: var(--ds-color-palette-2-text-subtle);
+  --ds-color-text-default: var(--ds-color-palette-2-text-default);
+  --ds-color-base-default: var(--ds-color-palette-2-base-default);
+  --ds-color-base-hover: var(--ds-color-palette-2-base-hover);
+  --ds-color-base-active: var(--ds-color-palette-2-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-palette-2-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-palette-2-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="success"], [data-color-scheme][data-color="success"] {
+  --ds-color-background-default: var(--ds-color-success-background-default);
+  --ds-color-background-tinted: var(--ds-color-success-background-tinted);
+  --ds-color-surface-default: var(--ds-color-success-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-success-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-success-surface-hover);
+  --ds-color-surface-active: var(--ds-color-success-surface-active);
+  --ds-color-border-subtle: var(--ds-color-success-border-subtle);
+  --ds-color-border-default: var(--ds-color-success-border-default);
+  --ds-color-border-strong: var(--ds-color-success-border-strong);
+  --ds-color-text-subtle: var(--ds-color-success-text-subtle);
+  --ds-color-text-default: var(--ds-color-success-text-default);
+  --ds-color-base-default: var(--ds-color-success-base-default);
+  --ds-color-base-hover: var(--ds-color-success-base-hover);
+  --ds-color-base-active: var(--ds-color-success-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-success-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-success-base-contrast-default);
+}
+
+}
+
+@layer ds.theme.color {
+[data-color="warning"], [data-color-scheme][data-color="warning"] {
+  --ds-color-background-default: var(--ds-color-warning-background-default);
+  --ds-color-background-tinted: var(--ds-color-warning-background-tinted);
+  --ds-color-surface-default: var(--ds-color-warning-surface-default);
+  --ds-color-surface-tinted: var(--ds-color-warning-surface-tinted);
+  --ds-color-surface-hover: var(--ds-color-warning-surface-hover);
+  --ds-color-surface-active: var(--ds-color-warning-surface-active);
+  --ds-color-border-subtle: var(--ds-color-warning-border-subtle);
+  --ds-color-border-default: var(--ds-color-warning-border-default);
+  --ds-color-border-strong: var(--ds-color-warning-border-strong);
+  --ds-color-text-subtle: var(--ds-color-warning-text-subtle);
+  --ds-color-text-default: var(--ds-color-warning-text-default);
+  --ds-color-base-default: var(--ds-color-warning-base-default);
+  --ds-color-base-hover: var(--ds-color-warning-base-hover);
+  --ds-color-base-active: var(--ds-color-warning-base-active);
+  --ds-color-base-contrast-subtle: var(--ds-color-warning-base-contrast-subtle);
+  --ds-color-base-contrast-default: var(--ds-color-warning-base-contrast-default);
+}
+
+}

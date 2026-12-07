@@ -1,0 +1,110 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-collection-category {
+  margin-bottom: 1rem;
+
+  &__dropdown-content {
+    margin-top: 0.25rem;
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.3s ease-out,
+      margin-top 0.3s ease-out,
+      visibility 0.3s ease-out;
+    &.collapsed {
+      grid-template-rows: 0fr;
+      margin-top: 0rem;
+      visibility: hidden;
+    }
+  }
+
+  &__button {
+    box-sizing: border-box;
+    padding: 0;
+    padding-bottom: 0.1875rem;
+    background: colors.$white;
+    border: none;
+    width: 100%;
+    border-bottom: 0.0625rem solid colors.$blue-lightest;
+
+    &:hover {
+      background-color: colors.$turquoise-barely;
+      padding-bottom: 0.1875rem;
+      border-bottom: 0.0625rem solid colors.$blue-80;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      background-color: colors.$turquoise-barely;
+      border-bottom: 0.125rem solid colors.$blue-80;
+      padding-bottom: 0.125rem;
+    }
+
+    &__container {
+      padding: 0.5rem 1rem;
+      justify-content: space-between;
+      align-items: center;
+      display: flex;
+    }
+  }
+
+  &__children-container {
+    display: grid;
+    animation: collectionCategoryDelayOverflow 0.3s forwards;
+
+    &.collapsed {
+      animation: none;
+      overflow: hidden;
+    }
+  }
+}
+
+@keyframes collectionCategoryDelayOverflow {
+  0%,
+  99% {
+    overflow: hidden;
+  }
+  100% {
+    overflow: visible;
+  }
+}
+
+.fdir-quick-filter__children-container > .fdir-collection-category:last-child,
+.fdir-button-v1:last-child {
+  margin-bottom: 0;
+}
+
+.fdir-collection-category:last-child {
+  .fdir-collection-category__button {
+    border-bottom-color: transparent;
+
+    &:hover {
+      background-color: colors.$turquoise-barely;
+      padding-bottom: 0.1875rem;
+      border-bottom: 0.0625rem solid colors.$blue-80;
+    }
+
+    &:focus-visible {
+      background-color: colors.$turquoise-barely;
+      border-bottom: 0.125rem solid colors.$blue-80;
+      padding-bottom: 0.125rem;
+    }
+
+    &:not(.collapsed) {
+      border-bottom: 0.0625rem solid colors.$blue-lightest;
+
+      &:hover {
+        border-bottom: 0.0625rem solid colors.$blue-80;
+      }
+
+      &:focus-visible {
+        border-bottom: 0.125rem solid colors.$blue-80;
+        border-bottom-color: colors.$blue-80;
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+@use "../../../styles/variables";
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+
+.fdir-forms-collapse-box {
+  padding: inherit;
+  margin: 2rem;
+
+  @media (max-width: variables.$screen-md) {
+    margin: 0rem;
+    margin-bottom: 1rem;
+
+    .fdir-two-col__col-right-row {
+      padding: 0 1rem;
+    }
+  }
+
+  & > .fdir-box__title {
+    padding: 1rem 2rem;
+  }
+
+  & .fdir-forms-collapse-box {
+    margin: 0;
+  }
+
+  /* Avoid propagating padding */
+  & .fdir-forms-collapse-box-child {
+    & .fdir-forms-collapse-box-child {
+      padding: inherit;
+      margin-block-end: 0;
+      /* padding-bottom: 1rem; */
+    }
+  }
+
+  &--collapsed {
+    > .fdir-box__content {
+      display: none;
+    }
+  }
+
+  /* Avoid propagating padding */
+  .fdir-two-col__col-right-row {
+    & .fdir-two-col__col-right-row {
+      padding: inherit;
+      & .fdir-two-col__col-right-row {
+        padding: 0;
+      }
+    }
+  }
+}
+
+/* Avoid propagating padding */
+.fdir-two-col__col-right-row {
+  & .fdir-two-col__col-right-row {
+    padding: 0;
+  }
+}
+
+/* Page action button positioning */
+.fdir-forms-page-action {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+/* Section provides own label */
+.fdir-forms-section-optional :not(.fdir-forms-summary-page) .fdir-label::after {
+  content: "Valgfritt";
+  background-color: colors.$purple-background;
+  border-radius: 0.25rem;
+  padding-left: spacing.$spacing-xsmall;
+  padding-right: spacing.$spacing-xsmall;
+  font-weight: 400;
+  html[lang="nn"] & {
+    content: "Valfritt";
+  }
+}
+
+/* Label from fdir-forms title box */
+.fdir-forms-section-optional .fdir-box__title::after {
+  content: "Valgfritt";
+  background-color: colors.$purple-background;
+  border-radius: 0.25rem;
+  padding-left: spacing.$spacing-xsmall;
+  padding-right: spacing.$spacing-xsmall;
+  font-weight: 400;
+  html[lang="nn"] & {
+    content: "Valfritt";
+  }
+}
+
+/* Padding wrapper for modal form content */
+.fdir-forms-modal-padding > form {
+  margin-bottom: 2rem;
+}
+
+/* Instructions for required fields */
+.fdir-forms-modal-padding > .fdir-two-col__header-instructions {
+  margin: 1.5rem 3rem;
+  width: unset;
+}
+
+/* Adjust padding on rows to line up with modal header */
+.fdir-forms-modal-padding > * .fdir-box.fdir-two-col__col-right-row {
+  padding: 0 3rem;
+}
+
+/* Do not add padding to nested section boxes */
+.fdir-forms-modal-padding > * .fdir-two-col__col-right-row .fdir-two-col__col-right-row {
+  padding: 0;
+}
+
+.fdir-forms-section-list-button {
+  width: 100%;
+}
+
+.fdir-forms-array-page-button {
+  width: 100%;
+}

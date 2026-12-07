@@ -1,0 +1,64 @@
+@use "../../../../styles/mixins";
+@use "../../../../styles/colors";
+@use "../../../../styles/variables";
+
+p,
+.fdir-body,
+.fdir-description,
+.fdir-typography--body,
+.fdir-typography--description {
+  @include mixins.standard-typography;
+  @include mixins.typography-margins;
+
+  & {
+    font-weight: normal;
+    font-size: 1rem; // 16px
+    line-height: 150%;
+  }
+
+  @include mixins.media(variables.$typography-break) {
+    line-height: 160%;
+  }
+
+  &--bold {
+    font-weight: 600;
+  }
+
+  &--inline {
+    display: inline;
+  }
+
+  &--no-margin {
+    margin: 0;
+  }
+
+  &--italic {
+    font-style: italic;
+  }
+
+  &--centered {
+    text-align: center;
+  }
+
+  &--strike-through {
+    text-decoration: line-through;
+  }
+
+  a {
+    text-decoration-line: underline;
+    color: colors.$turquoise-dark;
+    cursor: pointer;
+
+    &:hover {
+      color: #005c5c;
+    }
+  }
+}
+
+// Overrides for <Description> which is technically just a
+// smaller body behind the scenes
+.fdir-description,
+.fdir-typography--description {
+  font-size: 0.875rem; // 14px
+  line-height: 171.429%; //24px
+}

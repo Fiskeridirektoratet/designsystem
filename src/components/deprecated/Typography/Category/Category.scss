@@ -1,0 +1,25 @@
+@use "../../../../styles/fonts";
+@use "../../../../styles/colors";
+@use "../../../../styles/mixins";
+@use "../../../../styles/spacing";
+@use "../../../../styles/variables";
+
+.fdir-category,
+.fdir-typography--category {
+  @include mixins.standard-typography;
+  @include mixins.typography-margins;
+
+  & {
+    font-style: normal;
+    font-weight: bold;
+    font-size: 0.875rem; // 14px
+    line-height: 171.429%; // 24px
+
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    color: colors.$blue-80;
+  }
+}

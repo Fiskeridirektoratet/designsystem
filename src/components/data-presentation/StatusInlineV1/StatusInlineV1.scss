@@ -1,0 +1,19 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-status-inline {
+  border-radius: 18px;
+  font-family: variables.$sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.5rem;
+
+  letter-spacing: 0.0175rem;
+  padding: 0 0.75rem 0 0.125rem;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.875rem;
+  color: colors.$label;
+}

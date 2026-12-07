@@ -1,0 +1,177 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+// Prevent body scroll
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.fdir-modal__header--close-button {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+  display: inline-flex;
+  padding: 0.375rem;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-12-px-spacing, 0.75rem);
+  cursor: pointer;
+
+  &:hover {
+    border-radius: 1.25rem;
+    outline: 1px solid colors.$blue-20;
+    background: colors.$gray-subtle;
+  }
+
+  &:focus {
+    border-radius: var(--spacing-24-px-spacing, 1.5rem);
+    outline: 1px solid var(--blue-40-blue, #a1b3c4);
+    background: var(--color-gray-white, #fff);
+    box-shadow: 0px 0px 4px 0px rgba(20, 64, 107, 0.4);
+  }
+}
+
+.fdir-modal {
+  overflow: unset;
+  margin: auto;
+  border: 1px solid colors.$blue-20;
+  border-radius: 0.5rem;
+  background: colors.$white;
+  box-shadow: 0 4px 12px 0 rgba(20, 64, 107, 0.16);
+  width: 31rem;
+  padding: 0;
+  box-sizing: border-box;
+  z-index: 2;
+  min-height: 21rem;
+
+  &__layout-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &__header {
+    position: relative;
+    flex-shrink: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.875rem 1rem 3rem;
+    max-height: 5rem;
+    color: colors.$blue;
+    border-bottom: 1px solid colors.$blue-20;
+
+    &--gradient {
+      position: absolute;
+      left: 0;
+      bottom: calc(-3rem - 1px); // One extra pixel down to not blur the dividing line
+      width: 100%;
+      height: 3rem;
+      z-index: 99;
+      background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    &__title {
+      align-items: center;
+      display: flex;
+      justify-content: flex-start;
+      gap: 1.25rem;
+      margin: 0;
+      // match clickable H4 style
+      font-size: 1.375rem; // 22px
+      line-height: 145.455%; // 32px
+      font-family: variables.$sans-serif;
+
+      &--icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  &__divider {
+    width: auto;
+    background-color: colors.$blue-20;
+    height: 0.0625rem;
+    border: 0;
+    margin: 0;
+  }
+
+  &__content {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
+    color: colors.$blue;
+    overflow: auto;
+    min-height: 5rem;
+
+    &--padding {
+      padding: 1.5rem 3rem 1rem;
+    }
+  }
+  &__buttons {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 3rem 3rem;
+    z-index: 2;
+
+    .fdir-button + * {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: variables.$screen-sm) {
+    min-width: 100%;
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+    &__header {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    &__content--padding {
+      padding-right: 0.75rem;
+      padding-left: 0.75rem;
+    }
+
+    &__buttons {
+      padding: 3rem 0.75rem 5rem;
+    }
+  }
+
+  &__bottom-separator {
+    position: absolute;
+    left: 0;
+    top: -3rem;
+    width: 100%;
+    height: 3rem;
+    z-index: 99;
+    pointer-events: none;
+
+    &--gradient {
+      background: linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    &--border {
+      border-bottom: 1px solid colors.$blue-20;
+    }
+  }
+}
+
+dialog::backdrop {
+  background: rgba(4, 41, 77, 0.4);
+}

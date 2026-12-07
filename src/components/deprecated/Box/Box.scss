@@ -1,0 +1,201 @@
+@use "../../../styles/variables";
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+@use "../../../styles/mixins";
+@use "../../feedback/Alert/Alert.scss";
+
+.fdir-grid-item > .fdir-box {
+  margin: 0; // use grid margin when placed inside grid
+}
+
+.fdir-box {
+  display: flex;
+  flex-direction: column;
+  padding: spacing.$spacing-medium spacing.$spacing-small spacing.$spacing-small;
+
+  @include mixins.media(variables.$screen-md) {
+    padding: spacing.$spacing-medium spacing.$spacing-large;
+  }
+
+  &__title,
+  &__title > * {
+    margin: 0;
+  }
+
+  &__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__top-button,
+  &__top-button > * {
+    margin: 0 !important;
+    line-height: 0;
+  }
+
+  &__content {
+    margin-top: 0.75rem;
+
+    > *:first-child {
+      margin-top: 0;
+    }
+
+    > *:last-child {
+      margin-bottom: 0;
+    }
+
+    &--center {
+      justify-content: center;
+      display: flex;
+    }
+  }
+
+  &__button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+
+  &--white {
+    background-color: colors.$white;
+  }
+
+  &--light {
+    background-color: colors.$blue-lightest;
+  }
+
+  &--dark {
+    background-color: colors.$blue;
+    color: white;
+  }
+
+  &--call-to-action {
+    background-color: colors.$turquoise-even-lighter;
+  }
+
+  &--red {
+    background-color: colors.$red-mid;
+  }
+
+  &--transparent {
+    background-color: transparent;
+  }
+
+  &--no-padding {
+    padding: 0;
+  }
+
+  &--no-horizontal-padding {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  &--no-vertical-padding {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  &--with-title {
+    > .fdir-box--no-padding {
+      padding-top: 1rem;
+    }
+  }
+
+  &--with-clickable-title {
+    > .fdir-box__title {
+      cursor: pointer;
+    }
+  }
+
+  > *:first-child {
+    margin-top: 0;
+  }
+
+  > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.fdir-list-item-box {
+  padding: spacing.$spacing-medium spacing.$spacing-large;
+  display: flex;
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  &--with-title {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__columns {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    flex-direction: row;
+
+    @media (max-width: variables.$screen-md) {
+      flex-direction: column;
+    }
+  }
+
+  &__column-group {
+    display: flex;
+    justify-content: space-between;
+
+    &__column {
+      display: inline-block;
+    }
+
+    @media (max-width: variables.$screen-md) {
+      margin-bottom: spacing.$spacing-small;
+    }
+
+    &--with-icon {
+      @media (max-width: variables.$screen-md) {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+  }
+
+  &.fdir-grid {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__flexCenter {
+    display: flex;
+    align-items: center;
+  }
+
+  &__column__lead--wrap {
+    max-width: 150px;
+  }
+
+  &__icon {
+    font-size: 1.375rem;
+    display: inline-flex;
+    margin-right: spacing.$spacing-large;
+
+    & > svg {
+      width: 5rem;
+    }
+
+    @media (max-width: variables.$screen-md) {
+      justify-content: flex-end;
+      margin-right: 0;
+      & > svg {
+        width: 4rem;
+      }
+    }
+  }
+}

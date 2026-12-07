@@ -1,0 +1,74 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+@use "../../../styles/variables";
+@use "../../../styles/fonts";
+
+.fdir-tab-view2 {
+  &__desktop {
+    display: inline-flex;
+    flex-flow: row;
+    gap: 0.5rem;
+    height: 40px;
+
+    &__tab {
+      all: unset;
+
+      &--no-icon {
+        grid-template-columns: auto;
+      }
+
+      &:not(&--no-icon) {
+        grid-template-columns: 1fr auto;
+      }
+
+      & {
+        display: grid;
+        grid-template-rows: 1fr;
+        padding: 8px 16px 8px 12px;
+
+        border-bottom: 2px solid transparent;
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+
+        font-weight: 600;
+        color: colors.$blue;
+        font-family: fonts.$font-family;
+        font-style: normal;
+        line-height: 24px;
+        white-space: nowrap;
+      }
+
+      svg {
+        height: 1rem;
+        width: 1rem;
+        margin-top: 4px;
+        padding-right: 0.5rem;
+        float: left;
+      }
+
+      &:not(&--disabled):hover {
+        cursor: pointer;
+        background-color: colors.$turquoise-bright;
+      }
+
+      &:not(&--active, &--disabled):hover {
+        border-bottom-color: colors.$turquoise-light;
+      }
+
+      &:not(&--disabled):focus-visible {
+        background-color: colors.$turquoise-barely;
+        border-bottom-color: colors.$blue-40;
+      }
+
+      &--active {
+        border-bottom-color: colors.$turquoise;
+        background: linear-gradient(180deg, colors.$white 0%, colors.$turquoise-bright 100%);
+      }
+
+      &--disabled {
+        color: colors.$blue-40;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

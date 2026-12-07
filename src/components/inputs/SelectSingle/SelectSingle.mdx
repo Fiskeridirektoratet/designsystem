@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import { SelectSingle } from '@fdir-react';
+import * as SelectSingleStories from "./SelectSingle.stories";
+
+<Meta of={SelectSingleStories} />
+
+# SelectSingle
+
+<details  >
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { SelectSingle } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  <SelectSingle
+    label="Har du dyr?"
+    name="one"
+    options={[
+      {
+        label: 'Ja',
+        value: '1'
+      },
+      {
+        label: 'Nei',
+        value: '2'
+      },
+      {
+        label: 'Kanskje',
+        value: '3'
+      }
+    ]}
+    variant="info"
+  >
+    Lite tekst
+  </SelectSingle>
+  ```
+  <Controls of={SelectSingleStories.Default}/>
+</details>
+
+<Canvas of={SelectSingleStories.Default} />

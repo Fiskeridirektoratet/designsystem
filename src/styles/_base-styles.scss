@@ -1,0 +1,17 @@
+@use "./colors";
+
+%button-focus {
+  border: 1px solid colors.$turquoise;
+  box-sizing: border-box;
+  box-shadow: 0px 0px 4px rgba(235, 254, 255, 0.6);
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="file"] {
+  cursor: pointer;
+}
+
+input[type="file"][disabled] {
+  cursor: default;
+}

@@ -1,0 +1,45 @@
+@use "../../../styles/spacing";
+@use "../../../styles/variables";
+@use "../../../styles/colors";
+
+.fdir-breadcrumbs {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid colors.$blue-20;
+
+  &__title {
+    color: colors.$label;
+  }
+
+  nav {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+
+    @media (max-width: variables.$screen-xl) {
+      margin: 0 spacing.$spacing-medium;
+    }
+
+    ol {
+      color: colors.$blue-dark;
+      margin: 0 0 0 0.5rem;
+      padding: 0;
+      list-style: none;
+      display: inline;
+
+      li {
+        display: inline-block;
+        &.breadcrumb-divider {
+          margin: 0 0.75rem;
+          svg {
+            margin-bottom: -0.15rem;
+          }
+        }
+      }
+
+      p {
+        color: colors.$blue-80;
+        display: inline-block;
+        margin: 0;
+      }
+    }
+  }
+}

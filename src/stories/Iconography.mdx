@@ -1,0 +1,22 @@
+import { Meta, IconGallery, IconItem, Controls, Canvas } from "@storybook/addon-docs/blocks";
+import * as icons from "../components/assets/icons/base/";
+import { IconWrapper } from "@fdir-react/index";
+import * as IconWrapperStories from "../components/assets/icons/IconWrapper/IconWrapper.stories";
+
+<Meta title="Design Tokens/Ikoner" />
+
+# Ikoner
+
+```ts
+import { Add } from "@fiskeridirektoratet/fdir-react/icons";
+```
+
+<IconGallery>
+  {Object.entries(icons).map(([name, IconComponent]) => (
+    <IconItem key={name} name={name}>
+      <span style={{ display: "inline-flex" }}>
+        <IconWrapper source={IconComponent} />
+      </span>
+    </IconItem>
+  ))}
+</IconGallery>

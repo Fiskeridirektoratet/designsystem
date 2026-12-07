@@ -1,0 +1,36 @@
+@use "../../../../../../../styles/colors";
+@use "../../../../../../../styles/variables";
+
+.fdir-header-internal__dropdown-menu-item-container {
+  padding-top: 0.25rem;
+
+  .fdir-button-v1 {
+    grid-template-areas: "button icon-right";
+    grid-template-columns: auto auto;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.fdir-header-internal__dropdown-menu-item-button {
+  justify-content: start;
+  width: 100%;
+
+  &--selected:not(&--disabled):not(&:focus-visible):not(&:active):hover {
+    border: 0.0625rem solid colors.$turquoise-lighter;
+    background: colors.$blue-dark;
+  }
+
+  &--selected:not(&--disabled):not(&:focus-visible) {
+    border: 0.0625rem solid transparent;
+    background: colors.$blue-80;
+    box-shadow: none;
+  }
+
+  &--disabled {
+    pointer-events: none;
+    color: colors.$blue-40;
+  }
+}

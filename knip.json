@@ -1,0 +1,13 @@
+{
+  "ignoreFiles": [
+    "src/forms/src/test/setup.ts",
+    ".storybook-test/main.ts",
+    ".storybook-test/preview.tsx"
+  ],
+  "ignoreDependencies": [
+    "@semantic-release/changelog",
+    "@semantic-release/git",
+    "semantic-release",
+    "@typescript/typescript6"
+  ]
+}

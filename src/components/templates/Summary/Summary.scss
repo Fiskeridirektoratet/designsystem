@@ -1,0 +1,389 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+@use "../../../styles/variables";
+
+.fdir-summary {
+  max-width: 50rem;
+  box-sizing: border-box;
+  font-family: variables.$sans-serif;
+
+  &_summary-header {
+    max-height: 3.5rem;
+    border-bottom: 1px solid transparent;
+  }
+  &_collapse_container {
+    overflow: hidden;
+  }
+
+  &.collapsable {
+    max-height: 250rem;
+
+    .fdir-summary_summary-header h1,
+    h2,
+    h3,
+    h4 {
+      font-size: inherit;
+    }
+    button.fdir-summary_summary-header--collapsable {
+      max-height: 3.5rem;
+    }
+
+    &:has(.fdir-summary_summary-header--collapsable:hover) {
+      overflow: hidden;
+    }
+
+    &:not(.collapsed) {
+      transition: max-height 1.5s linear;
+
+      .fdir-summary_summary-header--collapsable {
+        border-bottom: 1px solid colors.$blue-20;
+      }
+    }
+
+    &.collapsed {
+      max-height: 3.5rem;
+
+      .fdir-summary_summary-header {
+        border: none;
+        align-items: flex-start;
+
+        &_edit-button {
+          height: 3.5rem;
+          border-radius: 0 0.2rem 0.2rem 0;
+        }
+
+        &--collapsable svg {
+          transform: rotateX(180deg);
+        }
+      }
+    }
+  }
+
+  &:not(.collapsable) {
+    .fdir-summary_summary-header {
+      gap: 1rem;
+    }
+
+    .fdir-summary_summary-header:has(.fdir-summary_summary-header_delete-button-container) {
+      gap: 0.5rem;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  & > * {
+    width: 100%;
+  }
+
+  & {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    border-radius: 0.25rem;
+    border: 1px solid var(--blue-20-blue, colors.$blue-20);
+    background: var(--grey-subtle-grey, colors.$gray-subtle);
+  }
+
+  &_summary-header {
+    min-height: 3.5rem;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--blue-20-blue, #d0d9e1);
+
+    &--collapsable {
+      height: 100%;
+      min-height: 3.5rem;
+      text-align: left;
+      border: none;
+      padding: 0 1rem 0 0;
+      background-color: #00000000;
+      flex: 1;
+      cursor: pointer;
+
+      &:hover {
+        background-color: colors.$turquoise-barely;
+      }
+
+      svg {
+        margin-right: 0.5rem;
+        transition: transform 200ms linear;
+      }
+    }
+
+    & > span,
+    & > h1,
+    & > h2,
+    & > h3,
+    & > h4,
+    &--collapsable {
+      padding-left: 1rem;
+      color: colors.$blue;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.4875rem;
+      letter-spacing: 0.0175rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+    }
+
+    &-title {
+      flex: 1;
+      padding-right: 1rem;
+    }
+
+    &_delete-button-container {
+      display: flex;
+      align-items: center;
+    }
+
+    &_edit-button {
+      padding: 0 1.25rem;
+      height: 3.5625rem;
+      border-radius: 0 0.25rem 0 0;
+      border: 1px solid colors.$blue-20;
+      background: var(--white, #fff);
+      margin: -1px;
+      align-items: center;
+
+      .fdir-button-v1--icon {
+        padding-top: 0;
+      }
+    }
+  }
+
+  &_sub-header:not(:last-child),
+  &_summary-row:not(:last-child) {
+    border-bottom: 1px solid colors.$blue-lightest;
+  }
+
+  &_sub-header {
+    margin: 0;
+    padding: 1rem 1rem 0.75rem 1rem;
+    color: colors.$label;
+    font-size: 1rem !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%;
+    background: colors.$gray-background;
+  }
+
+  .fdir-forms-summary-validation-error {
+    background-color: #ffebeb;
+    position: relative;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #fac7c7;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background-color: #fac7c7;
+      width: 0.25rem;
+    }
+  }
+
+  &_summary-row {
+    position: relative;
+
+    &:last-child:not(:only-child) {
+      padding-bottom: 0.25rem;
+    }
+
+    &_wrapper:not(:last-child) {
+      border-bottom: 1px solid colors.$blue-lightest;
+    }
+
+    .fdir-forms-section-diff-found &_show-diff-background {
+      background-color: #fffbeb;
+    }
+
+    .fdir-forms-section-diff-found &_diff-highlight {
+      position: absolute;
+      width: 4px;
+      top: 0;
+      bottom: 0;
+      background-color: colors.$yellow;
+    }
+
+    :not(.fdir-summary_summary-row_show-diff-background) > &_diff-highlight {
+      display: none;
+    }
+
+    .fdir-forms-section-diff-found:is(:last-child) &_highlight-last-child-diff-found {
+      border-bottom-left-radius: calc(0.25rem - 1px);
+    }
+
+    .fdir-forms-section-diff-found:is(:last-child) &_last-child-diff-found {
+      border-bottom-right-radius: 0.25rem;
+      border-bottom-left-radius: 0.25rem;
+    }
+
+    .fdir-forms-section-diff-found &_diff-attention {
+      display: flex;
+    }
+
+    &_diff-attention-none {
+      display: none;
+      position: absolute;
+      top: -8px;
+      right: -5px;
+    }
+
+    &_diff-attention-icon-wrapper {
+      max-height: 24px;
+      background-color: colors.$white;
+      border: 1px solid #fbca02;
+      border-radius: 50%;
+      padding: 3px;
+    }
+
+    &_diff-attention-icon {
+      vertical-align: top;
+    }
+
+    &:has(.block-header) {
+      background-color: colors.$gray-background;
+    }
+
+    &_upper-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem 0.62rem 1rem;
+
+      &_has-lower-content {
+        padding-bottom: 0;
+      }
+
+      &_label {
+        color: colors.$label;
+        line-height: 1.5rem;
+        padding-right: spacing.$spacing-small;
+
+        &-suffix {
+          padding-left: spacing.$spacing-xsmall;
+          color: colors.$blue-80;
+          font-size: 0.875rem;
+          font-weight: 600;
+          line-height: 1.375rem;
+        }
+      }
+
+      &_detail {
+        line-height: 1.6rem;
+        font-weight: 600;
+        text-align: right;
+        white-space: pre-wrap;
+        white-space: -moz-pre-wrap;
+        word-break: break-word;
+        margin-left: auto;
+        display: block;
+
+        &:has(> ul > li) {
+          text-align: left;
+        }
+
+        @media (max-width: variables.$screen-md) {
+          text-align: left;
+        }
+      }
+    }
+
+    &_lower-content {
+      padding: 0.5rem 1rem 0.75rem 1rem;
+
+      &_files {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        word-break: break-word;
+      }
+
+      &_file {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: space-between;
+
+        &-name {
+          color: colors.$turquoise-dark;
+          font-weight: 600;
+          line-height: 1.5rem;
+          text-decoration: none;
+          word-break: break-word;
+
+          &_no-download-url {
+            line-height: 1.5rem;
+            padding-bottom: 1rem;
+          }
+        }
+      }
+
+      &_only-text {
+        line-height: 1.5rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-left: auto;
+        display: block;
+        padding-bottom: 1rem;
+      }
+
+      &_text {
+        color: colors.$blue-dark;
+        line-height: 1.5rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      &_texts {
+        display: flex;
+      }
+
+      &_map {
+        color: colors.$blue-dark;
+        line-height: 1.5rem;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        margin-left: auto;
+      }
+    }
+  }
+}
+
+.fdir-summary_sub-header {
+  text-transform: uppercase;
+}
+
+.fdir-summary,
+.fdir-form-summary {
+  .content {
+    word-break: break-word;
+  }
+  .fdir-summary_sub-header {
+    color: #436689;
+    font-family: variables.$sans-serif;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    display: block;
+    text-transform: none;
+  }
+
+  .fdir-typography--label.block-header {
+    padding: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .fdir-summary {
+    max-width: 100%;
+  }
+}

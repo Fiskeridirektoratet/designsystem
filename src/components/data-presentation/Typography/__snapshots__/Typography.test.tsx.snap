@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Renders H2 with class indicating H3 styling 1`] = `
+<div>
+  <h2
+    class="fdir-typography--h3"
+  />
+</div>
+`;
+
+exports[`Renders h1 1`] = `
+<div>
+  <h1
+    class="fdir-typography--span"
+  />
+</div>
+`;
+
+exports[`Renders h2 1`] = `
+<div>
+  <h2
+    class="fdir-typography--span"
+  />
+</div>
+`;
+
+exports[`Renders h3 1`] = `
+<div>
+  <h3
+    class="fdir-typography--span"
+  />
+</div>
+`;
+
+exports[`Renders h4 1`] = `
+<div>
+  <h4
+    class="fdir-typography--span"
+  />
+</div>
+`;
+
+exports[`Renders p 1`] = `
+<div>
+  <p
+    class="fdir-typography--span"
+  />
+</div>
+`;
+
+exports[`Renders span 1`] = `
+<div>
+  <span
+    class="fdir-typography--span"
+  />
+</div>
+`;

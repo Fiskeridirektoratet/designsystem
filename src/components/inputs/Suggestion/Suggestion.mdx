@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { Suggestion } from "./Suggestion.tsx";
+import * as SuggestionStories from "./Suggestion.stories";
+
+<Meta of={SuggestionStories} />
+
+# Suggestion
+
+### [Digdir dokumentasjon](https://designsystemet.no/no/components/docs/suggestion/overview)
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Suggestion } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  const options: Option[] = [
+    { label: "Torsk", value: "torsk" },
+    { label: "Laks", value: "laks" },
+    { label: "Sei", value: "sei" },
+    { label: "Makrell", value: "makrell" },
+    { label: "Hyse", value: "hyse" },
+  ];
+
+  <Suggestion
+      options={options}
+    />
+    ```
+    <Controls of={SuggestionStories.Default} />
+  </details>
+
+  <Canvas of={SuggestionStories.Default} />
+
+  <iframe
+    style={{
+      border: "none",
+      width: "100%",
+      height: 400,
+    }}
+  />

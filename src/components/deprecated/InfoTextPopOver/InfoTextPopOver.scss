@@ -1,0 +1,64 @@
+@use "../../../styles/colors";
+
+.infoTextPopOver {
+  position: relative;
+
+  .fdir-popover__content {
+    background-color: colors.$purple-bright;
+    border-color: colors.$purple-mid;
+    z-index: 99999;
+  }
+
+  .infoTextPopOverSecondaryButton {
+    padding: 0.5rem;
+  }
+
+  .infoTextPopOverContent,
+  .infoTextPopOverButton,
+  .infoTextPopOverText,
+  .infoTextPopOverSecondaryButton {
+    position: absolute;
+    right: 0;
+  }
+
+  .infoTextPopOverContent,
+  .infoTextPopOverText {
+    left: 0;
+  }
+
+  .infoTextPopOverButton {
+    width: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .infoTextPopOverHeaderWrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .infoTextPopOverHeader {
+    margin: 3px 0 0 0;
+  }
+
+  .infoTextPopOverCloseButton {
+    margin: 0;
+  }
+
+  .fdir-popover__content {
+    top: 40px;
+    left: 0;
+    right: 0;
+  }
+
+  .infoTextPopOverBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+}

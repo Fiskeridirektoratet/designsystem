@@ -1,0 +1,10 @@
+.fdir-grid-item-padding {
+  padding: 4rem;
+
+  &--centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}

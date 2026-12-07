@@ -1,0 +1,35 @@
+@use "../../../styles/colors";
+
+.root {
+  width: 100%;
+  padding: 0;
+  border-bottom: 0.063rem solid colors.$blue-20;
+}
+
+.inner {
+  padding: 2.5rem 1.25rem 0;
+}
+
+.category {
+  color: colors.$text-label;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.5rem;
+  letter-spacing: 0.0175rem;
+}
+
+@media (min-width: 901px) {
+  .inner {
+    max-width: 76.5rem;
+    padding: 2.5rem 1.25rem 0;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1260px) {
+  .inner {
+    padding: 2.5rem 0 0;
+  }
+}

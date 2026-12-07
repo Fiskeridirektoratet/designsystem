@@ -1,0 +1,14 @@
+.root {
+  --padding-x: clamp(1rem, calc(0.743rem + 1.058vw), 1.25rem);
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 2 * var(--padding-x));
+  height: 100%;
+  max-width: 76.5rem;
+  padding: 3rem var(--padding-x);
+  margin: auto;
+}
+
+.mainColumn {
+  padding-bottom: 10rem;
+}

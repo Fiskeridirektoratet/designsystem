@@ -1,0 +1,45 @@
+@use "../../../styles/colors";
+@use "../../../styles/fonts";
+
+.fdir-text-box {
+  @extend %text-box;
+  background-color: hotpink; // Indicate that the BaseTextBox component should not be used.
+  border: 1px solid colors.$purple;
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+
+  max-width: 44rem;
+
+  font-size: 0.875rem;
+  line-height: 1.4875rem;
+
+  .fdir-text-box_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+
+    .fdir-text-box_header-text {
+      color: colors.$blue-dark;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5rem;
+    }
+  }
+
+  &--closable {
+    box-shadow: 0 4px 12px 0 rgba(20, 64, 107, 0.16);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+}
+
+.fdir-text-box.fdir-help-text-box {
+  background-color: colors.$purple-background;
+  border: 1px solid colors.$purple-mid;
+}
+
+.fdir-text-box.fdir-notice-text-box {
+  background-color: colors.$yellow-light;
+  border: 1px solid colors.$yellow;
+}

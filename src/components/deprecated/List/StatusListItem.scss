@@ -1,0 +1,153 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/spacing";
+
+.fdir-status-list-item {
+  list-style-type: none;
+  background-color: colors.$white;
+  border: 1px solid colors.$blue-20;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  max-width: 63.5rem;
+  margin: spacing.$spacing-small 0;
+
+  &--not-collapsable {
+    margin: spacing.$spacing-xsmall 0;
+  }
+
+  &:hover {
+    background-color: colors.$turquoise-bright;
+    border: 1px solid colors.$turquoise-lighter;
+  }
+
+  &--open {
+    border: 1px solid colors.$turquoise-lighter;
+  }
+
+  &__header {
+    border: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.5fr 8fr 2fr 1fr;
+    grid-gap: 0.5rem;
+    align-items: center;
+    justify-items: start;
+    background-color: transparent;
+    color: colors.$blue;
+    font-family: variables.$sans-serif;
+    padding: spacing.$spacing-large spacing.$spacing-small spacing.$spacing-large
+      spacing.$spacing-small;
+
+    &:hover {
+      cursor: pointer;
+    }
+
+    &--not-collapsable {
+      padding: spacing.$spacing-small;
+    }
+
+    @media (min-width: variables.$screen-xs) {
+      padding: spacing.$spacing-large spacing.$spacing-medium spacing.$spacing-large
+        spacing.$spacing-medium;
+
+      &--not-collapsable {
+        padding: spacing.$spacing-medium spacing.$spacing-medium spacing.$spacing-medium
+          spacing.$spacing-medium;
+      }
+    }
+
+    @media (min-width: variables.$screen-sm) {
+      padding-right: spacing.$spacing-xlarge;
+    }
+
+    @media (min-width: variables.$screen-md) {
+      grid-template-columns: 0.5fr 2fr 3fr 1fr 0.5fr;
+    }
+
+    @media (min-width: variables.$screen-lg) {
+      grid-template-columns: 0.5fr 2fr 4fr 1fr 0.5fr;
+    }
+
+    &-title {
+      font-size: 1rem;
+      font-weight: 500;
+      word-wrap: break-word;
+      text-align: left;
+
+      @media (min-width: variables.$screen-sm) {
+        font-size: 1.25rem;
+
+        &--small {
+          font-size: 1rem;
+        }
+      }
+
+      @media (min-width: variables.$screen-lg) {
+        font-size: 1.5rem;
+
+        &--small {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    &-status {
+      font-weight: 600;
+      font-size: 0.8rem;
+      background-color: colors.$green-light;
+      padding: 0.4rem 0.5rem;
+      border-radius: 4px;
+
+      @media (max-width: variables.$max-screen-sm) {
+        justify-self: end;
+      }
+
+      &--revision {
+        background-color: colors.$yellow-light;
+      }
+    }
+
+    &-type {
+      font-size: 1rem;
+      display: none;
+      word-wrap: break-word;
+
+      @media (min-width: variables.$screen-md) {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      &-def {
+        font-weight: bold;
+        padding-right: 0.25rem;
+      }
+    }
+
+    &-chevron {
+      justify-self: end;
+      transition: transform 300ms ease-in;
+
+      &--right {
+        transform: rotate(270deg);
+      }
+
+      &--open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__info {
+    display: none;
+    background-color: colors.$white;
+    border-radius: 0 0 8px 8px;
+    border-top: 1px solid colors.$blue-20;
+    padding: spacing.$spacing-large spacing.$spacing-xlarge spacing.$spacing-medium
+      spacing.$spacing-medium;
+    &--open {
+      display: block;
+    }
+  }
+}

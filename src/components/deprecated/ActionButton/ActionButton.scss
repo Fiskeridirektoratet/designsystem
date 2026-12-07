@@ -1,0 +1,52 @@
+@use "../../../styles/components/buttons/Button.scss";
+@use "../../../styles/colors";
+
+.fdir-action-button {
+  border: Button.$border-width solid transparent;
+  box-sizing: border-box;
+  border-radius: 4px;
+  padding: 1.2rem 1rem !important;
+
+  &:hover {
+    background-color: colors.$turquoise-bright !important;
+    border: Button.$border-width solid colors.$turquoise-40;
+  }
+
+  &:active {
+    border: Button.$border-width solid colors.$turquoise-40;
+    box-shadow: 0 0 4px colors.$turquoise-40;
+  }
+
+  &:focus {
+    border: Button.$border-width solid colors.$blue-40;
+    box-shadow: 0 0 4px rgba(20, 64, 107, 0.4);
+    outline: none;
+  }
+
+  &__icon {
+    color: colors.$blue;
+    display: flex;
+    max-width: 1.1rem;
+  }
+
+  &__delete {
+    color: colors.$red;
+  }
+  &__icon-turquoise {
+    .fdir-action-button__icon {
+      color: colors.$turquoise-dark;
+    }
+  }
+  &__icon-red {
+    .fdir-action-button__icon {
+      color: colors.$red;
+    }
+  }
+  &__text-turquoise {
+    color: colors.$turquoise-dark;
+  }
+
+  &--border {
+    border: Button.$border-width solid colors.$blue-20;
+  }
+}

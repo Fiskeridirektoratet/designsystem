@@ -1,0 +1,124 @@
+/**
+ * Only colours defined in figma are listed here
+ * https://www.figma.com/file/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Komponentbibliotek?node-id=9148%3A6208
+ */
+
+// Brand
+$blue: #14406b; // primary
+$blue-dark: #04294d; // text
+$turquoise: #12aeb4; // highlight
+$turquoise-dark: #0d7e82; // link
+
+// Supporting
+$label: #455a73; // for label text
+$label-disabled: #8997a3;
+$text-label: #455e73;
+$white: #ffffff; // text + background
+$turquoise-light: #41bec3; // highlight
+$turquoise-lighter: #71ced2;
+$turquoise-40: #a0dfe1;
+$turquoise-even-lighter: #d0eff0; // background
+$turquoise-bright: #ebfeff; // background
+$turquoise-white: #faffff; // field background
+$turquoise-barely: #f5ffff; // background
+$ultramar-blue: #042b4d;
+$blue-80: #436689;
+$blue-light: #728ca6;
+$blue-40: #a1b3c4;
+$blue-lighter: #b9c6d3;
+$blue-barely: #fafdff;
+$blue-20: #d0d9e1;
+$blue-even-lighter: #dce2e9;
+$blue-lightest: #e8ecf0; // background
+$gray-background: #f0f3f5;
+$gray-subtle: #fafafa;
+$gray-30: #8996a3; // disabled BOLD text
+$gray-40: #6e7882; // disabled regular text
+$red-barely: #ffebeb; // background
+$border-default: #b9c7d3;
+$border-disabled: #dce3e9;
+$border-action-brand-accent: #a1b4c4;
+
+// Status / state
+// "main" color: primary, "light": secondary, "mid": tertiary
+$yellow: #ffcd00;
+$yellow-mid: #ffda47;
+$yellow-light: #fff0b1;
+$red: #cc0000;
+$red-mid: #ff6666;
+$red-light: #fac7c7;
+$green: #008000;
+$green-mid: #aee09f;
+$green-light: #d8ebd2;
+$success-default: #a8e09f;
+$success-subtle: #f0fff7;
+$warning-subtle: #fffbeb;
+$danger-default: #fa9696;
+$danger-subtle: #ffe0e0;
+
+// Additional
+$gray: #737373;
+$gray-light: #d7d7d7;
+$orange-mid: #ff9147;
+$orange-light: #fed7bd; // rarely used
+$purple: #71458d; // rarely used
+$purple-light: #d4c7dd; // rarely used
+$purple-mid: #b1baff; // rarely used
+$purple-background: #f2f3ff;
+$purple-bright: #e6e8ff;
+
+// Gradients
+$gradient-dark: linear-gradient(180deg, $blue 0%, $blue-dark 100%);
+$gradient-light: linear-gradient(180deg, $gray-subtle 0%, $turquoise-bright 100%);
+
+// Box shadows
+$box-shadow: rgba(114, 140, 166, 0.64);
+$box-shadow-hover: 0px 1px 4px rgba(0, 0, 0, 0.16);
+$box-shadow-focus: 0px 0px 8px rgba(20, 64, 107, 0.4);
+$box-shadow-modal: 0px 0px 8px rgba(20, 64, 107, 0.16);
+$box-shadow-subtle: 0 1px 3px 0 rgba(67, 102, 137, 0.12);
+
+// Exportable list of all colours defined above
+$colors-list:
+  blue $blue,
+  blue-dark $blue-dark,
+  turquoise $turquoise,
+  turquoise-dark $turquoise-dark,
+  label $label,
+  white $white,
+  turquoise-light $turquoise-light,
+  turquoise-lighter $turquoise-lighter,
+  turquoise-40 $turquoise-40,
+  turquoise-even-lighter $turquoise-even-lighter,
+  turquoise-bright $turquoise-bright,
+  blue-80 $blue-80,
+  blue-light $blue-light,
+  blue-40 $blue-40,
+  blue-lighter $blue-lighter,
+  blue-20 $blue-20,
+  blue-even-lighter $blue-even-lighter,
+  blue-lightest $blue-lightest,
+  gray-background $gray-background,
+  gray-sbutle $gray-subtle,
+  yellow $yellow,
+  yellow-mid $yellow-mid,
+  yellow-light $yellow-light,
+  red $red,
+  red-mid $red-mid,
+  red-light $red-light,
+  green $green,
+  green-mid $green-mid,
+  green-light $green-light,
+  gray $gray,
+  gray-light $gray-light,
+  orange-mid $orange-mid,
+  orange-light $orange-light,
+  purple $purple,
+  purple-light $purple-light,
+  purple-bright $purple-bright;
+
+$focus-outline-primary: $turquoise-dark;
+$focus-outline-secondary: $turquoise;
+$focus-outline-complementary: $blue-light;
+$focus-outline-warning: $red-mid;
+$focus-outline-disabled: $blue-lighter;

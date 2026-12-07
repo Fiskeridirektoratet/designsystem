@@ -1,0 +1,24 @@
+@use "../../styles/colors";
+
+.fdir-typography--body.fdir-tag {
+  border-radius: 0.5rem;
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  font-weight: 500;
+}
+
+.fdir-tag-info {
+  background-color: #ebecff;
+}
+
+.fdir-tag-success {
+  background: #d5ebd2;
+}
+
+.fdir-tag-warning {
+  background-color: #fff0b1;
+}
+
+.fdir-tag-fail {
+  background-color: #ffe0e0;
+}

@@ -1,0 +1,13 @@
+@use "../../../styles/colors";
+
+.fdir-right-pane {
+  &__label {
+    color: colors.$blue;
+    font-family: "IBM Plex Sans";
+    font-size: 1.375rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 2rem;
+    letter-spacing: 0.01375rem;
+  }
+}

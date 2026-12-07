@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import * as TimePickerStories from "./TimePickerV3.stories.tsx";
+
+<Meta of={TimePickerStories} />
+
+# TimePickerV3
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { TimePickerV3 } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  <TimePickerV3
+    label="Label"
+    defaultValue={}
+    isDisabled={}
+    isError={}
+    onBlur={}
+    onChange={}
+  />
+  ```
+  <Controls of={TimePickerStories.Default} />
+</details>
+
+<Canvas of={TimePickerStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35996-2568&m=dev"
+/>

@@ -1,0 +1,57 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import ModalForm from "../form/ModalForm";
+import * as ModalFormStories from "./ModalForm.stories";
+import { CallToActionButtonV1 } from "@fdir-react/index";
+
+<Meta of={ModalFormStories} />
+
+# ModalForm
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { ModalForm } from '@fiskeridirektoratet/fdir-react/forms';
+
+  const infoPage: FormPageSchema = {
+    name: "infoPage",
+    title: "Details",
+    sections: [
+      {
+        name: "firstName",
+        title: "First name",
+        input: {
+          type: "text",
+        },
+      },
+      {
+        name: "lastName",
+        title: "Last name",
+        input: {
+          type: "text",
+        },
+      },
+    ],
+  };
+
+  export const modalFormSchema: FormSchema = {
+    name: "ModalFormForm",
+    title: "Simple Modal Form",
+    optionsTitle: "Modal form",
+    pages: [infoPage],
+    allowUnfinishedPages: true,
+    useInternationalization: false,
+    onSubmit: (data: unknown) => action("Form submitted")(data),
+  };
+
+  const ref = React.useRef<ModalHandles>(null);
+
+  return (
+    <div>
+      <CallToActionButtonV1 label="Åpne modal skjema" onClick={() => ref.current?.showModal()} />
+      <ModalForm form={new Form(schema)} ref={ref} />
+    </div>
+  )
+  ```
+</details>
+
+<Canvas of={ModalFormStories.Default} />

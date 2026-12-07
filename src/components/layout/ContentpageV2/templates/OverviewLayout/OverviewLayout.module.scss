@@ -1,0 +1,113 @@
+@use "../../../../../styles/colors";
+
+:root {
+  --fdir-header-height: 8.5rem;
+  --fdir-footer-height: 13.25rem;
+  --contentpage-header-height: 11.5625rem;
+  --padding-x: clamp(1rem, calc(0.743rem + 1.058vw), 1.25rem);
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 2 * var(--padding-x));
+  height: 100%;
+}
+
+.columnA,
+.columnAEmpty,
+.columnB {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 3rem var(--padding-x);
+  gap: 1rem;
+}
+
+.columnA {
+  background: colors.$white;
+}
+
+.columnAEmpty {
+  display: none;
+  background: colors.$gray-background;
+}
+
+.columnB {
+  padding-bottom: 10rem;
+  background: colors.$gray-background;
+}
+
+@media (min-width: 901px) {
+  .root {
+    position: relative;
+    flex-grow: 1;
+    justify-content: center;
+    min-width: 100%;
+    min-height: calc(
+      100vh - var(--fdir-header-height) - var(--fdir-footer-height) -
+        var(--contentpage-header-height)
+    );
+    padding: 0;
+    flex-flow: row;
+    --padding-x: clamp(1.25rem, calc(-3.382rem + 9.649vw), 4rem);
+
+    &--reverse {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .columnA,
+  .columnAEmpty {
+    max-width: 24.5rem;
+    padding: 3rem var(--padding-x) 3rem 1.25rem;
+  }
+
+  .columnAEmpty {
+    display: none;
+  }
+
+  .columnB {
+    max-width: 100%;
+    min-width: 15rem;
+    padding: 3rem 1.25rem 10rem var(--padding-x);
+  }
+}
+
+@media (min-width: 1260px) {
+  .root {
+    width: 76.5rem;
+    max-width: 76.5rem;
+    min-width: unset;
+    margin: 0 auto;
+  }
+  .columnA,
+  .columnAEmpty {
+    max-width: 24.5rem;
+    padding-bottom: 10rem;
+    padding-left: 0;
+  }
+
+  .columnAEmpty {
+    display: block;
+  }
+
+  .columnB {
+    padding-right: 0;
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: max(-6.75rem, 38.25rem - 50vw);
+      bottom: 0;
+      z-index: -1;
+      width: 6.75rem;
+      background-color: #f0f3f5;
+      content: "";
+    }
+
+    .columnAEmpty + & {
+      padding-left: 0;
+    }
+  }
+}

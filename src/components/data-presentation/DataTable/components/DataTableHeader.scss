@@ -1,0 +1,71 @@
+@use "../../../../styles/colors";
+@use "../../../../styles/spacing";
+@use "../../../../styles/variables";
+
+.fdir-data-table-header {
+  &__tabs {
+    background-color: colors.$gray-subtle;
+    border: 1px solid colors.$blue-lightest;
+    margin-block-end: 0;
+    margin-block-start: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 0;
+
+    li.fdir-data-table-header__tab--search {
+      margin-right: auto;
+    }
+
+    > .fdir-data-table-header__tab--open {
+      border-bottom: 1px solid white;
+      margin-bottom: -1px;
+    }
+  }
+
+  &__tab {
+    list-style: none;
+
+    &--open {
+      background-color: white;
+      border-bottom: none;
+
+      &:first-child {
+        border-right: 1px solid colors.$blue-lightest;
+        margin-right: -1px;
+      }
+
+      &:not(:first-child) {
+        border-left: 1px solid colors.$blue-lightest;
+        margin-left: -1px;
+      }
+
+      &:last-child {
+        border-left: 1px solid colors.$blue-lightest;
+        margin-left: -1px;
+      }
+
+      &:not(:last-child) {
+        border-right: 1px solid colors.$blue-lightest;
+        margin-right: -1px;
+      }
+    }
+  }
+
+  &__tab-content--open {
+    border: 1px solid colors.$blue-lightest;
+    border-top: none;
+  }
+
+  &__column-content {
+    label {
+      padding-right: 2rem;
+    }
+    ul {
+      padding: 0;
+    }
+    li {
+      list-style: none;
+    }
+  }
+}

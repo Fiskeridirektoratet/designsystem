@@ -1,0 +1,39 @@
+@use "../../../styles/colors";
+
+.fdir-dropdown-filter {
+  position: relative;
+  z-index: 3;
+
+  .fdir-dropdown-filter-button-wrapper {
+    position: relative;
+    display: inline-block;
+
+    .fdir-dropdown-filter__button--active {
+      background: colors.$blue-lightest;
+
+      .fdir-button-v1--icon svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    .fdir-dropdown-filter-list-container {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      .fdir-select-list {
+        position: absolute;
+        top: 0.25rem;
+      }
+
+      &.anchor-right .fdir-select-list {
+        right: 0;
+      }
+
+      &.anchor-left .fdir-select-list {
+        left: 0;
+      }
+    }
+  }
+}

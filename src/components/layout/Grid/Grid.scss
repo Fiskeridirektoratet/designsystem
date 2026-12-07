@@ -1,0 +1,90 @@
+@use "../../../styles/spacing";
+@use "../../../styles/mixins";
+@use "../../../styles/variables";
+
+.fdir-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+
+  &--hidden.fdir-grid {
+    display: none;
+  }
+
+  @supports (display: grid) {
+    display: grid;
+    grid-auto-flow: dense;
+    column-gap: 1.5rem;
+
+    &--column-gap-none {
+      column-gap: 0;
+    }
+    &--column-gap-xxs {
+      column-gap: spacing.$spacing-xxsmall;
+    }
+    &--column-gap-xs {
+      column-gap: spacing.$spacing-xsmall;
+    }
+    &--column-gap-s {
+      column-gap: spacing.$spacing-small;
+    }
+    &--column-gap-m {
+      column-gap: spacing.$spacing-medium;
+    }
+    &--column-gap-l {
+      column-gap: spacing.$spacing-large;
+    }
+    &--column-gap-xl {
+      column-gap: spacing.$spacing-xlarge;
+    }
+    &--column-gap-xxl {
+      column-gap: spacing.$spacing-xxlarge;
+    }
+    &--row-gap-none {
+      row-gap: 0;
+    }
+    &--row-gap-xxs {
+      row-gap: spacing.$spacing-xxsmall;
+    }
+    &--row-gap-xs {
+      row-gap: spacing.$spacing-xsmall;
+    }
+    &--row-gap-s {
+      row-gap: spacing.$spacing-small;
+    }
+    &--row-gap-m {
+      row-gap: spacing.$spacing-medium;
+    }
+    &--row-gap-l {
+      row-gap: spacing.$spacing-large;
+    }
+    &--row-gap-xl {
+      row-gap: spacing.$spacing-xlarge;
+    }
+    &--row-gap-xxl {
+      row-gap: spacing.$spacing-xxlarge;
+    }
+
+    @for $i from 1 through 4 {
+      &--sm-columns-#{$i} {
+        grid-template-columns: repeat($i, 1fr);
+      }
+    }
+
+    @include mixins.media(variables.$screen-md) {
+      @for $i from 1 through 12 {
+        &--md-columns-#{$i} {
+          grid-template-columns: repeat($i, 1fr);
+        }
+      }
+    }
+
+    @include mixins.media(variables.$screen-lg) {
+      @for $i from 1 through 12 {
+        &--lg-columns-#{$i} {
+          grid-template-columns: repeat($i, 1fr);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+@use "../spacing";
+
+// margins
+.mt {
+  &-xs {
+    margin-top: spacing.$spacing-xsmall;
+  }
+
+  &-s {
+    margin-top: spacing.$spacing-small;
+  }
+
+  &-m {
+    margin-top: spacing.$spacing-medium;
+  }
+
+  &-l {
+    margin-top: spacing.$spacing-large;
+  }
+
+  &-xl {
+    margin-top: spacing.$spacing-xlarge;
+  }
+
+  &-xxl {
+    margin-top: spacing.$spacing-xxlarge;
+  }
+}
+
+.mb {
+  &-xs {
+    margin-bottom: spacing.$spacing-xsmall;
+  }
+
+  &-s {
+    margin-bottom: spacing.$spacing-small;
+  }
+
+  &-m {
+    margin-bottom: spacing.$spacing-medium;
+  }
+
+  &-l {
+    margin-bottom: spacing.$spacing-large;
+  }
+
+  &-xl {
+    margin-bottom: spacing.$spacing-xlarge;
+  }
+
+  &-xxl {
+    margin-bottom: spacing.$spacing-xxlarge;
+  }
+}

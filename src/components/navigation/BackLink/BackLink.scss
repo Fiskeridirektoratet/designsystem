@@ -1,0 +1,31 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/fonts";
+
+.fdir-back-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  &__first-line,
+  &__second-line {
+    color: colors.$turquoise-dark;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &_back-text {
+    color: colors.$turquoise-dark;
+  }
+}
+
+@media (max-width: variables.$screen-md) {
+  .fdir-back-link {
+    &__first-line,
+    &__second-icon {
+      display: none;
+    }
+  }
+}

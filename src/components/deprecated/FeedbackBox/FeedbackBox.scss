@@ -1,0 +1,52 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/spacing";
+
+$icon-size: 1.375rem;
+
+.fdir-feedback-box-div {
+  background-color: colors.$red-light;
+  border-radius: spacing.$spacing-xsmall;
+  padding: spacing.$spacing-small;
+  color: colors.$blue;
+  box-shadow: colors.$box-shadow-modal;
+
+  &.sticky {
+    margin: 0;
+    position: fixed;
+    max-width: 700px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    margin: 0 spacing.$spacing-xsmall;
+  }
+
+  &__icon {
+    height: spacing.$spacing-medium;
+    width: spacing.$spacing-medium;
+  }
+
+  &__close-button {
+    height: auto;
+    margin: 0 0.25rem;
+
+    span {
+      border-radius: spacing.$spacing-xxsmall;
+      background-color: #ffffff;
+    }
+  }
+
+  &-error {
+    background-color: colors.$red-light;
+  }
+
+  &-success {
+    background-color: colors.$green-light;
+  }
+}

@@ -1,0 +1,62 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+@use "../../../styles/variables";
+
+.fdir-pagination {
+  &__page-sizes {
+    &--selected small {
+      border-bottom: 1px solid colors.$blue;
+    }
+  }
+
+  &__page-selection {
+    &.fdir-grid {
+      @media (max-width: variables.$max-screen-md) {
+        display: flex;
+      }
+    }
+  }
+
+  &__page-selection-button {
+    justify-content: center;
+    margin: 0;
+  }
+}
+
+button.fdir-pagination__page-sizes {
+  margin: 0.5rem;
+}
+
+.fdir-pagination-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  .fdir-secondary-button {
+    &--active {
+      border: 1px solid colors.$turquoise;
+      background: colors.$turquoise-bright;
+      color: colors.$blue-dark;
+    }
+  }
+}
+
+.fdir-pagination-buttons > .fdir-pagination-buttons--arrows {
+  display: flex;
+  padding: 0.5rem 0.75rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.fdir-pagination-buttons > .fdir-pagination-buttons--numbers {
+  display: flex;
+  padding: 0.5rem 0.75rem;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.fdir-pagination-buttons--numbers > .fdir-button-v1 {
+  gap: unset;
+  height: 2.5rem;
+}

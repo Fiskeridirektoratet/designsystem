@@ -1,0 +1,60 @@
+@use "../../colors";
+@use "../../variables";
+@use "../../mixins";
+
+.fdir-table-button-group--container {
+  display: flex;
+  gap: 0.5rem;
+  width: fit-content;
+}
+
+.fdir-data-table_button-column {
+  &.fdir-data-table_align-center-data {
+    .fdir-table-button-group--container {
+      margin: 0 auto;
+    }
+  }
+
+  &.fdir-data-table_align-right {
+    .fdir-table-button-group--container {
+      margin-left: auto;
+    }
+  }
+}
+
+tbody {
+  tr {
+    td.fdir-data-table_button-column {
+      &.fdir-data-table_cell {
+        padding: 0.5rem 0.75rem;
+      }
+    }
+  }
+}
+
+.fdir-compact-table__row-table {
+  tbody {
+    tr {
+      td.fdir-data-table_button-column {
+        &.fdir-data-table_cell {
+          padding: 0.5rem;
+          padding-left: 0;
+        }
+      }
+    }
+  }
+
+  .fdir-data-table_button-column {
+    &.fdir-data-table_align-center-data {
+      .fdir-table-button-group--container {
+        margin: 0;
+      }
+    }
+
+    &.fdir-data-table_align-right {
+      .fdir-table-button-group--container {
+        margin-left: 0;
+      }
+    }
+  }
+}

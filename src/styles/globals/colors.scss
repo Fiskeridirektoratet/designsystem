@@ -1,0 +1,26 @@
+@use "../mixins";
+@use "../colors";
+
+.fdir__white {
+  color: colors.$white;
+}
+
+.fdir__black {
+  color: colors.$blue-dark;
+}
+
+.fdir-color {
+  @include mixins.all-background-and-text-colors-with-contrast;
+}
+
+.fdir-gradient {
+  &--light {
+    background: colors.$gradient-light;
+    color: colors.$blue-dark;
+  }
+
+  &--dark {
+    background: colors.$gradient-dark;
+    color: colors.$white;
+  }
+}

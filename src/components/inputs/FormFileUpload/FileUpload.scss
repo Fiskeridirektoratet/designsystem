@@ -1,0 +1,129 @@
+@use "../../../styles/colors";
+@use "../../../styles/fonts";
+
+.fdir-upload {
+  // input container
+  &__input {
+    background: colors.$white;
+    border: 1px dashed colors.$blue-light;
+    box-sizing: border-box;
+    border-radius: 0.375rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    &:hover,
+    &:focus-within,
+    &.fileHover {
+      background-color: colors.$turquoise-barely;
+      border: 1px solid colors.$blue-80;
+
+      .fdir-upload__input-text-title {
+        color: colors.$ultramar-blue;
+      }
+    }
+
+    &:focus-within {
+      outline: 1px solid colors.$blue-80;
+      box-shadow:
+        0px 2px 4px 0px rgba(20, 64, 107, 0.32) inset,
+        0px 0px 8px 0px rgba(114, 140, 166, 0.4);
+    }
+
+    &-container {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      flex: 100% 1;
+      padding: 12px 16px;
+    }
+
+    &-filenames {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      column-gap: 1rem;
+      row-gap: 0.4rem;
+
+      span {
+        color: colors.$blue-light;
+        font-size: 0.7rem;
+        word-break: break-word;
+        padding-right: 2rem;
+      }
+    }
+
+    // file-input
+    &-file {
+      position: absolute;
+      width: 100%;
+      height: unset;
+      opacity: 0;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    input[type="file"] {
+      cursor: pointer;
+    }
+    input::file-selector-button {
+      cursor: pointer;
+    }
+
+    &-disabled {
+      opacity: 0.5;
+    }
+    input[type="file"][disabled] {
+      cursor: default;
+    }
+
+    &-text-title {
+      font-family: fonts.$font-family;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.5rem;
+
+      color: colors.$blue-80;
+      pointer-events: none;
+    }
+
+    // status indication
+    &-error {
+      border: 1px solid colors.$red;
+    }
+  }
+
+  // Icon
+  &__icon {
+    align-items: center;
+    pointer-events: none;
+    padding-left: 16px;
+    align-self: center;
+    height: 24px; // defaulted to 28px for some reason, resulting in the text not being centered
+  }
+
+  // upload button
+  &__upload {
+    &-btn {
+      background-color: colors.$white;
+      min-width: auto;
+      height: calc(100% - 2px);
+      border: 0;
+      margin: 1px;
+      &:hover {
+        background-color: colors.$blue-lightest;
+      }
+      &[disabled] {
+        background-color: colors.$white;
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
+.fdir-file-list-modal__content {
+  word-break: break-word;
+}

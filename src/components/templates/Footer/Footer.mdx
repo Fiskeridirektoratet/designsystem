@@ -1,0 +1,76 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FooterStories from "./Footer.stories.tsx";
+
+<Meta of={FooterStories} />
+
+# Footer
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Footer } from '@fiskeridirektoratet/fdir-react/templates';
+
+  <Footer
+    language="nb"
+    links={{
+      leftCol: [
+        {
+          label: {
+            nb: 'Driftsmeldinger',
+            nn: 'Driftsmeldingar'
+          },
+          href: 'https://www.fiskeridir.no/Om-oss/Driftsmeldinger'
+        },
+        {
+          label: {
+            nb: 'Meld fra om tekniske feil',
+            nn: 'Meld frå om tekniske feil'
+          },
+          href: 'https://dialog.fiskeridir.acossky.no/dialogue/FD-98'
+        }
+      ],
+      centerCol: [],
+      rightCol: [
+        {
+          label: {
+            nb: 'Kontakt Fiskeridirektoratet',
+            nn: 'Kontakt Fiskeridirektoratet'
+          },
+          href: 'https://www.fiskeridir.no/Om-oss/kontakt-oss'
+        },
+        {
+          label: {
+            nb: 'Slik håndterer vi personvern',
+            nn: 'Slik handterer vi personvern'
+          },
+          href: 'https://www.fiskeridir.no/Om-oss/Personvern'
+        },
+        {
+          label: {
+            nb: 'Tilgjengelighetserklæring',
+            nn: 'Tilgjengelegheitserklæring'
+          },
+          href: 'https://uustatus.no/nb/erklaringer/publisert/7fa650a7-8ca5-4d85-9a5c-1a7a9062b40d#',
+          external: true
+        }
+      ]
+    }}
+    type="desktop"
+    onLanguageChange={ (lang: string) => void}
+  />
+  ```
+  <Controls of={FooterStories.Default} />
+</details>
+
+<Canvas of={FooterStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=36453-4052&m=dev"
+/>

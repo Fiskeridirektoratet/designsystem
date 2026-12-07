@@ -1,0 +1,183 @@
+@use "../../../../../styles/colors";
+
+:root {
+  --fdir-header-height: 8.5rem;
+  --fdir-footer-height: 13.25rem;
+  --contentpage-header-height: 11.5625rem;
+  --padding-x: clamp(1rem, calc(0.743rem + 1.058vw), 1.25rem);
+}
+
+.root {
+  display: flex;
+  flex-direction: column-reverse;
+  width: calc(100% - 2 * var(--padding-x));
+  height: 100%;
+}
+
+.columnA,
+.columnB,
+.columnBEmpty {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 3rem var(--padding-x);
+  gap: 1rem;
+}
+
+.columnA {
+  padding-bottom: 10rem;
+}
+
+.columnB,
+.columnBEmpty {
+  background: colors.$gray-background;
+
+  &__header {
+    display: none;
+  }
+}
+
+.columnBEmpty {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .root {
+    position: relative;
+    flex-direction: row;
+    width: 100%;
+    min-height: calc(
+      100vh - var(--fdir-header-height) - var(--fdir-footer-height) -
+        var(--contentpage-header-height)
+    );
+    overflow-x: clip;
+    --padding-x: clamp(1.25rem, calc(-6.388rem + 13.58vw), 4rem);
+  }
+
+  .columnA {
+    width: clamp(37rem, calc(-10.635rem + 99.24vw), 45.1875rem);
+  }
+
+  .columnB {
+    position: absolute;
+    right: -24rem;
+    width: 32.5rem;
+    height: 100vh;
+    max-width: 32.5rem;
+    max-height: 100vh;
+    min-width: 0;
+    padding: 0;
+    margin-top: 1.25rem;
+    margin-right: 0;
+    box-shadow:
+      0 4px 12px #14406b29,
+      -4px 0 12px #14406b14;
+    border: 1px solid #d7d7d7;
+    border-radius: 8px 0 0;
+    cursor: pointer;
+    transition: right 0.3s ease-out;
+    overflow-y: auto;
+
+    &__header {
+      display: flex;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: none;
+      border: none;
+      border-bottom: 1px solid colors.$blue-20;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      gap: 1.25rem;
+    }
+
+    &__content {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+      padding-left: 4rem;
+      overflow-y: auto;
+
+      .columnB--expanded & {
+        padding-right: 4rem;
+      }
+    }
+
+    &--expanded {
+      right: 0;
+      max-width: none;
+    }
+
+    &--sticky {
+      position: fixed;
+      top: 0;
+      max-height: 100vh;
+    }
+  }
+
+  .columnBEmpty {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .root {
+    position: relative;
+    flex-grow: 1;
+    justify-content: center;
+    min-width: 100%;
+    min-height: calc(
+      100vh - var(--fdir-header-height) - var(--fdir-footer-height) -
+        var(--contentpage-header-height)
+    );
+    padding: 0;
+    flex-flow: row;
+    --padding-x: clamp(1.25rem, calc(-3.382rem + 9.649vw), 4rem);
+  }
+
+  .columnA {
+    max-width: 100%;
+    min-width: 15rem;
+    padding: 3rem var(--padding-x) 10rem 1.25rem;
+  }
+
+  .columnB,
+  .columnBEmpty {
+    max-width: 24.5rem;
+    padding: 3rem 1.25rem 10rem var(--padding-x);
+
+    &__header {
+      display: none;
+    }
+  }
+  .columnBEmpty {
+    display: block;
+  }
+}
+
+@media (min-width: 1260px) {
+  .root {
+    width: 76.5rem;
+    max-width: 76.5rem;
+    min-width: unset;
+    margin: 0 auto;
+  }
+  .columnA {
+    padding-left: 0;
+  }
+
+  .columnB {
+    max-width: 24.5rem;
+    padding-right: 0;
+
+    &::after {
+      position: absolute;
+      top: 0;
+      right: max(-6.75rem, 38.25rem - 50vw);
+      bottom: 0;
+      z-index: -1;
+      width: 6.75rem;
+      background-color: #f0f3f5;
+      content: "";
+    }
+  }
+}

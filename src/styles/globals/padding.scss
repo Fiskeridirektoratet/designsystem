@@ -1,0 +1,34 @@
+@use "../spacing";
+
+// vertical padding
+.v-pad {
+  &-xs {
+    padding-top: spacing.$spacing-xsmall;
+    padding-bottom: spacing.$spacing-xsmall;
+  }
+
+  &-s {
+    padding-top: spacing.$spacing-small;
+    padding-bottom: spacing.$spacing-small;
+  }
+
+  &-m {
+    padding-top: spacing.$spacing-medium;
+    padding-bottom: spacing.$spacing-medium;
+  }
+
+  &-l {
+    padding-top: spacing.$spacing-large;
+    padding-bottom: spacing.$spacing-large;
+  }
+
+  &-xl {
+    padding-top: spacing.$spacing-xlarge;
+    padding-bottom: spacing.$spacing-xlarge;
+  }
+
+  &-xxl {
+    padding-top: spacing.$spacing-xxlarge;
+    padding-bottom: spacing.$spacing-xxlarge;
+  }
+}

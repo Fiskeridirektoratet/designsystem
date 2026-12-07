@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { ErrorCardV1 } from "./ErrorCardV1.tsx";
+import * as ErrorCardV1Stories from "./ErrorCardV1.stories";
+
+<Meta of={ErrorCardV1Stories} />
+
+# ErrorCardV1
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+
+  import { ErrorCardV1 } from '@fiskeridirektoratet/fdir-react/layout';
+
+  <ErrorCardV1
+    locale="nb"
+    onClick={() => {
+    }}
+  />
+  ```
+<Controls of={ErrorCardV1Stories.Default} />
+</details>
+
+<Canvas of={ErrorCardV1Stories.Default} />
+
+## Skisse og dokumentasjon
+<iframe
+style={{
+  border: "none",
+  width: "100%",
+  height: 400
+}}
+src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FHPZsR4XFiFoVdJZw9NL3PKxo%2FFdir.-Designsystem%3Fnode-id%3D45091-23747%26m%3Ddev"
+/>
+
+```

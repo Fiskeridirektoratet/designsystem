@@ -1,0 +1,267 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/mixins";
+
+.fdir-secondary-button-group--container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.fdir-secondary-button-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: flex-start;
+  box-sizing: border-box;
+
+  .fdir-button-v1 + .fdir-button-v1,
+  .fdir-secondary-button + .fdir-secondary-button {
+    margin-top: -1px;
+  }
+
+  .fdir-secondary-button,
+  .fdir-button-v1 {
+    border-radius: 0;
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.75rem;
+
+    &:focus {
+      outline: none;
+      z-index: 3;
+    }
+
+    &:first-child {
+      border-radius: 0.375rem 0.375rem 0 0;
+      &:hover {
+        z-index: 10;
+      }
+    }
+
+    &:last-child {
+      border-radius: 0 0 0.375rem 0.375rem;
+    }
+
+    &--light {
+      &:focus {
+        border: 1px solid colors.$blue-40;
+        z-index: 1;
+      }
+
+      &:active {
+        border: 1px solid colors.$turquoise;
+        background: colors.$turquoise-bright;
+      }
+
+      & + .fdir-button-v1:hover,
+      & + .fdir-secondary-button:hover {
+        border-top: 1px solid colors.$blue-80;
+      }
+    }
+
+    &:only-child {
+      border-radius: 0.375rem;
+    }
+
+    &--ghost {
+      &.fdir-button-v1--light,
+      &.fdir-secondary-button--light {
+        border-left: 1px solid colors.$blue-20;
+        border-right: 1px solid colors.$blue-20;
+
+        &:first-child {
+          border-top: 1px solid colors.$blue-20;
+
+          &:hover {
+            border-top: 1px solid colors.$blue-80;
+          }
+
+          &.fdir-button-v1--active,
+          &.fdir-secondary-button--active {
+            border: 1px solid transparent;
+          }
+        }
+
+        &:last-child {
+          border-bottom: 1px solid colors.$blue-20;
+
+          &:hover {
+            border-bottom: 1px solid colors.$blue-80;
+          }
+        }
+
+        &.fdir-button-v1--active,
+        &.fdir-secondary-button--active {
+          border: 1px solid transparent;
+          background: colors.$blue-lightest;
+          color: colors.$blue-dark;
+        }
+
+        & + .fdir-button-v1--active,
+        & + .fdir-secondary-button--active {
+          &:hover {
+            border: 1px solid transparent;
+          }
+        }
+      }
+      &.fdir-secondary-button--dark,
+      &.fdir-button-v1--dark {
+        border: 1px solid colors.$turquoise;
+        border-bottom: 1px solid transparent;
+        border-top: 1px solid transparent;
+
+        &:active {
+          color: colors.$white;
+        }
+
+        &:first-child {
+          border-top: 1px solid colors.$turquoise;
+        }
+
+        &:last-child {
+          border-bottom: 1px solid colors.$turquoise;
+        }
+        & + .fdir-secondary-button--active,
+        & + .fdir-button-v1--dark {
+          border-bottom: 1px solid colors.$turquoise;
+        }
+      }
+    }
+
+    &:hover {
+      border: 1px solid colors.$blue-80;
+      background: colors.$turquoise-barely;
+      z-index: 2;
+    }
+
+    &--active {
+      border: 1px solid colors.$turquoise;
+      background: colors.$turquoise-bright;
+      z-index: 1;
+      color: colors.$blue-dark;
+
+      & + .fdir-secondary-button,
+      & + .fdir-secondary-button[disabled],
+      & + .fdir-button-v1,
+      & + .fdir-button-v1[disabled] {
+        border-top: 1px solid transparent;
+      }
+
+      &:first-child {
+        border-top: 1px solid colors.$turquoise;
+      }
+
+      &:last-child {
+        border-bottom: 1px solid colors.$turquoise;
+      }
+
+      &:hover {
+        border-top: 1px solid colors.$blue-80;
+      }
+    }
+
+    &:disabled {
+      border: 1px solid colors.$blue-20;
+      opacity: 0.24;
+      background: colors.$white;
+      color: colors.$blue;
+    }
+
+    &--dark {
+      color: colors.$white;
+
+      &:hover {
+        background: colors.$blue-dark;
+        border: 1px solid colors.$turquoise-lighter;
+      }
+
+      &:focus {
+        border: 1px solid colors.$white;
+      }
+
+      &:active {
+        background: colors.$turquoise-dark;
+        border: 1px solid colors.$turquoise;
+      }
+
+      &:disabled {
+        background: colors.$blue-dark;
+        color: colors.$blue-40;
+      }
+
+      &.fdir-secondary-button--active,
+      &.fdir-button-v1--active {
+        background: colors.$turquoise-dark;
+        border: 1px solid colors.$turquoise;
+      }
+    }
+
+    &--negative {
+      border: 1px solid colors.$red;
+      &.fdir-secondary-button--dark {
+        &:hover {
+          border: 1px solid colors.$red-mid;
+          background: #600;
+        }
+
+        &:focus {
+          border: 1px solid colors.$red-mid;
+          background: #600;
+          box-shadow: 0 0 4px 0 rgba(250, 199, 199, 0.8);
+        }
+
+        &:disabled {
+          background: #ffebeb;
+          color: colors.$blue-40;
+        }
+      }
+
+      &.fdir-secondary-button--light,
+      &.fdir-button-v1--light {
+        &:active {
+          background: colors.$white;
+        }
+
+        &:hover {
+          border: 1px solid colors.$red;
+          background: colors.$red-barely;
+        }
+
+        &:focus {
+          border: 1px solid colors.$red-mid;
+          box-shadow: 0 0 4px 0 rgba(204, 0, 0, 0.48);
+        }
+
+        & + .fdir-secondary-button[disabled],
+        & + .fdir-button-v1[disabled] {
+          border-top: 1px solid colors.$red-mid;
+        }
+
+        & + .fdir-secondary-button:hover,
+        & + .fdir-button-v1:hover {
+          border-top: 1px solid colors.$red;
+        }
+
+        &:disabled {
+          border: 1px solid #ffe0e0;
+          background: colors.$white;
+        }
+      }
+    }
+  }
+
+  &--negative {
+    .fdir-secondary-button,
+    .fdir-button-v1 {
+      width: 100%;
+      height: auto;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0.75rem;
+    }
+  }
+}

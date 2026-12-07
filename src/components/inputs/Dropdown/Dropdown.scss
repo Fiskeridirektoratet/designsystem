@@ -1,0 +1,177 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+@use "../../../styles/fonts";
+
+.fdir-dd {
+  &__input-hidden {
+    display: none;
+  }
+
+  &__wrapper {
+    font-family: fonts.$font-family;
+    font-size: 1rem;
+    font-style: normal;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  &__header {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+    font-weight: normal;
+    margin: 0;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+    background-color: colors.$white;
+    border: 1px solid colors.$border-default;
+    padding: 0 spacing.$spacing-small;
+    cursor: pointer;
+    color: colors.$blue-dark;
+    border-radius: 0.375rem;
+    height: 3rem;
+    box-shadow: 0px 2px 4px 0px rgba(114, 140, 166, 0.24) inset;
+
+    &:hover:not(&--disabled) {
+      border-color: colors.$blue-80;
+      background: colors.$turquoise-barely;
+    }
+
+    &:focus {
+      background: colors.$turquoise-barely;
+      border-color: colors.$blue-80;
+      outline: 1px solid colors.$blue-80;
+
+      .fdir-dd__header__title {
+        color: colors.$blue-dark;
+      }
+    }
+
+    &__title--no-selection {
+      color: colors.$blue-80;
+    }
+
+    &:has(&__title--selected) {
+      box-shadow: unset;
+    }
+
+    &__title--selected {
+      font-weight: 600;
+      box-shadow: unset;
+    }
+
+    &__title--no-selection,
+    &__title {
+      padding-top: 0.1rem;
+      font-family: fonts.$font-family;
+    }
+
+    &--disabled {
+      background-color: colors.$gray-subtle;
+      color: colors.$gray-40;
+      opacity: 0.6;
+      border: 1px solid colors.$blue-even-lighter;
+      cursor: not-allowed;
+      box-shadow: unset;
+
+      svg {
+        color: colors.$gray-40;
+      }
+    }
+
+    &--open &__icon {
+      transform: rotateX(180deg);
+    }
+
+    &--open {
+      border-color: colors.$turquoise;
+      outline: none;
+      background-color: colors.$turquoise-white;
+      color: colors.$blue-dark;
+      box-shadow: 0px 0px 8px 0px rgba(18, 174, 180, 0.24);
+    }
+
+    &::-moz-focus-inner {
+      border: 0;
+    }
+
+    &--error:not(:hover) {
+      box-shadow: 0px 2px 4px 0px rgba(204, 0, 0, 0.24) inset;
+    }
+
+    &--error,
+    &--error:focus,
+    &--error &__title {
+      border-color: colors.$red;
+    }
+  }
+
+  &__list {
+    position: absolute;
+    right: 0;
+    box-sizing: border-box;
+    width: 100%;
+    z-index: 10;
+    display: none;
+    margin-top: spacing.$spacing-xxsmall;
+    list-style: none;
+    background-color: colors.$white;
+    border: 1px solid colors.$blue-20;
+    padding: spacing.$spacing-small;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.16);
+    max-height: 15rem;
+    overflow-y: auto;
+    border-radius: 0.5rem;
+
+    &:focus {
+      outline: none;
+    }
+
+    &--open {
+      display: block;
+    }
+
+    &__item {
+      font-weight: 400;
+      width: auto;
+      cursor: pointer;
+      border: 1px solid transparent;
+      list-style: none;
+      line-height: spacing.$spacing-medium;
+      padding: spacing.$spacing-xsmall spacing.$spacing-small;
+      border-radius: 0.25rem;
+
+      &:not(:last-child) {
+        margin-bottom: spacing.$spacing-xxsmall;
+      }
+
+      &.fdir--selected,
+      &.fdir--selected:hover,
+      &.fdir--selected.fdir--focused,
+      &.fdir--selected:focus {
+        font-weight: 600;
+        background-color: colors.$turquoise-bright;
+        border: 1px solid colors.$turquoise-lighter;
+      }
+
+      &:hover {
+        background-color: colors.$gray-background;
+        border: 1px solid colors.$blue-20;
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+      &.fdir--focused,
+      &:focus-visible {
+        border: 1px solid colors.$blue-80;
+        box-shadow: 0px 0px 8px rgba(114, 140, 166, 0.64);
+        outline: none;
+      }
+    }
+  }
+}

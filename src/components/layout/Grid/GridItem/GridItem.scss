@@ -1,0 +1,170 @@
+@use "../../../../styles/mixins";
+@use "../../../../styles/variables";
+
+.fdir-grid-item {
+  @include mixins.typography-margins;
+
+  & {
+    display: flex;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  & + & {
+    margin-top: 1.5rem;
+  }
+
+  > * {
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  &--remove-when-empty:empty {
+    display: none;
+  }
+
+  &--justify-start {
+    justify-self: flex-start;
+  }
+  &--justify-end {
+    justify-self: flex-end;
+  }
+  &--justify-center {
+    justify-self: center;
+  }
+  &--justify-stretch {
+    justify-self: stretch;
+  }
+
+  &--justify-mobile {
+    @include mixins.max-media(variables.$max-screen-md) {
+      &-start {
+        justify-self: flex-start;
+      }
+      &-end {
+        justify-self: flex-end;
+      }
+      &-center {
+        justify-self: center;
+      }
+      &-stretch {
+        justify-self: stretch;
+      }
+    }
+  }
+
+  &--align-start {
+    align-self: flex-start;
+  }
+  &--align-end {
+    align-self: flex-end;
+  }
+  &--align-center {
+    align-self: center;
+  }
+  &--align-stretch {
+    align-self: stretch;
+  }
+
+  &--hidden-on-mobile {
+    @include mixins.max-media(variables.$max-screen-md) {
+      display: none;
+    }
+  }
+
+  &--horizontally-centered {
+    justify-content: center;
+
+    .fdir-grid-item__fluid-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &--vertically-centered {
+    align-items: center;
+
+    .fdir-grid-item__fluid-wrapper {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  @supports (display: grid) {
+    flex-basis: auto;
+
+    & + & {
+      margin-top: 0;
+    }
+
+    @for $i from 1 through 4 {
+      &--sm-col-span-#{$i} {
+        grid-column-start: span $i;
+      }
+
+      &--sm-col-start-#{$i} {
+        grid-column-start: $i;
+      }
+
+      @for $j from 1 through 4 {
+        &--sm-col-start-#{$i}-span-#{$j} {
+          grid-column: $i / span $j;
+        }
+      }
+    }
+
+    @include mixins.media(variables.$screen-md) {
+      @for $i from 1 through 12 {
+        &--md-col-span-#{$i} {
+          grid-column-start: span $i;
+        }
+
+        &--md-col-start-#{$i} {
+          grid-column-start: $i;
+        }
+
+        @for $j from 1 through 12 {
+          &--md-col-start-#{$i}-span-#{$j} {
+            grid-column: $i / span $j;
+          }
+        }
+      }
+    }
+
+    @include mixins.media(variables.$screen-lg) {
+      @for $i from 1 through 12 {
+        &--lg-col-span-#{$i} {
+          grid-column-start: span $i;
+        }
+
+        &--lg-col-start-#{$i} {
+          grid-column-start: $i;
+        }
+
+        @for $j from 1 through 12 {
+          &--lg-col-start-#{$i}-span-#{$j} {
+            grid-column: $i / span $j;
+          }
+        }
+      }
+    }
+
+    @for $i from 1 through 4 {
+      &--sm-row-span-#{$i} {
+        grid-row-start: span $i;
+      }
+
+      @include mixins.media(variables.$screen-md) {
+        &--md-row-span-#{$i} {
+          grid-row-start: span $i;
+        }
+      }
+
+      @include mixins.media(variables.$screen-lg) {
+        &--lg-row-span-#{$i} {
+          grid-row-start: span $i;
+        }
+      }
+    }
+  }
+}

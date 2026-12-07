@@ -1,0 +1,14 @@
+allowBuilds:
+  '@danmarshall/deckgl-typings': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@vaadin/vaadin-usage-statistics': true
+  esbuild: true
+  unrs-resolver: true
+
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  - "@digdir/designsystemet-css"
+  - "@digdir/designsystemet-react"
+  - "@digdir/designsystemet-web"
+  - "@digdir/designsystemet-types"

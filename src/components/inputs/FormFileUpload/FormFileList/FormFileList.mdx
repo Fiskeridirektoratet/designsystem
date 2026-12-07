@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FormFileListStories from "./FormFileList.stories.tsx";
+
+<Meta of={FormFileListStories} />
+
+# FormFileList
+
+<details>
+  <summary>Bruk og props</summary>
+
+  ```tsx
+  import { useState } from "react";
+  import {
+    FormFilesList,
+    type FileReference,
+  } from "@fiskeridirektoratet/fdir-react/inputs";
+
+  const initialFiles: FileReference[] = [
+    {
+      originalname: "dokument.pdf",
+      versionId: "document-id",
+      size: 1200,
+    },
+  ];
+
+  export function Example() {
+    const [files, setFiles] = useState(initialFiles);
+
+    const deleteFile = (file: FileReference) => {
+      const updatedFiles = files.filter(
+        (item) => item.versionId !== file.versionId,
+      );
+
+      setFiles(updatedFiles);
+      return updatedFiles;
+    };
+
+    return (
+      <FormFilesList
+        name="files"
+        filesData={files}
+        progress={[]}
+        deleteWithoutConfirmation={false}
+        getFileDownloadUrl={() => "/files/dokument.pdf"}
+        deleteFile={deleteFile}
+        updateState={(_, updatedFiles) => setFiles(updatedFiles)}
+        deleteProgress={() => {}}
+      />
+    );
+  }
+  ```
+
+  <Controls of={FormFileListStories.Default} />
+</details>
+
+<Canvas of={FormFileListStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35996-2660&m=dev"
+/>

@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { Grid } from "./Grid.tsx";
+import * as GridStories from "./Grid.stories";
+
+<Meta of={GridStories} />
+
+# Grid
+
+<details>
+  <summary>Bruk og props</summary>
+
+  ```tsx
+  import { Grid } from '@fiskeridirektoratet/fdir-react/layout';
+
+  <div style={{ backgroundColor: "#14406b" }}>
+    <Grid>
+      <GridItem colSpan={4}>
+        <div style={{ backgroundColor: "#a0dfe1", height: "1.5aarem", padding: "5px" }}>Item 1</div>;
+      </GridItem>
+      <GridItem colSpan={4}>
+        <div style={{ backgroundColor: "#a0dfe1", height: "1.5aarem", padding: "5px" }}>Item 2</div>;
+      </GridItem>
+
+      <GridItem colSpan={12} justifySelf="end" justifySelfMobile="start">
+        <SomeContent text="justify:start on mobile, end on desktop." />
+      </GridItem>
+
+      <GridItem colSpan={2} alignSelf="start">
+        <div style={{ backgroundColor: "#a0dfe1", height: "1.5aarem", padding: "5px" }}>High item makes the row tall</div>;
+      </GridItem>
+    </Grid>
+  </div>
+  ```
+  <Controls of={GridStories.Default}/>
+</details>
+
+<Canvas of={GridStories.Default} />

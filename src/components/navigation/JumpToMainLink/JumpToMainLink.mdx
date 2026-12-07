@@ -1,0 +1,32 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as JumpToMainLinkStories from "./JumpToMainLink.stories.tsx";
+
+<Meta of={JumpToMainLinkStories} />
+
+# JumpToMainLink
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { JumpToMainLink } from '@fiskeridirektoratet/fdir-react/navigation';
+
+  <JumpToMainLink
+    mainContentId="main-content"
+    language="nb"
+  />
+  ```
+  <Controls of={JumpToMainLinkStories.Default} />
+</details>
+
+<Canvas of={JumpToMainLinkStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=19726-10000&m=dev"
+/>

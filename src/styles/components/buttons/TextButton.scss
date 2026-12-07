@@ -1,0 +1,216 @@
+@use "../../colors";
+@use "../../variables";
+@use "../../mixins";
+@use "Button";
+
+.fdir-text-button {
+  font-family: variables.$sans-serif;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  outline: none;
+  margin: 0.5rem 1rem;
+  background-color: transparent !important;
+  color: colors.$blue;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-decoration-color: transparent;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  padding: 0;
+  height: 29px;
+
+  &--iconBox {
+    margin: 0.5rem;
+
+    .fdir-text-button__icon {
+      background-color: #fff;
+      min-height: 24px;
+      min-width: 24px;
+      left: 50px;
+      top: 3px;
+      border-radius: 4px;
+
+      svg {
+        height: 16px;
+        width: 16px;
+      }
+    }
+  }
+
+  &__label {
+    @include mixins.button-typography;
+  }
+
+  &--full-width {
+    margin: 0;
+    width: 100%;
+  }
+
+  &--turquoise {
+    color: colors.$turquoise-dark;
+  }
+
+  &:not([disabled]) {
+    cursor: pointer;
+  }
+
+  &:hover {
+    text-decoration: none;
+    text-decoration-color: transparent;
+  }
+
+  &:hover:not(.fdir-text-button--underline) {
+    color: colors.$turquoise-dark;
+  }
+
+  &--has-icon {
+    &.fdir-text-button--has-label {
+      &.fdir-text-button {
+        &--icon-left {
+          padding-left: 0;
+        }
+
+        &--icon-right {
+          padding-right: 0;
+        }
+      }
+    }
+  }
+
+  &--has-label {
+    &.fdir-text-button {
+      &--icon-left {
+        &.fdir-text-button--icon-is-extra-padded {
+          .fdir-text-button__icon {
+            margin-right: 1rem;
+          }
+        }
+
+        .fdir-text-button__icon {
+          margin-right: 0.5rem;
+        }
+      }
+
+      &--icon-right {
+        &.fdir-text-button--icon-is-extra-padded {
+          .fdir-text-button__icon {
+            margin-left: 1rem;
+          }
+        }
+
+        .fdir-text-button__icon {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1.1rem;
+
+    &--turquoise {
+      svg {
+        path {
+          fill: colors.$turquoise-dark;
+        }
+      }
+    }
+  }
+
+  &__content {
+    align-items: center;
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  &--label-is-animating {
+    .fdir-text-button__label {
+      transition: transform 0.2s ease-in-out;
+    }
+
+    &:hover {
+      &.fdir-text-button {
+        &--icon-left {
+          .fdir-text-button__label {
+            transform: translateX(0.5rem);
+          }
+        }
+
+        &--icon-right {
+          .fdir-text-button__label {
+            transform: translateX(-0.5rem);
+          }
+        }
+      }
+    }
+  }
+
+  &--icon {
+    &-left .fdir-text-button__content {
+      flex-direction: row;
+    }
+
+    &-right .fdir-text-button__content {
+      flex-direction: row-reverse;
+    }
+
+    &-is-animating {
+      .fdir-text-button__icon {
+        transition: transform 0.2s ease-in-out;
+      }
+
+      &:hover {
+        &.fdir-text-button {
+          &--icon-left {
+            .fdir-text-button__icon {
+              transform: translateX(-0.5rem);
+            }
+          }
+
+          &--icon-right {
+            .fdir-text-button__icon {
+              transform: translateX(0.75rem);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &--underline {
+    padding-left: 0;
+    padding-right: 0;
+
+    .fdir-text-button__content {
+      border-bottom: Button.$border-width solid colors.$turquoise-lighter;
+      margin-bottom: Button.$border-width * -1;
+    }
+  }
+
+  &--no-margin {
+    margin: 0;
+  }
+}
+
+// debug mode
+.fdir-text-button_missing-content {
+  background-color: colors.$red;
+  color: colors.$white;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  > .fdir-text-button {
+    margin-left: 0.5rem;
+  }
+}

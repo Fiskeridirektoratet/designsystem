@@ -1,0 +1,24 @@
+@use "../../../styles/spacing";
+@use "../../../styles/colors";
+
+.fdir-consent {
+  border-radius: 12px;
+  border: 1px solid colors.$blue-20;
+  background: colors.$white;
+  padding: spacing.$spacing-smaller spacing.$spacing-small spacing.$spacing-small
+    spacing.$spacing-small;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  &-description {
+    font-size: 14px;
+    color: #04294d;
+    line-height: 170%; /* 23.8px */
+    margin-bottom: 0.75rem;
+  }
+
+  &--error {
+    border: 1px solid colors.$red;
+  }
+}

@@ -1,0 +1,12 @@
+@use "../../../../../styles/colors";
+@use "../../../../../styles/variables";
+
+.fdir-header-internal__logo-container {
+  grid-area: logo;
+
+  svg {
+    display: block;
+    width: 1.5625rem;
+    height: 2.5rem;
+  }
+}

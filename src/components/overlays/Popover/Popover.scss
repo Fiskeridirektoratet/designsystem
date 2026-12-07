@@ -1,0 +1,19 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+
+.fdir-popover {
+  &__container {
+    position: relative;
+    z-index: 10;
+  }
+
+  &__content {
+    position: absolute;
+    padding: spacing.$spacing-small;
+    border: 1px solid colors.$blue-20;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.16);
+    border-radius: 8px;
+    background-color: colors.$white;
+  }
+}

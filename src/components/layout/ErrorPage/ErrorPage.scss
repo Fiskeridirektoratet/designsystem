@@ -1,0 +1,60 @@
+.fdir-error-page {
+  display: flex;
+  max-width: 76.5rem;
+  padding-top: 5rem;
+  padding-bottom: 10rem;
+  margin: auto;
+
+  &--notFound {
+    padding-top: 0;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    align-items: center;
+  }
+
+  &__icon {
+    padding-bottom: 2.5rem;
+    &--generic {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+    }
+    &--forbidden {
+      width: 100%;
+      max-width: 445px;
+      height: auto;
+    }
+    &--notFound {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+    }
+    &--empty {
+      width: 100%;
+      max-width: 445px;
+      height: auto;
+    }
+  }
+
+  &__title {
+    max-width: 60rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    max-width: 44rem;
+    width: 100%;
+  }
+}

@@ -1,0 +1,413 @@
+@use "../../styles/colors";
+@use "../../styles/fonts";
+@use "../../styles/spacing";
+
+.fdir-text {
+  &-field {
+    background-color: white;
+    font-family: fonts.$font-family;
+    box-shadow: 0 2px 4px 0 rgba(114, 140, 166, 0.24) inset;
+    border: 1px solid colors.$blue-40;
+    border-radius: 0.375rem;
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    position: relative;
+
+    input {
+      color: colors.$blue-dark;
+
+      &::-webkit-search-cancel-button {
+        cursor: pointer;
+      }
+    }
+
+    &.fullWidth {
+      width: 100%;
+    }
+
+    // Element States
+    &:hover {
+      box-shadow: 0 2px 4px 0 rgba(20, 64, 107, 0.24) inset;
+      border: 1px solid colors.$blue-80;
+      background: var(--turquoise-barely-turquoise, #f5ffff);
+    }
+
+    &:active:not(&.field-disabled):not(&.error),
+    &:focus-within {
+      border: 1px solid colors.$turquoise-light;
+      background: var(--turquoise-barely-turquoise, #f5ffff);
+      box-shadow:
+        0 0 8px 0 rgba(18, 174, 180, 0.24),
+        0 2px 4px 0 rgba(113, 206, 210, 0.48) inset;
+    }
+
+    // Element disabled status
+    &.field-disabled {
+      border: 1px solid colors.$blue-20;
+      background: colors.$gray-subtle;
+      box-shadow: none;
+    }
+
+    // Element error status
+    &.error {
+      border-color: colors.$red;
+      box-shadow: inset 0px 1px 4px rgb(204, 0, 0, 0.2);
+      background-color: colors.$white;
+      outline-color: colors.$red;
+    }
+  }
+
+  &-root {
+    border: 0;
+    background-color: transparent;
+    font-weight: 400;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    line-height: 1.5rem;
+    color: inherit;
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: colors.$blue-80;
+    }
+
+    &:disabled {
+      color: colors.$blue-80;
+      -webkit-text-fill-color: colors.$blue-80; /* for Safari */
+    }
+  }
+
+  &-area {
+    margin: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    resize: none;
+    font-family: inherit;
+
+    &-resizable {
+      margin-bottom: 0.2rem;
+      margin-right: 0.2rem;
+      min-height: 8.5rem;
+      resize: vertical;
+      overflow: hidden;
+      width: 100%;
+      padding-bottom: 2.5rem;
+    }
+
+    // Make space for the error icon
+    &.error {
+      padding-right: 2.5rem;
+    }
+  }
+
+  &-character-count {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.5rem;
+    color: colors.$blue-80;
+    font-size: 0.88rem;
+  }
+
+  &-unit {
+    display: inline-flex;
+    align-items: center;
+
+    &.start {
+      padding-left: 1rem;
+    }
+
+    &.end {
+      padding-right: 1rem;
+    }
+  }
+
+  &-icon {
+    padding-right: 1rem;
+    display: inline-flex;
+    align-items: center;
+
+    &-attention {
+      path {
+        fill: colors.$red;
+      }
+    }
+
+    &-text-field {
+      pointer-events: none;
+    }
+
+    // Handles case when input has an error AND is multiline
+    .error .fdir-text-area ~ & {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+    }
+  }
+
+  &-start-adornment {
+    padding-top: 0.25rem;
+    padding-left: 0.88rem;
+    align-self: center;
+  }
+
+  &-label {
+    &-required::after {
+      content: "Valgfritt";
+      background-color: colors.$purple-background;
+      border-radius: 0.25rem;
+      padding-left: spacing.$spacing-xsmall;
+      padding-right: spacing.$spacing-xsmall;
+      font-weight: 400;
+      html[lang="nn"] & {
+        content: "Valfritt";
+      }
+    }
+  }
+}
+
+.fdir-text-wrapper {
+  &-title {
+    font-weight: 600;
+    color: colors.$label;
+    padding: 0 0 0.25rem 0.25rem;
+  }
+}
+
+// Search button
+.fdir-button.search__button {
+  border-radius: 0 4px 4px 0;
+}
+
+.fdir-file-list-item {
+  border: 1px solid colors.$blue-20;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+  background-color: colors.$white;
+
+  &.deletable &__header a {
+    border-radius: 0.3125rem 0 0 0;
+  }
+  &.error {
+    border: none;
+
+    .fdir-file-list-item__header-title {
+      border: 1px solid colors.$blue-20;
+      border-bottom: none;
+      border-radius: 0.3125rem 0.3125rem 0 0;
+    }
+
+    .fdir-file-list-item-progress {
+      border: 1px solid colors.$red-mid;
+      border-radius: 0 0 0.3125rem 0.3125rem;
+      padding: 0.5rem 1rem;
+
+      font-size: 0.875rem;
+      color: colors.$red;
+
+      display: flex;
+      justify-content: space-between;
+
+      svg path {
+        fill: colors.$red;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+
+    &-title {
+      flex: 1;
+      display: block;
+      overflow: hidden;
+      text-decoration: none;
+      color: colors.$blue-dark;
+      padding: 0.75rem 1rem;
+
+      max-width: 100%;
+      line-height: 1.5rem;
+
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      @at-root {
+        a#{&}:hover,
+        a#{&}:focus-visible {
+          background-color: colors.$turquoise-bright;
+          border: 1px solid #436689;
+          margin: -1px;
+          z-index: 2;
+        }
+
+        a#{&}:focus-visible {
+          outline: none;
+          border: 2px solid #a1b4c4;
+          margin: -2px;
+          box-shadow: 0 0 4px 0 rgba(20, 64, 107, 0.4);
+        }
+      }
+    }
+
+    & > div > button {
+      margin: 0;
+      padding: 0;
+      align-self: stretch;
+      height: 100%;
+      border-radius: 0 0.3125rem 0 0;
+      border: 1px solid transparent;
+      min-width: 3rem;
+      min-height: 3rem;
+      z-index: 1;
+
+      &:hover,
+      &:focus-visible {
+        border: 1px solid #c00;
+        background-color: #ffebeb !important;
+        margin: -1px;
+
+        min-width: calc(3rem + 2px);
+        min-height: calc(3rem + 2px);
+
+        svg path {
+          fill: colors.$red;
+        }
+      }
+    }
+  }
+
+  &-progress {
+    padding: 0.5rem 1.12rem 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-top: 1px solid colors.$blue-20;
+    color: #436689;
+
+    p {
+      margin: 0;
+      line-height: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    &-size {
+      flex: 4;
+      display: flex;
+      padding-right: 1rem;
+      height: 1.5rem;
+      white-space: nowrap;
+
+      &-spacer {
+        flex: 0;
+        transition: flex 300ms linear 300ms;
+      }
+    }
+
+    .completed &-size-spacer {
+      flex: 1;
+    }
+
+    &-bar {
+      position: relative;
+      flex: 12;
+      background-color: colors.$gray-background;
+      height: 0.5rem;
+      overflow: hidden;
+      border-radius: 0.25rem;
+      margin-right: 0;
+      transition:
+        margin-right 300ms linear 400ms,
+        flex 300ms linear 300ms;
+    }
+
+    &-percent {
+      flex: 3;
+      text-align: right;
+    }
+
+    &-done svg {
+      margin-bottom: -0.38rem;
+    }
+
+    &-done svg {
+      border-color: red;
+    }
+
+    &-bar div {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #008000;
+      border-radius: 0 0.25rem 0.25rem 0;
+      opacity: 1;
+      transition: opacity 100ms linear 700ms;
+    }
+
+    .completed &-bar {
+      flex: 0.25;
+      background-color: #00000000;
+      margin-right: 0.25rem;
+    }
+
+    .completed &-bar div {
+      opacity: 0;
+    }
+
+    &-done-displacer,
+    &-size {
+      transition: flex 500ms ease-in 300ms;
+    }
+
+    &-done-displacer {
+      flex: 0;
+    }
+
+    .completed &-done-displacer {
+      flex: 12;
+    }
+
+    &-done-msg {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 500ms linear 400ms;
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      bottom: 0;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .completed &-done-msg,
+    .completed &-done-check {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    &-done-check {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 1.05rem; // this looks more centered relative to the X-button because of different balance the icons
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      transition: opacity 400ms linear 600ms;
+
+      svg path {
+        stroke: colors.$green;
+      }
+    }
+  }
+}

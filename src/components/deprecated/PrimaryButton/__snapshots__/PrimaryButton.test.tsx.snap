@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Render Call-to-action variant 1`] = `
+<div>
+  <button
+    aria-label="cta"
+    class="fdir-button fdir-button--primary"
+    id="cta-btn"
+    type="button"
+  >
+    <span
+      class="fdir-button__label"
+    >
+      CTA Button
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Renders without crashing 1`] = `
+<div>
+  <button
+    aria-label="test"
+    class="fdir-button fdir-button--primary"
+    id="test-btn"
+    type="button"
+  >
+    <span
+      class="fdir-button__label"
+    >
+      Default Variant Button
+    </span>
+  </button>
+</div>
+`;

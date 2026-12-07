@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import * as QuickFilterV1Stories from "./QuickFilterV1.stories.tsx";
+
+<Meta of={QuickFilterV1Stories} />
+
+# QuickFilterV1
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { QuickFilterV1 } from '@fiskeridirektoratet/fdir-react/inputs';
+
+<QuickFilterV1 label="Alle arkiverte saker">
+  <ButtonV1 label="Akvakultursøknader" />
+  <ButtonV1 label="Biomasserapporter" />
+  <ButtonV1 label="Miljørapporter" />
+  <ButtonV1 label="Prisoppgaver" />
+  <ButtonV1 label="Rømmingsmeldinger" />
+  <ButtonV1 label="Kvotesamarbeid" />
+</QuickFilterV1>
+```
+
+Med kollapsbare kategorier
+
+```tsx
+<QuickFilterV1 label="Alle arkiverte saker">
+  <CollectionCategory label="Akvakultur">
+    <ButtonV1 label="Akvakultursøknader" />
+    <ButtonV1 label="Driftsplansøknad" />
+    <ButtonV1 label="Noe annet" />
+    <ButtonV1 isActive label="noe mer" />
+  </CollectionCategory>
+  <CollectionCategory label="Yrkesfiske">
+    <ButtonV1 label="Miljørapporter" />
+    <ButtonV1 label="Prisoppgaver" />
+  </CollectionCategory>
+  <CollectionCategory label="Turistfiske">
+    <ButtonV1 label="Rømmingsmeldinger" />
+    <ButtonV1 label="Kvotesamarbeid" />
+  </CollectionCategory>
+  <CollectionCategory label="Fritidsfiske">
+    <ButtonV1 label="Rømmingsmeldinger" />
+    <ButtonV1 label="Kvotesamarbeid" />
+  </CollectionCategory>
+</QuickFilterV1>
+```
+
+  <Controls of={QuickFilterV1Stories.Default} />
+</details>
+
+<Canvas of={QuickFilterV1Stories.Default} />
+
+## Varianter
+
+<Canvas of={QuickFilterV1Stories.OnlyCollapsableCategory} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=39449-22707&m=dev"
+/>

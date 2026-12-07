@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { MultiSelectSearch } from "./MultiSelectSearch.tsx";
+import * as MultiSelectSearchStories from "./MultiSelectSearch.stories";
+
+<Meta of={MultiSelectSearchStories} />
+
+# MultiSelectSearch
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { MultiSelectSearch } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  const options = [
+    { label: "Katt 🐱", value: "Meow" },
+    { label: "Hund 🐶", value: "Woof" },
+    { label: "Menneske 👤", value: "My hovercraft is full of eels" }
+  ]
+  const [search, setSearch] = useState('');
+
+  <MultiSelectSearch
+    onSearch={setSearch}
+    searchResults={options.filter(o => !search || o.label.toLowerCase().includes(search.toLowerCase()))}
+  />
+  ```
+  <Controls of={MultiSelectSearchStories.Simple} />
+</details>
+
+<Canvas of={MultiSelectSearchStories.Simple} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=48513-50003&m=dev"
+/>

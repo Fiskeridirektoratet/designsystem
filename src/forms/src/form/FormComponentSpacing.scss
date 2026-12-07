@@ -1,0 +1,71 @@
+@use "../../../styles/variables";
+
+.fdir-two-col__col-item {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Base rule: 1rem between sections */
+.non-summary-section {
+  margin-top: 1rem;
+}
+
+/* 1rem between sections */
+.block-header-section {
+  margin: 2.5rem 0 0 0;
+}
+
+/* 0.75rem between help-text-box and the previous (unrelated) section */
+.non-summary-section + .help-text-section {
+  margin-top: 2.5rem;
+}
+
+/* When help-text-box is the first element after the title with no block-header: 1.25 margin top */
+.fdir-forms__inner-content:has(.help-text-section:first-child) {
+  .help-text-section:first-child {
+    margin-top: 1.25rem;
+  }
+}
+
+/* 0.75rem between section and the previous (related) help-text-box */
+.help-text-section + .non-summary-section {
+  margin-top: 0.75rem;
+}
+
+/* When help-text-box comes immediately after a row section: 2.5rem margin between */
+.row-box-class + .help-text-section {
+  margin-top: 2.5rem;
+}
+
+/* When help-text-box comes immediately after a block-header: no margin between */
+.block-header-section + .help-text-section {
+  margin-top: unset;
+}
+
+/* Summary content should have less padding */
+/* On phone there should be no padding at all */
+
+.summary-section-box {
+  padding: 0 2.5rem;
+}
+
+/* Summary page header should have less padding */
+.fdir-two-col__col-right-title:has(+ form .summary-section-box) {
+  padding: 0 2.5rem;
+}
+
+/* A block-header first thing on the form page needs no margin */
+.fdir-forms__inner-content > .fdir-forms-section:first-child:has(.block-header) {
+  margin-top: unset;
+}
+
+@media (max-width: variables.$screen-md) {
+  .summary-section-box {
+    padding: 0;
+  }
+
+  /* Summary page header should have less padding */
+  .fdir-two-col__col-right-title:has(+ form .summary-section-box) {
+    padding: 0;
+  }
+}

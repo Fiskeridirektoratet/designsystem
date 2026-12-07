@@ -1,0 +1,21 @@
+#! /bin/bash
+
+commitFile=$1
+commitMessageDefault=$(cat $1)
+commitMessageLength=$(cat $1 | sed "s/^#.*//g" | tr -d "[:blank:]\r\n" | wc -c)
+
+# Do not update commit message if we are merging/amending
+if [[ "$commitMessageLength" -gt 0 ]]; then
+  exit 0
+fi
+
+# Get JIRA key
+branch=$(git rev-parse --abbrev-ref HEAD)
+jiraKey=""
+
+if [[ $branch =~ ^[[:alpha:]]+\/([[:alpha:]]+-[[:digit:]]+) ]]; then
+  jiraKey="${BASH_REMATCH[1]}"
+fi
+
+# New default message
+printf "\n\n\n\n$jiraKey\n$commitMessageDefault" > "$1"

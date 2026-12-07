@@ -1,0 +1,33 @@
+.fdir-hover-tooltip-wrapper {
+  display: flex;
+  justify-content: center;
+  position: relative;
+
+  .fdir-tooltip-container {
+    position: absolute;
+  }
+
+  .fdir-tooltip {
+    white-space: nowrap;
+    pointer-events: none;
+    position: absolute;
+    bottom: 4px;
+    transform: translateX(-50%);
+
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+  }
+
+  &.anchorRight .fdir-tooltip {
+    right: -0.05rem;
+  }
+
+  &:not(.anchorRight) .fdir-tooltip {
+    left: -0.05rem;
+  }
+
+  &:hover .fdir-tooltip {
+    opacity: 1;
+    transition-delay: 300ms;
+  }
+}

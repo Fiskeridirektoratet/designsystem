@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import * as WaveloaderStories from "./WaveLoader.stories.tsx";
+import { WaveLoader } from "./WaveLoader.tsx";
+
+<Meta of={WaveloaderStories} />
+
+# Waveloader
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { WaveLoader } from '@fiskeridirektoratet/fdir-react/feedback';
+
+<Waveloader />
+```
+
+  <Controls of={WaveloaderStories.Default} />
+</details>
+
+<Canvas of={WaveloaderStories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div
+    style={{
+      display: "flex",
+      gap: "1rem",
+      flexWrap: "wrap",
+      padding: "1rem",
+      justifyContent: "center",
+    }}
+  >
+    <WaveLoader size={"lg"} />
+  </div>
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=36307-7047&m=dev"
+/>

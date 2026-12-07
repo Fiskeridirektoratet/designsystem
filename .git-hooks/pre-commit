@@ -1,0 +1,14 @@
+#! /bin/bash
+
+result=0
+
+trap 'result=1' ERR
+
+echo "Running checks"
+pnpm run code:lint -- --no-color
+pnpm run code:format:check
+
+echo "Running knip checks"
+pnpm run knip
+
+exit $result

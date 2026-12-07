@@ -1,0 +1,72 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import SingleColumnForm from "../form/SingleColumnForm";
+import * as SingleColumnFormStories from "./SingleColumnForm.stories";
+
+<Meta of={SingleColumnFormStories} />
+
+# SingleColumnForm
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { SingleColumnForm } from '@fiskeridirektoratet/fdir-react/forms';
+
+  const page1: FormPageSchema = {
+    name: "event1",
+    title: "Side 1",
+    sections: [
+      {
+        name: "event1-helpText",
+        input: {
+          type: "helpTextBox",
+          props: {
+            text: "Kort og nyttig (nødvendig) informasjon til søker.",
+          },
+        },
+      },
+      {
+        name: "short-text",
+        title: "Kort tekst",
+        input: {
+          type: "text",
+          required: false,
+          defaultValue: "Passer kun for kort tekst",
+        },
+      },
+      {
+        name: "textArea_section_1",
+        title: "Lengre tekst",
+        input: {
+          type: "textArea",
+          validation: NotEmptyStringValidator({
+            message: "Obligatorisk felt",
+          }),
+        },
+      },
+      {
+        name: "fileUpload_section_1",
+        title: "Filer uten virus",
+        input: {
+          type: "fileUpload",
+          required: false,
+        },
+      },
+    ],
+  };
+
+  const demoFormSchema: FormSchema = {
+    name: "Simple",
+    category: "GG-1337",
+    title: "Enkelt lite skjema",
+    pages: [page1],
+    allowUnfinishedPages: true,
+    useInternationalization: false,
+    useSessionStorage: false,
+    onSubmit: (data: unknown) => action("Form submitted")(data),
+  }
+
+  <SingleColumnForm form={new Form(demoFormSchema)} />
+  ```
+</details>
+
+<Canvas of={SingleColumnFormStories.Default} />

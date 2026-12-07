@@ -1,0 +1,79 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TabViewStories from "./TabView.stories.tsx";
+
+<Meta of={TabViewStories} />
+
+# TabView
+
+<details>
+  <summary>Bruk og props</summary>
+
+```tsx
+import { TabView } from "@fiskeridirektoratet/fdir-react/navigation";
+
+<TabView
+  activeTab={1}
+  setActiveTab={() => {}}
+  useAnchorTabs={false}
+  tabs={[
+    {
+      disabled: true,
+      icon: () => {},
+      key: 0,
+      label: "Tab 1",
+      href: "some-path", // hvis useAnchorTabs = true
+    },
+    {
+      icon: () => {},
+      key: 1,
+      label: "Tab 2",
+    },
+    {
+      icon: () => {},
+      key: 2,
+      label: "Tab 3",
+    },
+    {
+      icon: () => {},
+      key: 3,
+      label: "Tab 4",
+    },
+    {
+      icon: () => {},
+      key: 4,
+      label: "Tab 5",
+    },
+    {
+      icon: () => {},
+      key: 5,
+      label: "Tab 6",
+    },
+    {
+      icon: () => {},
+      key: 6,
+      label: "Tab 7",
+    },
+    {
+      icon: () => {},
+      key: 7,
+      label: "Tab 8",
+    },
+  ]}
+/>;
+```
+
+  <Controls of={TabViewStories.Default} />
+</details>
+
+<Canvas of={TabViewStories.Default} />
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=19726-10000&m=dev"
+/>

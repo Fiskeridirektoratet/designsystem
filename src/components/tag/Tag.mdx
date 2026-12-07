@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { Tag } from "./Tag.tsx";
+import * as TagStories from "./Tag.stories";
+
+<Meta of={TagStories} />
+
+# Tag
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Tag } from '@fiskeridirektoratet/fdir-react';
+
+  <Tag variant="info" >Info tekst</Tag>
+  ```
+  <Controls of={TagStories.Default} />
+</details>
+
+<Canvas of={TagStories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div
+    style={{
+      display: "flex",
+      gap: "1rem",
+      flexWrap: "wrap",
+      padding: "1rem",
+      justifyContent: "center",
+    }}
+  >
+    <Tag variant="info">Info tekst</Tag>
+    <Tag variant="success">Suksess tekst</Tag>
+    <Tag variant="warning">Advarende tekst</Tag>
+    <Tag variant="fail">Feilende tekst</Tag>
+  </div>
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=52530-193794"
+/>

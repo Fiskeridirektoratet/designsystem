@@ -1,0 +1,52 @@
+@use "../variables";
+@use "../colors";
+@use "../fonts";
+@use "../mixins";
+@use "../../components/deprecated/Typography/Heading/Heading.scss";
+
+.fdir-link {
+  color: colors.$turquoise-dark;
+  text-decoration: underline;
+
+  &:hover {
+    color: colors.$turquoise;
+    cursor: pointer;
+  }
+
+  &--white {
+    color: white;
+
+    &:hover {
+      color: colors.$turquoise-40;
+      cursor: pointer;
+    }
+  }
+}
+
+.unstyled-link {
+  color: currentColor;
+  text-decoration: inherit;
+}
+
+.fdir-clickable {
+  &:active {
+    outline: none;
+  }
+  &:hover {
+    cursor: pointer;
+  }
+  &:focus {
+    color: colors.$turquoise-lighter;
+    outline: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px dotted colors.$turquoise;
+}
+
+.fdir-typography--highlight {
+  background-color: transparent;
+  color: colors.$blue-dark;
+  font-weight: 700;
+}

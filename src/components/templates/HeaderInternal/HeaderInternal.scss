@@ -1,0 +1,61 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/spacing";
+@use "../../../styles/fonts";
+@use "../../../styles/base-styles";
+@use "../../../styles/globals/typography.scss";
+
+.fdir-header-internal {
+  height: 4rem;
+  color: colors.$white;
+  background-color: colors.$blue;
+  font-family: fonts.$font-family;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+
+  &__top-container {
+    margin: auto;
+    max-width: 109.375rem;
+    height: 100%;
+    padding: 0 1.5rem;
+    align-items: center;
+    position: relative;
+    display: grid;
+    grid-template-areas: "logo line label headerLinks buttonContainer";
+    grid-template-columns: auto auto auto 1fr auto auto;
+
+    @media (max-width: variables.$max-screen-md) {
+      grid-template-areas: "logo line label buttonContainer";
+      grid-template-columns: auto auto 1fr auto;
+      padding: 0 1rem;
+    }
+  }
+
+  &__button-container {
+    grid-area: buttonContainer;
+    display: flex;
+    flex-direction: row;
+    column-gap: 0.25rem;
+    margin-left: 1rem;
+  }
+
+  &__button {
+    padding: 0;
+
+    span {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+  }
+}
+
+.fdir-header-internal__line {
+  grid-area: line;
+  width: 0.0625rem;
+  height: 100%;
+  background-color: colors.$blue-dark;
+  margin: 0 1.5rem;
+
+  @media (max-width: variables.$max-screen-md) {
+    margin: 0 1rem;
+  }
+}

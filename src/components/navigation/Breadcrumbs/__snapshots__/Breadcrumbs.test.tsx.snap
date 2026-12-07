@@ -1,0 +1,94 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Matches snapshot 1`] = `
+<div>
+  <div
+    class="fdir-breadcrumbs"
+  >
+    <nav
+      aria-label="breadcrumb"
+    >
+      <span
+        class="fdir-body fdir-breadcrumbs__title"
+      >
+        Du er her: 
+      </span>
+      <ol>
+        <li
+          class="fdir-body"
+        >
+          <span>
+            <a
+              href="#"
+            >
+              Nivå 1
+            </a>
+          </span>
+        </li>
+        <li
+          class="fdir-body breadcrumb-divider"
+        >
+          <svg
+            aria-hidden="true"
+            aria-label="Chevron som peker til høyre"
+            fill="none"
+            height="16"
+            role="img"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              clip-rule="evenodd"
+              d="M5.68934 3C5.39645 3.2929 5.39645 3.76777 5.68934 4.06066L9.27513 7.64646C9.47039 7.84172 9.47039 8.1583 9.27513 8.35357L5.68934 11.9394C5.39645 12.2322 5.39645 12.7071 5.68934 13C5.98223 13.2929 6.45711 13.2929 6.75 13L11.0429 8.70712C11.4334 8.3166 11.4334 7.68343 11.0429 7.29291L6.75 3C6.45711 2.70711 5.98223 2.70711 5.68934 3Z"
+              fill="#8996A3"
+              fill-rule="evenodd"
+            />
+          </svg>
+        </li>
+        <li
+          class="fdir-body"
+        >
+          <span>
+            <a
+              href="#"
+            >
+              Nivå 2
+            </a>
+          </span>
+        </li>
+        <li
+          class="fdir-body breadcrumb-divider"
+        >
+          <svg
+            aria-hidden="true"
+            aria-label="Chevron som peker til høyre"
+            fill="none"
+            height="16"
+            role="img"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              clip-rule="evenodd"
+              d="M5.68934 3C5.39645 3.2929 5.39645 3.76777 5.68934 4.06066L9.27513 7.64646C9.47039 7.84172 9.47039 8.1583 9.27513 8.35357L5.68934 11.9394C5.39645 12.2322 5.39645 12.7071 5.68934 13C5.98223 13.2929 6.45711 13.2929 6.75 13L11.0429 8.70712C11.4334 8.3166 11.4334 7.68343 11.0429 7.29291L6.75 3C6.45711 2.70711 5.98223 2.70711 5.68934 3Z"
+              fill="#8996A3"
+              fill-rule="evenodd"
+            />
+          </svg>
+        </li>
+        <li
+          aria-current="page"
+        >
+          <p
+            class="fdir-body"
+          >
+            Nivå 3
+          </p>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+`;

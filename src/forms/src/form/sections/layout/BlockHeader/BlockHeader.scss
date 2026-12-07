@@ -1,0 +1,24 @@
+@use "../../../../../../styles/mixins";
+@use "../../../../../../styles/spacing";
+@use "../../../../../../styles/variables";
+
+*:not(.fdir-summary_summary-row) > .block-header {
+  display: flex;
+  padding: 1.25rem 5rem 1rem;
+  border-top: 1px solid #dce2e9;
+  background: linear-gradient(180deg, #f0f5fa 0%, #fff 100%);
+  margin: 0;
+
+  @media (max-width: variables.$screen-lg) {
+    padding: 1.25rem 1rem 1rem;
+  }
+}
+
+.fdir-forms-section:has(.block-header):not(:first-child):not(:has(.fdir-drawerV1)) {
+  margin-top: 2.5rem;
+}
+
+.fdir-forms-modal-padding > * .block-header {
+  padding: 1.25rem 3rem 1rem 3rem;
+  margin: 0;
+}

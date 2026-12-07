@@ -1,0 +1,46 @@
+// Should be identical to variables list in _colors.scss
+export const brandColors = {
+  BLUE: "blue",
+  BLUE_DARK: "blue-dark",
+  TURQUOISE: "turquoise",
+  TURQUOISE_DARK: "turquoise-dark",
+  LABEL: "label",
+  WHITE: "white",
+  TURQUOISE_LIGHT: "turquoise-light",
+  TURQUOISE_LIGHTER: "turquoise-lighter",
+  TURQUOISE_40: "turquoise-40",
+  TURQUOISE_EVEN_LIGHTER: "turquoise-even-lighter",
+  TURQUOISE_BRIGHT: "turquoise-bright",
+  BLUE_80: "blue-80",
+  BLUE_LIGHT: "blue-light",
+  BLUE_LIGHTER: "blue-lighter",
+  BLUE_20: "blue-20",
+  BLUE_EVEN_LIGHTER: "blue-even-lighter",
+  BLUE_LIGHTEST: "blue-lightest",
+  GRAY_BACKGROUND: "gray-background",
+  GRAY_SUBTLE: "gray-subtle",
+  YELLOW: "yellow",
+  YELLOW_MID: "yellow-mid",
+  YELLOW_LIGHT: "yellow-light",
+  RED: "red",
+  RED_MID: "red-mid",
+  RED_LIGHT: "red-light",
+  ORANGE_MID: "orange-mid",
+  GREEN: "green",
+  GREEN_MID: "green-mid",
+  GREEN_LIGHT: "green-light",
+  GRAY: "gray",
+  GRAY_LIGHT: "gray-light",
+  ORANGE: "orange",
+  ORANGE_LIGHT: "orange-light",
+  PURPLE: "purple",
+  PURPLE_LIGHT: "purple-light",
+  PURPLE_BRIGHT: "purple-bright",
+};
+
+export const gradients = {
+  LIGHT: "light",
+  DARK: "dark",
+};
+
+export type BrandColorsType = (typeof brandColors)[keyof typeof brandColors];

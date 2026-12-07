@@ -1,0 +1,64 @@
+@use "../../../../styles/colors";
+@use "../../../../styles/spacing";
+@use "../../../../styles/variables";
+
+.fdir-summary-notice {
+  border-bottom: 1px solid #14406b;
+
+  &--info &__header {
+    background-color: colors.$purple-background;
+  }
+  &--warn &__header {
+    background-color: colors.$warning-subtle;
+  }
+  &--error &__header {
+    background-color: colors.$red-barely;
+  }
+
+  &__header {
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid colors.$blue-20;
+    h3 {
+      font-size: 1rem;
+      font-family: variables.$sans-serif;
+      font-weight: 600;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__icon {
+    margin-left: 18px;
+    margin-right: 12px;
+  }
+
+  &__date {
+    margin-right: 18px;
+    color: #436689;
+    font-weight: 400;
+  }
+
+  &__actions {
+    display: flex;
+    .fdir-button-v1 {
+      border-radius: unset;
+      height: 3.5rem;
+      padding: 15px 0.75rem;
+      min-width: 48px;
+      min-width: 48px;
+    }
+  }
+
+  &__description {
+    background: colors.$white;
+    padding: 20px 18px;
+    line-height: 24px;
+  }
+}

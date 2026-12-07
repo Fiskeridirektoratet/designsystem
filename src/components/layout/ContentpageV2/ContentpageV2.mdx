@@ -1,0 +1,92 @@
+import { Meta, Canvas, Controls,  } from "@storybook/addon-docs/blocks";
+import * as ContentpageStories from "./ContentpageV2.stories";
+
+<Meta of={ContentpageStories} />
+
+# Contentpage
+
+<details>
+  <summary>Bruk og props</summary>
+
+  Uten tabs
+
+  ```tsx
+  import { ContentpageV2 } from '@fiskeridirektoratet/fdir-react/layout';
+
+  <ContentpageV2
+    title={string}
+    category={string}
+    breadcrumb={Backlink}
+    layout={
+      {
+        template: "overview",
+        content: {
+          a: <Node/>,
+          b: <Node/>
+        }
+      }
+    }
+  />
+  ```
+  Med Tabs
+
+```tsx
+  import { ContentpageV2 } from '@fiskeridirektoratet/fdir-react/layout';
+
+  <ContentpageV2
+    title={title}
+    useAnchorTabs={boolean}
+    onTabSelected={ (tabKey: number) => void }
+    activeTab={number}
+    tabs={[
+      {
+        layout: {
+          content: {
+            a: <Node />,
+            b: <Node />
+          },
+          template: 'two-column'
+        },
+        tab: {
+          key: 0,
+          label: 'First tab'
+        }
+      },
+      {
+        layout: {
+          content: {
+            main: <Node />,
+          },
+          template: 'single-column'
+        },
+        tab: {
+          key: 1,
+          label: 'Second tab'
+        }
+      },
+    ]}
+  />
+  ```
+  <Controls of={ContentpageStories.TwoColumn} />
+</details>
+
+<Canvas of={ContentpageStories.TwoColumn} />
+
+## Varianter
+
+<Canvas of={ContentpageStories.Overview}/>
+
+<Canvas of={ContentpageStories.SingleColumn}/>
+
+<Canvas of={ContentpageStories.WithTabs}/>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=36215-32052"
+/>

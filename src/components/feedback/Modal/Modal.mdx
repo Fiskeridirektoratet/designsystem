@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { Modal } from "./Modal.tsx";
+import * as ModalStories from "./Modal.stories";
+
+<Meta of={ModalStories} />
+
+# Modal
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { Modal } from '@fiskeridirektoratet/fdir-react/feedback';
+
+  <Modal
+    ref={ref}
+    title="Modal tittel her oppe"
+    confirmLabel="Godkjenn"
+    cancelLabel="Lukk"            // viser avbryt-knapp hvis den har en verdi
+    onConfirm={() => {
+      // Utfør handling på confirm-knapp
+      ref.current?.close();
+    }}
+    onClose={() => {
+      // Evt. cleanup
+      ref.current?.close();
+    }}
+  >
+    <Typography variant="h4-editorial">
+      En frekk liten overskrift kanskje?
+    </Typography>
+    <Typography variant="body">
+      Og så gjerne lite brødtekst her da slik at det ser pent og pyntelig ut, skriver man nok her
+      så får man gjerne med en linjeskift også
+    </Typography>
+  </Modal>
+  ```
+  <Controls of={ModalStories.Default} />
+</details>
+
+<Canvas of={ModalStories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div
+    style={{
+      display: "flex",
+      gap: "1rem",
+      flexWrap: "wrap",
+      padding: "1rem",
+      justifyContent: "center",
+    }}
+  >
+    <Modal variant="info">Info tekst</Modal>
+  </div>
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=48256-84246"
+/>

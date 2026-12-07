@@ -1,0 +1,218 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Has pagination 1`] = `
+<div>
+  <div
+    class="fdir-grid fdir-grid--column-gap-m fdir-grid--row-gap-m fdir-grid--sm-columns-4 fdir-grid--md-columns-12 fdir-grid--lg-columns-12"
+  >
+    <div
+      class="fdir-grid-item fdir-grid-item--justify-start fdir-grid-item--justify-mobile-center fdir-grid-item--sm-col-span-4 fdir-grid-item--md-col-span-9 fdir-grid-item--lg-col-span-9"
+    >
+      <div
+        class="fdir-grid fdir-grid--column-gap-m fdir-grid--row-gap-m fdir-grid--sm-columns-1 fdir-grid--md-columns-6 fdir-grid--lg-columns-6"
+      >
+        <div
+          class="fdir-grid-item fdir-grid-item--vertically-centered fdir-grid-item--justify-start fdir-grid-item--justify-mobile-center fdir-grid-item--sm-col-span-4 fdir-grid-item--md-col-span-2 fdir-grid-item--lg-col-span-2"
+        >
+          <span>
+            Viser 1-10 av 25
+          </span>
+        </div>
+        <div
+          class="fdir-grid-item fdir-grid-item--vertically-centered fdir-grid-item--hidden-on-mobile fdir-grid-item--justify-start fdir-grid-item--sm-col-span-4 fdir-grid-item--md-col-span-4 fdir-grid-item--lg-col-span-4"
+        >
+          <button
+            aria-label="Set table page size to 10"
+            class="fdir-text-button fdir-text-button--has-label fdir-text-button--underline fdir-pagination__page-sizes fdir-pagination__page-sizes--selected"
+            type="button"
+          >
+            <span
+              class="fdir-text-button__content"
+            >
+              <span
+                class="fdir-text-button__label"
+              >
+                10
+              </span>
+            </span>
+          </button>
+          <button
+            aria-label="Set table page size to 25"
+            class="fdir-text-button fdir-text-button--has-label fdir-pagination__page-sizes"
+            type="button"
+          >
+            <span
+              class="fdir-text-button__content"
+            >
+              <span
+                class="fdir-text-button__label"
+              >
+                25
+              </span>
+            </span>
+          </button>
+          <button
+            aria-label="Set table page size to 50"
+            class="fdir-text-button fdir-text-button--has-label fdir-pagination__page-sizes"
+            type="button"
+          >
+            <span
+              class="fdir-text-button__content"
+            >
+              <span
+                class="fdir-text-button__label"
+              >
+                50
+              </span>
+            </span>
+          </button>
+          <small
+            class="fdir-pagination__page-sizes-side"
+          >
+            /side
+          </small>
+        </div>
+      </div>
+    </div>
+    <div
+      class="fdir-grid-item fdir-grid-item--vertically-centered fdir-grid-item--justify-end fdir-grid-item--justify-mobile-center fdir-grid-item--sm-col-span-4 fdir-grid-item--md-col-span-3 fdir-grid-item--lg-col-span-3"
+    >
+      <nav>
+        <div
+          class="fdir-grid fdir-grid--column-gap-xs fdir-grid--row-gap-m fdir-grid--sm-columns-9 fdir-grid--md-columns-9 fdir-grid--lg-columns-9 fdir-pagination__page-selection"
+        >
+          <div
+            class="fdir-grid-item fdir-grid-item--vertically-centered fdir-grid-item--sm-col-span-1 fdir-grid-item--md-col-span-1 fdir-grid-item--lg-col-span-1"
+          >
+            <button
+              aria-label="Navigate to previous page."
+              class="fdir-text-button fdir-text-button--has-icon fdir-text-button--icon-right fdir-text-button--icon-is-extra-padded fdir-pagination__page-selection-button"
+              disabled=""
+              type="button"
+            >
+              <span
+                class="fdir-text-button__content"
+              >
+                <span
+                  class="fdir-text-button__icon"
+                >
+                  <svg
+                    aria-hidden="true"
+                    aria-label="Chevron som peker til venstre"
+                    fill="none"
+                    height="16"
+                    role="img"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      clip-rule="evenodd"
+                      d="M10.3107 3C10.6036 3.2929 10.6036 3.76777 10.3107 4.06066L6.72487 7.64646C6.52961 7.84172 6.52961 8.1583 6.72487 8.35357L10.3107 11.9394C10.6036 12.2322 10.6036 12.7071 10.3107 13C10.0178 13.2929 9.54289 13.2929 9.25 13L4.95711 8.70712C4.56658 8.3166 4.56658 7.68343 4.95711 7.29291L9.25 3C9.54289 2.70711 10.0178 2.70711 10.3107 3Z"
+                      fill="#14406B"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div
+            class="fdir-grid-item fdir-grid-item--sm-col-span-1 fdir-grid-item--md-col-span-1 fdir-grid-item--lg-col-span-1"
+          >
+            <button
+              aria-label="Navigate to page 1."
+              class="fdir-text-button fdir-text-button--has-label fdir-text-button--underline fdir-pagination__page-selection-button"
+              disabled=""
+              type="button"
+            >
+              <span
+                class="fdir-text-button__content"
+              >
+                <span
+                  class="fdir-text-button__label"
+                >
+                  1
+                </span>
+              </span>
+            </button>
+          </div>
+          <div
+            class="fdir-grid-item fdir-grid-item--sm-col-span-1 fdir-grid-item--md-col-span-1 fdir-grid-item--lg-col-span-1"
+          >
+            <button
+              aria-label="Navigate to page 2."
+              class="fdir-text-button fdir-text-button--has-label fdir-pagination__page-selection-button"
+              type="button"
+            >
+              <span
+                class="fdir-text-button__content"
+              >
+                <span
+                  class="fdir-text-button__label"
+                >
+                  2
+                </span>
+              </span>
+            </button>
+          </div>
+          <div
+            class="fdir-grid-item fdir-grid-item--sm-col-span-1 fdir-grid-item--md-col-span-1 fdir-grid-item--lg-col-span-1"
+          >
+            <button
+              aria-label="Navigate to page 3."
+              class="fdir-text-button fdir-text-button--has-label fdir-pagination__page-selection-button"
+              type="button"
+            >
+              <span
+                class="fdir-text-button__content"
+              >
+                <span
+                  class="fdir-text-button__label"
+                >
+                  3
+                </span>
+              </span>
+            </button>
+          </div>
+          <div
+            class="fdir-grid-item fdir-grid-item--sm-col-span-1 fdir-grid-item--md-col-span-1 fdir-grid-item--lg-col-span-1"
+          >
+            <button
+              aria-label="Navigate to next page."
+              class="fdir-text-button fdir-text-button--has-icon fdir-text-button--icon-right fdir-pagination__page-selection-button"
+              type="button"
+            >
+              <span
+                class="fdir-text-button__content"
+              >
+                <span
+                  class="fdir-text-button__icon"
+                >
+                  <svg
+                    aria-hidden="true"
+                    aria-label="Chevron som peker til høyre"
+                    fill="none"
+                    height="16"
+                    role="img"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      clip-rule="evenodd"
+                      d="M5.68934 3C5.39645 3.2929 5.39645 3.76777 5.68934 4.06066L9.27513 7.64646C9.47039 7.84172 9.47039 8.1583 9.27513 8.35357L5.68934 11.9394C5.39645 12.2322 5.39645 12.7071 5.68934 13C5.98223 13.2929 6.45711 13.2929 6.75 13L11.0429 8.70712C11.4334 8.3166 11.4334 7.68343 11.0429 7.29291L6.75 3C6.45711 2.70711 5.98223 2.70711 5.68934 3Z"
+                      fill="#14406B"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+`;

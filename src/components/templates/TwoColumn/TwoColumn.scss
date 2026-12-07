@@ -1,0 +1,241 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/spacing";
+
+@keyframes slideDraftBanner {
+  0% {
+    transform: translateY(-1px);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    transform: translateY(calc(-100% - 1px));
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.fdir-two-col {
+  .fdir-form-page-header {
+    font-family: "IBM Plex Sans";
+    line-height: 2.25rem; /* 163.636% */
+    letter-spacing: 0.01375rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* Minimum form-height, in TwoColumnForm only. The other form layouts have to min-height. */
+  .fdir-forms__inner-content {
+    min-height: 30.3rem;
+  }
+
+  &__header {
+    padding: 2.5rem 5rem;
+
+    &-title {
+      margin-top: 0;
+    }
+
+    &-subtitle {
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 2rem;
+    }
+
+    &-instructions {
+      background: colors.$purple-background;
+      border: 1px solid colors.$purple-mid;
+      padding: spacing.$spacing-xxsmall spacing.$spacing-xsmall;
+      border-radius: spacing.$spacing-xxsmall;
+      width: fit-content;
+    }
+
+    &-text {
+      white-space: pre-wrap;
+
+      a {
+        color: colors.$turquoise-dark;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__content {
+    max-width: 76.5rem;
+    margin: 0 auto;
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+    padding: 3.5rem 5rem 10rem;
+    box-sizing: border-box;
+
+    &-padding {
+      background-color: colors.$gray-background;
+    }
+  }
+
+  &__inner-content {
+    min-height: 30.3rem;
+  }
+
+  &__col-right {
+    position: relative;
+    padding: 2rem 0;
+    margin-top: 1.5rem !important;
+    background-color: colors.$white;
+    border: 1px solid colors.$blue-20;
+    box-sizing: border-box;
+    border-radius: 8px;
+    max-width: 35rem;
+    min-height: 45rem;
+
+    &-title.fdir-heading {
+      font-family: "IBM Plex Serif", serif;
+      margin-top: 0;
+    }
+    &-row {
+      padding: 0 5rem;
+    }
+  }
+
+  &__left {
+    &-header {
+      align-items: center;
+      display: flex;
+      &-icon {
+        &-cont {
+          background-color: colors.$white;
+          border-radius: 50%;
+          display: flex;
+          flex-shrink: 0;
+          align-items: center;
+          justify-content: center;
+          width: 2.25rem;
+          height: 2.25rem;
+          margin-right: 1.5rem;
+          text-align: center;
+        }
+      }
+      &-text {
+        line-height: 2rem;
+      }
+    }
+  }
+
+  &__form {
+    &-action {
+      margin-top: 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    &-draft-banner {
+      position: absolute;
+      top: 0;
+      left: 15%;
+      width: 70%;
+      overflow: hidden;
+
+      border-radius: 0.25rem 0.25rem 0 0;
+      border: 1px solid #ffdf5c;
+      border-bottom: none;
+      background: colors.$warning-subtle;
+
+      animation: slideDraftBanner 0.3s forwards;
+
+      & > label {
+        padding: 0.5rem 1.75rem;
+      }
+
+      &-skip-animation {
+        animation-delay: -0.3s;
+      }
+    }
+  }
+}
+
+@media (min-width: variables.$screen-lg) {
+  // desktop styling
+  .fdir-two-col {
+    &__header {
+      // account for padding in the content grid
+      max-width: calc(76.5rem - 10rem);
+      margin: 0 auto;
+    }
+
+    &__wrapper {
+      border-bottom: 1px solid #d0d9e1;
+    }
+
+    &__col-fixed-width {
+      width: 560px;
+      flex: 1 0 auto;
+    }
+
+    &__content-fixed-width {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+}
+
+@media (max-width: variables.$screen-lg) {
+  // large mobile styling
+  .fdir-two-col {
+    &__header {
+      padding: 3rem 1rem;
+    }
+
+    &__content {
+      padding: 2.5rem 1rem 10rem;
+      border-top: 1px solid colors.$blue-20;
+    }
+
+    &__col {
+      &-right {
+        max-width: unset;
+        &-row {
+          padding: 0 1rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: variables.$screen-md) {
+  // medium mobile styling
+  .fdir-two-col {
+    &__header {
+      padding: 1.5rem 0.7rem;
+    }
+
+    &__content {
+      padding: 0.5rem 0 10rem;
+      display: block;
+
+      & > div:nth-child(2) {
+        max-width: 100%;
+      }
+    }
+
+    &__col {
+      &-left {
+        padding: 1.5rem 0.75rem;
+      }
+
+      &-right {
+        padding: 3em 0.75rem;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+
+        &-row {
+          padding: 0;
+        }
+
+        & .block-header {
+          margin-left: -0.75rem;
+          margin-right: -0.75rem;
+        }
+      }
+    }
+  }
+}

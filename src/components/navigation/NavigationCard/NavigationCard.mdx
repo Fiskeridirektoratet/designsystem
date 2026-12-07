@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls, Unstyled } from "@storybook/addon-docs/blocks";
+import { NavigationCard } from "./NavigationCard.tsx";
+import { Anchor as AnchorIcon } from "@fdir-react/components/assets/icons/base";
+import * as NavigationCardStories from "./NavigationCard.stories";
+
+<Meta of={NavigationCardStories} />
+
+# NavigationCard
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { NavigationCard } from '@fiskeridirektoratet/fdir-react/buttons';
+
+  <NavigationCard label="Vanlig knapp" />
+  ```
+  <Controls of={NavigationCardStories.Default} />
+</details>
+
+<Canvas of={NavigationCardStories.Default} />
+
+## Varianter
+
+<Unstyled>
+  <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', padding: '1rem', justifyContent: 'center' }}>
+    <NavigationCard label="Vanlig knapp" />
+    <NavigationCard label="Knapp som laster" isLoading />
+    <NavigationCard
+      label="Knapp med tekst"
+      text="Dette er en tekst som kort forklarer hva som er."
+    />
+    <NavigationCard
+      icon={AnchorIcon}
+      label="Knapp med ikon"
+    />
+    <NavigationCard
+      icon={AnchorIcon}
+      label="Knapp med ikon og tekst"
+      text="Dette er en tekst som kort forklarer hva som er."
+    />
+
+  </div>
+</Unstyled>
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=36215-32052"
+/>

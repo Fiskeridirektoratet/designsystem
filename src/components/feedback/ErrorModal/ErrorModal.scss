@@ -1,0 +1,13 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-error-modal {
+  overflow: hidden;
+  border-color: colors.$danger-default;
+
+  .fdir-modal__header {
+    background-color: colors.$danger-subtle;
+    border-radius: 0.5rem 0.5rem 0 0;
+    border-bottom-color: colors.$danger-default;
+  }
+}

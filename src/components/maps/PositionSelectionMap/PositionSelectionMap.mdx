@@ -1,0 +1,41 @@
+import { Meta, Controls, Canvas } from "@storybook/addon-docs/blocks";
+import { PositionSelectionMap } from "../PositionSelectionMap";
+import * as PositionSelectionMapStories from "./PositionSelectionMap.stories";
+
+<Meta of={PositionSelectionMapStories} />
+
+# PositionSelectionMap
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { PositionSelectionMap } from '@fiskeridirektoratet/fdir-react/maps';
+
+  <PositionSelectionMap
+    ariaLabel="Kart som lar deg velge posisjon"
+    setPosition={setPosition}
+    position={position}
+    onAddressSearch={() => action('searched')('search')}
+    resultSelected={() => action('selected')('resultSelectedj')}
+    searchResults={[]}
+  />
+  ```
+  <Controls of={PositionSelectionMapStories.Default} />
+</details>
+
+<Canvas of={PositionSelectionMapStories.Default} />
+
+## Tilgjengelighet
+
+Kartet er ikke synlig for blinde. Skjermlesertilgjengelige forklaringer, f.eks. ariaLabel, må legges til der kartet brukes.
+
+## Skisse og dokumentasjon
+
+<iframe
+  style={{
+    border: "none",
+    width: "100%",
+    height: 400,
+  }}
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35799-4609"
+/>

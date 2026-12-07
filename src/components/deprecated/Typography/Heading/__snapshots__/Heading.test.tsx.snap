@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Renders with all props 1`] = `
+<div>
+  <h1
+    class="fdir-heading fdir-typography-margin-start--small fdir-typography-margin-end--small custom"
+  >
+    <p>
+      Hello
+    </p>
+  </h1>
+</div>
+`;
+
+exports[`Renders with all props 2`] = `
+<div>
+  <h2
+    class="fdir-heading fdir-typography-margin-start--small fdir-typography-margin-end--small custom"
+  >
+    <p>
+      Hello
+    </p>
+  </h2>
+</div>
+`;
+
+exports[`Renders with all props 3`] = `
+<div>
+  <h3
+    class="fdir-heading fdir-typography-margin-start--small fdir-typography-margin-end--small custom"
+  >
+    <p>
+      Hello
+    </p>
+  </h3>
+</div>
+`;
+
+exports[`Renders with all props 4`] = `
+<div>
+  <h4
+    class="fdir-heading fdir-typography-margin-start--small fdir-typography-margin-end--small custom"
+  >
+    <p>
+      Hello
+    </p>
+  </h4>
+</div>
+`;
+
+exports[`Renders without props prop 1`] = `
+<div>
+  <h1
+    class="fdir-heading"
+  />
+</div>
+`;
+
+exports[`Renders without props prop 2`] = `
+<div>
+  <h2
+    class="fdir-heading"
+  />
+</div>
+`;
+
+exports[`Renders without props prop 3`] = `
+<div>
+  <h3
+    class="fdir-heading"
+  />
+</div>
+`;

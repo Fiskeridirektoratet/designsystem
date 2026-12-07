@@ -1,0 +1,122 @@
+@use "../../../styles/colors";
+@use "../../../styles/spacing";
+
+.fdir-select-one-group {
+  border: 1px solid colors.$blue-20;
+  border-radius: 0.375rem;
+  display: flex;
+  width: 100%;
+  background-color: colors.$white;
+  // When entire component is disabled
+  &.disabled {
+    .fdir-select-one {
+      input {
+        &:checked ~ .fdir-select-one__label {
+          color: colors.$blue-80;
+          background-color: colors.$gray-background;
+          border: 1px solid colors.$blue-lighter;
+          font-weight: 600;
+          cursor: default;
+          box-shadow: none;
+        }
+
+        &.disabled ~ .fdir-select-one__label {
+          border: 1px solid transparent;
+          cursor: default;
+          color: colors.$blue-40;
+        }
+      }
+
+      .fdir-select-one__label {
+        cursor: default;
+
+        &.disabled {
+          background: unset;
+        }
+      }
+    }
+  }
+
+  &.error-border {
+    border-radius: 0.375rem;
+    border-color: colors.$red;
+    box-shadow: 0 0 8px 0 rgba(204, 0, 0, 0.24);
+  }
+
+  &:not(.disabled) {
+    .fdir-select-one__label:hover {
+      border: 1px solid colors.$blue-80;
+      background: colors.$turquoise-barely;
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 600;
+      color: colors.$blue-dark;
+    }
+  }
+
+  .fdir-select-one {
+    text-align: center;
+    display: inline-flex;
+    padding: 6px;
+    width: 100%;
+    border-right: 1px solid colors.$blue-20;
+
+    &:focus-within {
+      .fdir-select-one__label {
+        border: 1px solid colors.$blue-40;
+        border-radius: 0.25rem;
+        background: colors.$turquoise-barely;
+        box-shadow: 0 0 4px 0 rgba(20, 64, 107, 0.4);
+        color: colors.$blue-dark;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+    }
+
+    &:last-child {
+      border-right: 1px solid transparent;
+    }
+
+    .fdir-select-one__label {
+      &:not(.disabled) {
+        cursor: pointer;
+      }
+
+      & {
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+        flex-grow: 1;
+        padding: 0.375rem;
+        padding-left: 0.3125rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      &.disabled {
+        border: 1px solid transparent;
+        background: colors.$white;
+        color: colors.$gray-40;
+        font-size: 1rem;
+        font-style: normal;
+        font-weight: 400;
+      }
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: auto;
+
+      &:checked ~ .fdir-select-one__label {
+        background-color: colors.$turquoise-bright;
+        border: 1px solid colors.$turquoise-light;
+        font-weight: 600;
+
+        &:hover:not(&.disabled) {
+          background-color: colors.$white;
+        }
+      }
+    }
+  }
+}

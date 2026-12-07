@@ -1,0 +1,49 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+@use "../../../styles/mixins";
+
+.fdir-panel.fdir-link-panel-v1 {
+  .fdir-panel__top-content {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .fdir-panel__title {
+    text-align: left;
+  }
+
+  .fdir-link-panel-v1__bottom {
+    color: var(--Text-Read-read-text-label, #455e73);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 170%; /* 1.4875rem */
+
+    svg {
+      min-width: 1rem;
+      margin-bottom: -0.25rem;
+      margin-right: 0.75rem;
+    }
+  }
+
+  .fdir-panel__title,
+  .fdir-link-panel-v1__bottom {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  @media (max-width: variables.$screen-sm) {
+    .fdir-panel__top-content {
+      padding: 0.75rem 1rem 0.75rem 0.75rem;
+    }
+
+    .fdir-panel__title {
+      line-height: 1.75rem;
+    }
+
+    .fdir-panel__bottom-content {
+      padding-left: 0.75rem;
+      padding-right: 0.25rem;
+    }
+  }
+}

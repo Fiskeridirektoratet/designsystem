@@ -1,0 +1,73 @@
+@use "../../../styles/colors";
+@use "../../../styles/variables";
+
+.fdir-wave-loader {
+  display: block;
+  margin: auto;
+  position: relative;
+  background-color: colors.$turquoise-bright;
+  border: 0.063rem solid colors.$blue;
+  overflow: hidden;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+
+  &__waves {
+    position: absolute;
+    top: 0.6rem;
+    animation: moveTinyWaves 2.5s linear infinite;
+  }
+}
+
+/* .fdir-wave-loader.md {
+  width: 2.25rem;
+  height: 2.25rem;
+
+  border: 0.125rem solid colors.$blue;
+}
+
+.fdir-wave-loader__waves.md {
+  position: absolute;
+  top: 1.75rem;
+  animation: moveMediumWaves 1s linear infinite;
+
+  svg {
+    transform: scale(2);
+  }
+} */
+
+.fdir-wave-loader.lg {
+  width: 3.375rem;
+  height: 3.375rem;
+
+  border: 0.2rem solid colors.$blue;
+}
+
+.fdir-wave-loader__waves.lg {
+  position: absolute;
+  top: 2.875rem;
+  animation: moveTinyWaves 1s linear infinite;
+
+  svg {
+    transform: scale(3);
+  }
+}
+
+@keyframes moveTinyWaves {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-83%);
+  }
+}
+
+/* @keyframes moveMediumWaves {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-55%);
+  }
+}
+ */

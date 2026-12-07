@@ -1,0 +1,65 @@
+import { Meta, Controls, Canvas } from "@storybook/addon-docs/blocks";
+import { IconLocationMap } from "../IconLocationMap";
+import * as IconLocationMapStories from "./IconLocationMap.stories";
+import { mainUnitIcon, otherIcon, subUnitIcon } from "./storyHelpers";
+
+<Meta of={IconLocationMapStories} />
+
+# IconLocationMap
+
+<details>
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { IconLocationMap } from '@fiskeridirektoratet/fdir-react/maps';
+
+<IconLocationMap
+  ariaLabel="Kart som viser en hovedenhet, en underenhet og et tilknyttet kjøpssted"
+  iconSet={[
+    {
+      positions: [{ lng: 11.260032, lat: 64.269913 }],
+      label: {
+        title: "Hovedenhet",
+        svgIcon: mainUnitIcon,
+      },
+    },
+    {
+      positions: [
+        { lng: 11.260032, lat: 62.269913 },
+        { lng: 10.260032, lat: 62.269913 },
+      ],
+      label: {
+        title: "Underenhet",
+        svgIcon: subUnitIcon,
+      },
+    },
+    {
+      positions: [{ lng: 11.260032, lat: 61.269913 }],
+      label: {
+        title: "Tilknyttet landingsted",
+        svgIcon: otherIcon,
+      },
+    },
+  ]}
+/>
+
+```
+<Controls of={IconLocationMapStories.Default} />
+</details>
+
+<Canvas of={IconLocationMapStories.Default} />
+<Canvas of={IconLocationMapStories.MapWithIconAndNoDescriptionBanner} />
+
+## Tilgjengelighet
+Kartet er ikke synlig for blinde. Skjermlesertilgjengelige forklaringer, f.eks. ariaLabel, må legges til der kartet brukes.
+
+## Skisse og dokumentasjon
+<iframe
+style={{
+  border: "none",
+  width: "100%",
+  height: 400
+}}
+src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HPZsR4XFiFoVdJZw9NL3PKxo/Fdir.-Designsystem?node-id=35799-4609"
+/>
+
+```

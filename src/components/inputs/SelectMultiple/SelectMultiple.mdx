@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import { SelectMultiple } from '@fdir-react';
+import * as SelectMultipleStories from "./SelectMultiple.stories";
+
+<Meta of={SelectMultipleStories} />
+
+# SelectMultiple
+
+<details  >
+  <summary>Bruk og props</summary>
+  ```tsx
+  import { SelectMultiple } from '@fiskeridirektoratet/fdir-react/inputs';
+
+  <SelectMultiple
+    label="Har du dyr?"
+    name="one"
+    options={[
+      {
+        label: 'Ja',
+        value: '1'
+      },
+      {
+        label: 'Nei',
+        value: '2'
+      },
+      {
+        label: 'Kanskje',
+        value: '3'
+      }
+    ]}
+    variant="info"
+  >
+    Lite tekst
+  </SelectMultiple>
+  ```
+  <Controls of={SelectMultipleStories.Default}/>
+</details>
+
+<Canvas of={SelectMultipleStories.Default} />

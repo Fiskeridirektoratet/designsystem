@@ -1,0 +1,77 @@
+{
+  "$schema": "https://designsystemet.no/schemas/config/latest.json",
+  "outDir": "./design-tokens",
+  "themes": {
+    "theme": {
+      "colors": {
+        "basic-palette-1": "#042B4D",
+        "basic-palette-2": "#12AEB4",
+        "basic-palette-3": "#8997A3",
+        "palette-1": "#71CED2",
+        "palette-2": "#1eff00",
+        "neutral": "#042B4D"
+      },
+      "overrides": {
+        "severity": {
+          "info": "#B1BAFF",
+          "success": "#118000",
+          "warning": "#FFDA47",
+          "danger": "#FA9696"
+        },
+        "colors": {
+          "palette-1": {
+            "text-default": {
+              "light": "#042B4D"
+            },
+            "background-default": {
+              "light": "#FFFFFF"
+            },
+            "base-active": {
+              "light": "#ff0000"
+            },
+            "surface-active": {
+              "light": "#ff0000"
+            },
+            "base-contrast-default": {
+              "light": "#14426B"
+            },
+            "border-default": {
+              "light": "#D0D9E1"
+            },
+            "background-tinted": {
+              "light": "#ff0000"
+            },
+            "surface-tinted": {
+              "light": "#FAFAFA"
+            },
+            "surface-default": {
+              "light": "#ff0000"
+            },
+            "border-strong": {
+              "light": "#436689"
+            },
+            "border-subtle": {
+              "light": "#E8ECF0"
+            },
+            "surface-hover": {
+              "light": "#ff0000"
+            },
+            "base-default": {
+              "light": "#71CED2"
+            },
+            "base-hover": {
+              "light": "#A0DFE1"
+            },
+            "base-contrast-subtle": {
+              "light": "#ff0000"
+            },
+            "text-subtle": {
+              "light": "#ff0000"
+            }
+          }
+        }
+      },
+      "borderRadius": 4
+    }
+  }
+}

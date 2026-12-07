@@ -1,0 +1,15 @@
+import ReadMe from "../../README.md?raw";
+
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduksjon" />
+
+<style>{`
+  .readme-content h1:first-of-type {
+    color: #14406b;
+  }
+`}</style>
+
+<div className="readme-content" style={{ padding: "2rem" }}>
+  <Markdown>{ReadMe}</Markdown>
+</div>
