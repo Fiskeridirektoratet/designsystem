@@ -1,5 +1,5 @@
 import type { RGBAColor } from "@deck.gl/core";
-import type { Vector2 } from "@math.gl/core";
+import type { Vector2 } from "@math.gl/core/matrix";
 
 export interface CoordinateBase {
   lat: number;

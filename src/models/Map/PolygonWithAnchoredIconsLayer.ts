@@ -3,7 +3,7 @@ import type { Position } from "@deck.gl/core";
 import { CompositeLayer, createIterable } from "@deck.gl/core";
 import { PathStyleExtension } from "@deck.gl/extensions";
 import { IconLayer, PathLayer } from "@deck.gl/layers";
-import { Vector2 } from "@math.gl/core";
+import { Vector2 } from "@math.gl/core/matrix";
 
 import type { CoordinateBase, Path } from "../../components/maps/types";
 import type { PolygonWithNodesLayerProps } from "./PolygonWithNodesLayer";
