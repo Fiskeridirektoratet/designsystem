@@ -2,7 +2,7 @@
   "name": "@fiskeridirektoratet/fdir-react",
   "version": "36.13.8",
   "description": "Designsystem for Fiskeridirektoratet",
-  "license": "ISC",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://stash.fiskeridirektoratet.no/scm/common/fdir-react.git"
