@@ -110,6 +110,7 @@ dockyard(terse: true) {
             sh """
                 pnpm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
                 export GIT_CREDENTIALS="svcBitbucket:${BITBUCKET_CREDENTIALS}"
+                command cp -f -- .github/README.github.md README.md
                 pnpm exec semantic-release
               """
             chat.notifyDeploy('NPM')
