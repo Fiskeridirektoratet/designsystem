@@ -109,6 +109,7 @@
     "build-storybook": "STORYBOOK_BUILD=true storybook build",
     "test": "vitest",
     "knip": "knip",
+    "prepublishOnly": "npm pkg set 'repository.url=git+https://github.com/Fiskeridirektoratet/designsystem.git'",
     "git-hooks": "git config --local core.hooksPath .git-hooks && chmod +x .git-hooks/*",
     "git-hooks:remove": "git config --local core.hooksPath \"\""
   },
